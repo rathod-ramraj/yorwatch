@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   title: 'TV Shows',
 };
 
+export const dynamic = 'force-dynamic';
+
 async function HeroSection() {
   const trending = await getTrending('tv', 'day');
   return (

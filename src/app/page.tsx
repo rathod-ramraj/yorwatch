@@ -19,6 +19,8 @@ import {
   MOVIE_STUDIOS,
 } from '@/lib/tmdb';
 
+export const dynamic = 'force-dynamic';
+
 async function HeroSection() {
   const trending = await getTrending('movie', 'day');
   return (

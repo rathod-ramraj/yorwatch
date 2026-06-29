@@ -17,15 +17,43 @@ async function fetchTMDB<T>(endpoint: string, params: Record<string, string> = {
     ...params,
   });
 
-  const response = await fetch(`${BASE_URL}${endpoint}?${searchParams}`, {
-    next: { revalidate: 3600 },
-  });
+  try {
+    const response = await fetch(`${BASE_URL}${endpoint}?${searchParams}`, {
+      next: { revalidate: 3600 },
+    });
 
-  if (!response.ok) {
-    throw new Error(`TMDB API Error: ${response.status}`);
+    if (!response.ok) {
+      console.error(`TMDB API Error: ${response.status} for ${endpoint}`);
+      return getFallbackForEndpoint<T>(endpoint);
+    }
+
+    return response.json();
+  } catch (error) {
+    console.error(`TMDB fetch failed for ${endpoint}:`, error);
+    return getFallbackForEndpoint<T>(endpoint);
   }
+}
 
-  return response.json();
+function getFallbackForEndpoint<T>(endpoint: string): T {
+  if (
+    endpoint.includes('/trending/') ||
+    endpoint.includes('/popular') ||
+    endpoint.includes('/top_rated') ||
+    endpoint.includes('/now_playing') ||
+    endpoint.includes('/upcoming') ||
+    endpoint.includes('/discover') ||
+    endpoint.includes('/search') ||
+    endpoint.includes('/recommendations') ||
+    endpoint.includes('/similar')
+  ) {
+    return {
+      page: 1,
+      results: [],
+      total_pages: 0,
+      total_results: 0,
+    } as unknown as T;
+  }
+  return {} as unknown as T;
 }
 
 export async function getTrending(
