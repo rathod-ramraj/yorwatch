@@ -6,7 +6,7 @@
       "imdbSupported": false,
       "tmdbSupported": true,
       "moviePattern": "https://player.videasy.to/movie/{tmdbId}",
-      "tvPattern": "https://player.videasy.to/tv/{tmdbId}/{season}/{episode}?nextEpisode=true&autoplayNextEpisode=true"
+      "tvPattern": "https://player.videasy.to/tv/{tmdbId}/{season}/{episode}?nextEpisode=true&autoplayNextEpisode=true&episodeSelector=true"
     },
     {
       "name": "vidsrc_wtf_1",

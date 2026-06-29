@@ -5,7 +5,7 @@ The following table lists all available streaming servers configured in OneFlix,
 | Server Label | Server Key | IMDb Support | TMDB Support | Movie URL / Embed Pattern | TV URL / Embed Pattern |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **IQSmart Games** | `iqsmartgames` | Yes | Yes | `https://streams.iqsmartgames.com/embed/movie/{IMDB_ID}?key=e11a7de...` | `https://streams.iqsmartgames.com/embed/tv/{TMDB_ID}/{season}/{episode}?key=e11a7de...` |
-| **Videasy Player** | `videasy` | No | Yes | `https://player.videasy.to/movie/{TMDB_ID}` | `https://player.videasy.to/tv/{TMDB_ID}/{season}/{episode}?nextEpisode=true&autoplayNextEpisode=true` |
+| **Videasy Player** | `videasy` | No | Yes | `https://player.videasy.to/movie/{TMDB_ID}` | `https://player.videasy.to/tv/{TMDB_ID}/{season}/{episode}?nextEpisode=true&autoplayNextEpisode=true&episodeSelector=true` |
 | **PrimeSrc — Multi host** | `primesrc` | Yes | Yes | `https://primesrc.me/embed/movie?imdb={IMDB_ID}` / `?tmdb={TMDB_ID}` | `https://primesrc.me/embed/tv?imdb={IMDB_ID}&season={s}&episode={e}` |
 | **XPlay — TMDB / IMDb** | `xplay` | Yes | Yes | `https://play.xpass.top/e/movie/{ID}` | `https://play.xpass.top/e/tv/{ID}/{season}/{episode}` |
 | **Piexe — IMDb** | `piexe` | Yes | No | `https://piexe411qok.com/play/{IMDB_ID}` | N/A |
