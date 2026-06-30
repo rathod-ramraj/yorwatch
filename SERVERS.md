@@ -18,8 +18,6 @@ The following table lists all available streaming servers configured in OneFlix,
 | **111movies — Ads free** | `111movies` | Yes | Yes | `https://111movies.net/movie/{ID}` | `https://111movies.net/tv/{ID}/{season}/{episode}` |
 | **VidNest — TMDB** | `vidnest` | No | Yes | `https://vidnest.fun/movie/{TMDB_ID}?server=gama` | `https://vidnest.fun/tv/{TMDB_ID}/{season}/{episode}?server=alfa&prevepisode=hide&nextepisode=hide` |
 | **Peachify** | `peachify` | Yes | Yes | `https://peachyyy.com/embed/movie/{ID}` | `https://peachyyy.com/embed/tv/{ID}/{season}/{episode}` |
-| **VidSrc.fyi** | `vidsrc_fyi` | Yes | Yes | `https://vidsrc.fyi/embed/movie/{ID}` | `https://vidsrc.fyi/embed/tv/{ID}/{season}/{episode}` |
-| **VidSrc.mov** | `vidsrc_mov` | Yes | Yes | `https://vidsrc.mov/embed/movie/{ID}` | `https://vidsrc.mov/embed/tv/{ID}/{season}/{episode}` |
 | **VidSrc.wtf — Multi Server** | `vidsrc_wtf_1` | Yes | Yes | `https://vidsrc.wtf/1/movie/{ID}?color={hex}` | `https://vidsrc.wtf/1/tv/{ID}/{season}/{episode}?color={hex}` |
 | **VidSrc.wtf — Multi Language** | `vidsrc_wtf_2` | Yes | Yes | `https://vidsrc.wtf/2/movie/{ID}?color={hex}` | `https://vidsrc.wtf/2/tv/{ID}/{season}/{episode}?color={hex}` |
 | **ScreenScape — Multi lang** | `screenscape` | Yes | Yes | `https://flix.screenscape.me/embed?type=movie&imdb={IMDB_ID}` | `https://flix.screenscape.me/embed?type=tv&imdb={IMDB_ID}&s={season}&e={episode}` |
@@ -32,7 +30,6 @@ The following table lists all available streaming servers configured in OneFlix,
 | **Embed.su** | `embed_su` | Yes | Yes | `https://embed.su/embed/movie/{ID}` | `https://embed.su/embed/tv/{ID}/{season}/{episode}` |
 | **VidSrc.su** | `vidsrc_su` | Yes | Yes | `https://vidsrc.su/embed/movie/{ID}` | `https://vidsrc.su/embed/tv/{ID}/{season}/{episode}` |
 | **2Embed** | `2embed` | Yes | Yes | `https://www.2embed.cc/embed/{ID}` | `https://www.2embed.cc/embedtv/{ID}&s={s}&e={e}` |
-| **2Embed — Mirror** | `2embed_skin` | Yes | Yes | `https://www.2embed.skin/embed/{ID}` | `https://www.2embed.skin/embedtv/{ID}&s={s}&e={e}` |
 | **AutoEmbed** | `autoembed` | No | Yes | `https://player.autoembed.cc/embed/movie/{TMDB_ID}` | `https://player.autoembed.cc/embed/tv/{TMDB_ID}/{season}/{episode}` |
 | **SmashyStream** | `smashystream` | Yes | Yes | `https://embed.smashystream.com/playere.php?imdb={IMDB_ID}` | `https://embed.smashystream.com/playere.php?imdb={IMDB_ID}&s={season}&e={episode}` |
 | **MoviesAPI** | `moviesapi` | Yes | Yes | `https://moviesapi.club/movie/{ID}` | `https://moviesapi.club/tv/{ID}-{season}-{episode}` |

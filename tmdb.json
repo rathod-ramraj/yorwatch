@@ -161,22 +161,6 @@
       "tvPattern": "https://peachyyy.com/embed/tv/{tmdbId}/{season}/{episode}"
     },
     {
-      "name": "vidsrc_fyi",
-      "label": "VidSrc.fyi",
-      "imdbSupported": true,
-      "tmdbSupported": true,
-      "moviePattern": "https://vidsrc.fyi/embed/movie/{tmdbId}",
-      "tvPattern": "https://vidsrc.fyi/embed/tv/{tmdbId}/{season}/{episode}"
-    },
-    {
-      "name": "vidsrc_mov",
-      "label": "VidSrc.mov",
-      "imdbSupported": true,
-      "tmdbSupported": true,
-      "moviePattern": "https://vidsrc.mov/embed/movie/{tmdbId}",
-      "tvPattern": "https://vidsrc.mov/embed/tv/{tmdbId}/{season}/{episode}"
-    },
-    {
       "name": "vidsrc_wtf_3",
       "label": "VidSrc.wtf — Multi Embeds",
       "imdbSupported": true,
@@ -223,14 +207,6 @@
       "tmdbSupported": true,
       "moviePattern": "https://www.2embed.cc/embed/{tmdbId}",
       "tvPattern": "https://www.2embed.cc/embedtv/{tmdbId}&s={season}&e={episode}"
-    },
-    {
-      "name": "2embed_skin",
-      "label": "2Embed — Mirror",
-      "imdbSupported": true,
-      "tmdbSupported": true,
-      "moviePattern": "https://www.2embed.skin/embed/{tmdbId}",
-      "tvPattern": "https://www.2embed.skin/embedtv/{tmdbId}&s={season}&e={episode}"
     },
     {
       "name": "autoembed",
