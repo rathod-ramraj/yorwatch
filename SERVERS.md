@@ -28,7 +28,7 @@ The following table lists all available streaming servers configured in OneFlix,
 | **VidStorm** | `vidstorm` | Yes | Yes | `https://vidstorm.ru/movie/{ID}` | `https://vidstorm.ru/tv/{ID}/{season}/{episode}` |
 | **VidLink Pro** | `vidlink` | No | Yes | `https://vidlink.pro/movie/{TMDB_ID}` | `https://vidlink.pro/tv/{TMDB_ID}/{season}/{episode}` |
 | **Embed.su** | `embed_su` | Yes | Yes | `https://embed.su/embed/movie/{ID}` | `https://embed.su/embed/tv/{ID}/{season}/{episode}` |
-| **VidSrc.su** | `vidsrc_su` | Yes | Yes | `https://vidsrc.su/embed/movie/{ID}` | `https://vidsrc.su/embed/tv/{ID}/{season}/{episode}` |
+| **VidSrc.su** | `vidsrc_su` | Yes | Yes | `https://vidsrc.su/movie/{ID}?autoplay=true&colour={hex}&backbutton={backbutton}&logo={logo}` | `https://vidsrc.su/tv/{ID}/{season}/{episode}?autoplay=true&colour={hex}&autonextepisode=true&backbutton={backbutton}&logo={logo}` |
 | **2Embed** | `2embed` | Yes | Yes | `https://www.2embed.cc/embed/{ID}` | `https://www.2embed.cc/embedtv/{ID}&s={s}&e={e}` |
 | **AutoEmbed** | `autoembed` | No | Yes | `https://player.autoembed.cc/embed/movie/{TMDB_ID}` | `https://player.autoembed.cc/embed/tv/{TMDB_ID}/{season}/{episode}` |
 | **SmashyStream** | `smashystream` | Yes | Yes | `https://embed.smashystream.com/playere.php?imdb={IMDB_ID}` | `https://embed.smashystream.com/playere.php?imdb={IMDB_ID}&s={season}&e={episode}` |

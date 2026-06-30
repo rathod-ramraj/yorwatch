@@ -197,8 +197,8 @@
       "label": "VidSrc.su",
       "imdbSupported": true,
       "tmdbSupported": true,
-      "moviePattern": "https://vidsrc.su/embed/movie/{tmdbId}",
-      "tvPattern": "https://vidsrc.su/embed/tv/{tmdbId}/{season}/{episode}"
+      "moviePattern": "https://vidsrc.su/movie/{tmdbId}?autoplay=true&colour={hex}&backbutton={backbutton}&logo={logo}&pausescreen=true&idlecheck=0",
+      "tvPattern": "https://vidsrc.su/tv/{tmdbId}/{season}/{episode}?autoplay=true&colour={hex}&autonextepisode=true&backbutton={backbutton}&logo={logo}&pausescreen=true&idlecheck=0"
     },
     {
       "name": "2embed",

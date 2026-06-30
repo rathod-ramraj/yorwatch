@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { MediaActions } from './MediaActions';
 import { CircularRating } from './CircularRating';
 import tmdbData from '../../../tmdb.json';
+import { site_name } from '../../../config.js';
 
 interface Server {
   name: string;
@@ -86,6 +87,54 @@ export function StreamingSection({
     }
   }, [mediaType, selectedEpisode, selectedSeason, currentSeasonDetails, validSeasons]);
 
+  // Save progress from external player messages (like vidsrc.su)
+  const saveExternalProgress = useCallback((progressData: any) => {
+    if (!mediaId || !mediaType) return;
+    
+    const id = progressData.id ? parseInt(progressData.id) : mediaId;
+    const type = progressData.type || mediaType;
+    const currentTime = progressData.currentTime || progressData.time || progressData.seconds || 0;
+    const duration = progressData.duration || progressData.totalTime || progressData.total_time || 0;
+    const progress = progressData.progress || (duration > 0 ? Math.round((currentTime / duration) * 100) : 0) || 0;
+
+    try {
+      const CONTINUE_WATCHING_KEY = `${site_name}-continuewatching`;
+      const stored = localStorage.getItem(CONTINUE_WATCHING_KEY);
+      let watchList: any[] = stored ? JSON.parse(stored) : [];
+
+      const existingIndex = watchList.findIndex(
+        (item) => item.id === id && item.type === type
+      );
+
+      const watchItem = {
+        id,
+        type,
+        title: title || 'Unknown',
+        poster: posterPath || null,
+        backdrop: backdropPath || null,
+        timestamp: Date.now(),
+        progress,
+        currentTime,
+        duration,
+      };
+
+      if (existingIndex >= 0) {
+        watchList[existingIndex] = {
+          ...watchList[existingIndex],
+          ...watchItem,
+        };
+      } else {
+        watchList.unshift(watchItem);
+      }
+
+      watchList = watchList.slice(0, 20);
+      localStorage.setItem(CONTINUE_WATCHING_KEY, JSON.stringify(watchList));
+      console.log('External progress updated:', watchItem);
+    } catch (e) {
+      console.error('Failed to save external progress:', e);
+    }
+  }, [mediaId, mediaType, title, posterPath, backdropPath]);
+
   // Listen for message events from iframe players (e.g. VidLink postMessage ended)
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
@@ -97,6 +146,11 @@ export function StreamingSection({
       }
 
       if (!data) return;
+
+      // Handle VidSrc.su MEDIA_DATA progress updates
+      if (data.type === 'MEDIA_DATA' && data.data) {
+        saveExternalProgress(data.data);
+      }
 
       const isEnded =
         (data.type === 'PLAYER_EVENT' && data.data?.event === 'ended') ||
@@ -112,7 +166,7 @@ export function StreamingSection({
 
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [autoNext, playNextEpisode]);
+  }, [autoNext, playNextEpisode, saveExternalProgress]);
 
   // Construct play trailer URL params
   const playParams = new URLSearchParams({
@@ -126,12 +180,17 @@ export function StreamingSection({
   // Construct streaming embed URL
   const getEmbedUrl = () => {
     const pattern = mediaType === 'movie' ? activeServer.moviePattern : activeServer.tvPattern;
+    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    const logoUrl = origin ? `${origin}/logo.png` : '';
+    const backUrl = origin ? `${origin}/${mediaType}/${mediaId}` : '';
     return pattern
       .replace('{tmdbId}', String(mediaId))
       .replace('{imdbId}', imdbId || '')
       .replace('{season}', String(selectedSeason))
       .replace('{episode}', String(selectedEpisode))
-      .replace('{hex}', 'dc2626'); // Red branding
+      .replace('{hex}', 'dc2626') // Red branding
+      .replace('{logo}', encodeURIComponent(logoUrl))
+      .replace('{backbutton}', encodeURIComponent(backUrl));
   };
 
   const embedUrl = getEmbedUrl();
