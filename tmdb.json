@@ -185,14 +185,6 @@
       "tvPattern": "https://vidstorm.ru/tv/{tmdbId}/{season}/{episode}"
     },
     {
-      "name": "embed_su",
-      "label": "Embed.su",
-      "imdbSupported": true,
-      "tmdbSupported": true,
-      "moviePattern": "https://embed.su/embed/movie/{tmdbId}",
-      "tvPattern": "https://embed.su/embed/tv/{tmdbId}/{season}/{episode}"
-    },
-    {
       "name": "vidsrc_su",
       "label": "VidSrc.su",
       "imdbSupported": true,
@@ -207,38 +199,6 @@
       "tmdbSupported": true,
       "moviePattern": "https://www.2embed.cc/embed/{tmdbId}",
       "tvPattern": "https://www.2embed.cc/embedtv/{tmdbId}&s={season}&e={episode}"
-    },
-    {
-      "name": "autoembed",
-      "label": "AutoEmbed",
-      "imdbSupported": false,
-      "tmdbSupported": true,
-      "moviePattern": "https://player.autoembed.cc/embed/movie/{tmdbId}",
-      "tvPattern": "https://player.autoembed.cc/embed/tv/{tmdbId}/{season}/{episode}"
-    },
-    {
-      "name": "smashystream",
-      "label": "SmashyStream",
-      "imdbSupported": true,
-      "tmdbSupported": true,
-      "moviePattern": "https://embed.smashystream.com/playere.php?tmdb={tmdbId}",
-      "tvPattern": "https://embed.smashystream.com/playere.php?tmdb={tmdbId}&s={season}&e={episode}"
-    },
-    {
-      "name": "moviesapi",
-      "label": "MoviesAPI",
-      "imdbSupported": true,
-      "tmdbSupported": true,
-      "moviePattern": "https://moviesapi.club/movie/{tmdbId}",
-      "tvPattern": "https://moviesapi.club/tv/{tmdbId}-{season}-{episode}"
-    },
-    {
-      "name": "superembed",
-      "label": "SuperEmbed",
-      "imdbSupported": true,
-      "tmdbSupported": true,
-      "moviePattern": "https://multiembed.mov/?video_id={tmdbId}&tmdb=1",
-      "tvPattern": "https://multiembed.mov/?video_id={tmdbId}&tmdb=1&s={season}&e={episode}"
     }
   ],
   "usageRules": {
