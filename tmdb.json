@@ -61,8 +61,8 @@
       "label": "VidNest — TMDB",
       "imdbSupported": false,
       "tmdbSupported": true,
-      "moviePattern": "https://vidnest.fun/movie/{tmdbId}?server=gama",
-      "tvPattern": "https://vidnest.fun/tv/{tmdbId}/{season}/{episode}?server=gama"
+      "moviePattern": "https://vidnest.fun/movie/{tmdbId}",
+      "tvPattern": "https://vidnest.fun/tv/{tmdbId}/{season}/{episode}"
     },
     {
       "name": "vidsrc_wtf_4",

@@ -20,7 +20,7 @@ The following table lists all available streaming servers configured in OneFlix,
 | **VidSrc.wtf — Multi Language** | `vidsrc_wtf_2` | Yes | Yes | `https://vidsrc.wtf/2/movie/{ID}?color={hex}` | `https://vidsrc.wtf/2/tv/{ID}/{season}/{episode}?color={hex}` |
 | **ScreenScape — Multi lang** | `screenscape` | Yes | Yes | `https://flix.screenscape.me/embed?type=movie&imdb={IMDB_ID}` | `https://flix.screenscape.me/embed?type=tv&imdb={IMDB_ID}&s={season}&e={episode}` |
 | **Vidout — Multi lang** | `vidout` | No | Yes | `https://watchout-player.netlify.app/movie/{TMDB_ID}` | `https://watchout-player.netlify.app/tv/{TMDB_ID}/S{season}/E{episode}` |
-| **VidNest — TMDB** | `vidnest` | No | Yes | `https://vidnest.fun/movie/{TMDB_ID}?server=gama` | `https://vidnest.fun/tv/{TMDB_ID}/{season}/{episode}?server=gama` |
+| **VidNest — TMDB** | `vidnest` | No | Yes | `https://vidnest.fun/movie/{TMDB_ID}` | `https://vidnest.fun/tv/{TMDB_ID}/{season}/{episode}` |
 | **VidSrc.wtf — Multi Embeds** | `vidsrc_wtf_3` | Yes | Yes | `https://vidsrc.wtf/3/movie/{ID}?color={hex}` | `https://vidsrc.wtf/3/tv/{ID}/{season}/{episode}?color={hex}` |
 | **VidSrc.wtf — Premium** | `vidsrc_wtf_4` | Yes | Yes | `https://vidsrc.wtf/4/movie/{ID}?color={hex}` | `https://vidsrc.wtf/4/tv/{ID}/{season}/{episode}?color={hex}` |
 | **VidKing** | `vidking` | No | Yes | `https://www.vidking.net/embed/movie/{TMDB_ID}?autoPlay=true` | `https://www.vidking.net/embed/tv/{TMDB_ID}/{season}/{episode}?autoPlay=true` |
