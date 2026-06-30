@@ -2,7 +2,6 @@
 
 import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 import { TMDBUser, getAvatarUrl } from '@/lib/auth';
-import { useDevToolsProtection } from '@/hooks/useDevToolsProtection';
 import { site_name } from '../../config.js';
 
 interface AuthContextType {
@@ -20,7 +19,6 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const AUTH_STORAGE_KEY = `${site_name}_auth`;
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  useDevToolsProtection();
   const [user, setUser] = useState<TMDBUser | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
