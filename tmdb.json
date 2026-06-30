@@ -57,6 +57,14 @@
       "tvPattern": "https://watchout-player.netlify.app/tv/{tmdbId}/S{season}/E{episode}"
     },
     {
+      "name": "vidnest",
+      "label": "VidNest — TMDB",
+      "imdbSupported": false,
+      "tmdbSupported": true,
+      "moviePattern": "https://vidnest.fun/movie/{tmdbId}?server=gama",
+      "tvPattern": "https://vidnest.fun/tv/{tmdbId}/{season}/{episode}?server=gama"
+    },
+    {
       "name": "vidsrc_wtf_4",
       "label": "PREMIUM EMBEDS",
       "imdbSupported": true,
@@ -105,14 +113,6 @@
       "tvPattern": "https://www.nontongo.win/embed/tv/{tmdbId}/{season}/{episode}"
     },
     {
-      "name": "mappletv",
-      "label": "MappleTV — TMDB",
-      "imdbSupported": false,
-      "tmdbSupported": true,
-      "moviePattern": "https://mappletv.uk/watch/movie/{tmdbId}",
-      "tvPattern": "https://mappletv.uk/watch/tv/{tmdbId}-{season}-{episode}"
-    },
-    {
       "name": "vidfast",
       "label": "Vidfast — Auto play",
       "imdbSupported": true,
@@ -145,20 +145,12 @@
       "tvPattern": "https://111movies.net/tv/{tmdbId}/{season}/{episode}"
     },
     {
-      "name": "vidnest",
-      "label": "VidNest — TMDB",
-      "imdbSupported": false,
-      "tmdbSupported": true,
-      "moviePattern": "https://vidnest.fun/movie/{tmdbId}?server=gama",
-      "tvPattern": "https://vidnest.fun/tv/{tmdbId}/{season}/{episode}?server=alfa&prevepisode=hide&nextepisode=hide"
-    },
-    {
       "name": "peachify",
       "label": "Peachify",
       "imdbSupported": true,
       "tmdbSupported": true,
-      "moviePattern": "https://peachyyy.com/embed/movie/{tmdbId}",
-      "tvPattern": "https://peachyyy.com/embed/tv/{tmdbId}/{season}/{episode}"
+      "moviePattern": "https://peachify.top/embed/movie/{tmdbId}?accent={hex}",
+      "tvPattern": "https://peachify.top/embed/tv/{tmdbId}/{season}/{episode}?accent={hex}"
     },
     {
       "name": "vidsrc_wtf_3",
