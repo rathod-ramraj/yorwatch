@@ -51,89 +51,49 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              (function() {
-                // Layer 1 & 8: Early Detection & Debugger Pause Detection
-                const isDevToolsOpen = () => {
-                  const start = performance.now();
-                  debugger;
-                  return performance.now() - start > 100;
-                };
-                if (isDevToolsOpen()) {
-                  window.location.href = 'about:blank';
+              /* 🔴 Disable Right Click */
+              document.addEventListener("contextmenu", e => e.preventDefault());
+
+              /* 🔴 Disable Keyboard Shortcuts */
+              document.addEventListener("keydown", function (e) {
+                const key = e.key.toLowerCase();
+                const code = e.code.toLowerCase();
+                if (
+                  e.key === "F12" ||
+                  // Ctrl+Shift+I/C/J/K/U or Meta+Shift+I/C/J/K/U
+                  ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i","c","j","k","u"].includes(key)) ||
+                  ((e.ctrlKey || e.metaKey) && e.shiftKey && ["keyi","keyc","keyj","keyk","keyu"].includes(code)) ||
+                  // Meta+Alt+I/J (Mac DevTools shortcut, Option+Command+I/J)
+                  (e.metaKey && e.altKey && ["i","j"].includes(key)) ||
+                  (e.metaKey && e.altKey && ["keyi","keyj"].includes(code)) ||
+                  // Ctrl+U or Meta+U (View Source)
+                  ((e.ctrlKey || e.metaKey) && key === "u") ||
+                  ((e.ctrlKey || e.metaKey) && code === "keyu")
+                ) {
+                  e.preventDefault();
                 }
+              });
 
-                // Layer 2: Keyboard Shortcuts Blocking
-                const handleKeyDown = (e) => {
-                  const isBlocked = 
-                    e.key === 'F12' ||
-                    (e.key === 'I' && (e.ctrlKey || e.metaKey) && e.shiftKey) ||
-                    (e.key === 'J' && (e.ctrlKey || e.metaKey) && e.shiftKey) ||
-                    (e.key === 'C' && (e.ctrlKey || e.metaKey) && e.shiftKey) ||
-                    (e.key === 'K' && (e.ctrlKey || e.metaKey) && e.shiftKey) ||
-                    (e.key === 'u' && (e.ctrlKey || e.metaKey)) ||
-                    (e.key === 'p' && (e.ctrlKey || e.metaKey));
+              /* 🔴 Disable Copy / Cut / Paste */
+              ["copy","cut","paste"].forEach(event => {
+                document.addEventListener(event, e => e.preventDefault());
+              });
 
-                  if (isBlocked) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    return false;
-                  }
-                };
-                document.addEventListener('keydown', handleKeyDown, true);
+              /* 🔴 Disable Text Selection */
+              document.addEventListener("selectstart", e => e.preventDefault());
 
-                // Layer 3: Right Click Blocking
-                document.addEventListener('contextmenu', (e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  return false;
-                }, true);
+              /* 🔴 Disable Drag */
+              document.addEventListener("dragstart", e => e.preventDefault());
 
-                // Layer 4: Copy/Paste/Cut Blocking
-                ['copy', 'cut', 'paste'].forEach(event => {
-                  document.addEventListener(event, (e) => {
-                    e.preventDefault();
-                    return false;
-                  }, true);
-                });
-
-                // Layer 5 & 9: Disable Text Selection & Drag
-                document.addEventListener('selectstart', (e) => {
-                  e.preventDefault();
-                  return false;
-                }, true);
-                document.addEventListener('dragstart', (e) => {
-                  e.preventDefault();
-                  return false;
-                }, true);
-
-                // Layer 6: DevTools Window Size Detection
-                setInterval(() => {
-                  if (
-                    window.outerWidth - window.innerWidth > 200 ||
-                    window.outerHeight - window.innerHeight > 200
-                  ) {
-                    document.body.innerHTML = '';
-                    window.location.href = 'about:blank';
-                  }
-                }, 500);
-
-                // Layer 7: Console Override
-                try {
-                  console.log = () => { window.location.href = 'about:blank'; };
-                  console.warn = () => { window.location.href = 'about:blank'; };
-                  console.error = () => { window.location.href = 'about:blank'; };
-                  console.info = () => { window.location.href = 'about:blank'; };
-                } catch (e) {}
-
-                // Layer 10: Continuous Debugger Check Loop
-                setInterval(() => {
-                  const before = performance.now();
-                  debugger;
-                  if (performance.now() - before > 50) {
-                    window.location.href = 'about:blank';
-                  }
-                }, 1000);
-              })();
+              /* 🔴 Detect DevTools Open */
+              setInterval(() => {
+                if (
+                  window.outerHeight - window.innerHeight > 150 ||
+                  window.outerWidth - window.innerWidth > 150
+                ) {
+                  document.body.innerHTML = "<h1 style='color:white;background:black;height:100vh;display:flex;align-items:center;justify-content:center;'>DevTools not allowed</h1>";
+                }
+              }, 1000);
             `
           }}
         />
