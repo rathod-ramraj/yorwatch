@@ -180,6 +180,111 @@ export function Header() {
 
   const shouldShowDropdown = showDropdown && (query.length > 0 || history.length > 0);
 
+  const renderSearchDropdown = () => (
+    <AnimatePresence>
+      {shouldShowDropdown && (
+        <motion.div
+          initial={{ opacity: 0, y: -10, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -10, scale: 0.95 }}
+          transition={{ duration: 0.15 }}
+          className="absolute top-full left-0 right-0 mt-2 bg-[#0a0a0a]/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 overflow-hidden z-50 max-h-[70vh] overflow-y-auto"
+        >
+          {isLoading && (
+            <div className="p-4 flex items-center gap-3 text-white/50">
+              <div className="w-4 h-4 border-2 border-white/20 border-t-primary rounded-full animate-spin" />
+              <span className="text-sm">Searching...</span>
+            </div>
+          )}
+
+          {!isLoading && suggestions.length > 0 && (
+            <div className="p-2">
+              <p className="px-3 py-2 text-xs font-medium text-white/40 uppercase tracking-wider">
+                Suggestions
+              </p>
+              {suggestions.map((suggestion) => (
+                <Link
+                  key={`${suggestion.media_type}-${suggestion.id}`}
+                  href={`/${suggestion.media_type}/${suggestion.id}`}
+                  onClick={() => handleSuggestionClick(suggestion)}
+                  className="flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 transition-colors"
+                >
+                  <div className="relative w-10 h-14 rounded-lg overflow-hidden bg-surface flex-shrink-0">
+                    <Image
+                      src={getImageUrl(suggestion.poster_path, 'w92')}
+                      alt={suggestion.title || suggestion.name || ''}
+                      fill
+                      className="object-cover"
+                      sizes="40px"
+                    />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-white text-sm font-medium truncate">
+                      {suggestion.title || suggestion.name}
+                    </p>
+                    <p className="text-white/50 text-xs">
+                      {suggestion.media_type === 'movie' ? 'Movie' : 'TV Show'}
+                      {(suggestion.release_date || suggestion.first_air_date) && (
+                        <span>
+                          {' · '}
+                          {new Date(
+                            suggestion.release_date || suggestion.first_air_date || ''
+                          ).getFullYear()}
+                        </span>
+                      )}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+
+          {!isLoading && !query && history.length > 0 && (
+            <div className="p-2">
+              <p className="px-3 py-2 text-xs font-medium text-white/40 uppercase tracking-wider">
+                Recent Searches
+              </p>
+              {history.map((item) => (
+                <div
+                  key={item}
+                  onClick={() => handleHistoryClick(item)}
+                  className="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group"
+                >
+                  <svg
+                    className="w-4 h-4 text-white/30"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                    />
+                  </svg>
+                  <span className="flex-1 text-white/70 text-sm">{item}</span>
+                  <button
+                    onClick={(e) => handleRemoveHistory(e, item)}
+                    className="p-1 text-white/30 hover:text-white opacity-0 group-hover:opacity-100 transition-all"
+                  >
+                    <IconX className="w-4 h-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {!isLoading && query && suggestions.length === 0 && (
+            <div className="p-4 text-center text-white/50 text-sm">
+              No results found for &quot;{query}&quot;
+            </div>
+          )}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+
   return (
     <Navbar>
       <NavBody>
@@ -270,111 +375,10 @@ export function Header() {
                   >
                     <IconX className="w-4 h-4" />
                   </button>
+                  {renderSearchDropdown()}
                 </form>
 
-                {/* Search Dropdown */}
-                <AnimatePresence>
-                  {shouldShowDropdown && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                      transition={{ duration: 0.15 }}
-                      className="absolute top-full left-0 right-0 mt-2 bg-[#0a0a0a]/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/10 overflow-hidden z-50 max-h-[70vh] overflow-y-auto"
-                    >
-                      {isLoading && (
-                        <div className="p-4 flex items-center gap-3 text-white/50">
-                          <div className="w-4 h-4 border-2 border-white/20 border-t-primary rounded-full animate-spin" />
-                          <span className="text-sm">Searching...</span>
-                        </div>
-                      )}
 
-                      {!isLoading && suggestions.length > 0 && (
-                        <div className="p-2">
-                          <p className="px-3 py-2 text-xs font-medium text-white/40 uppercase tracking-wider">
-                            Suggestions
-                          </p>
-                          {suggestions.map((suggestion) => (
-                            <Link
-                              key={`${suggestion.media_type}-${suggestion.id}`}
-                              href={`/${suggestion.media_type}/${suggestion.id}`}
-                              onClick={() => handleSuggestionClick(suggestion)}
-                              className="flex items-center gap-3 p-2 rounded-xl hover:bg-white/5 transition-colors"
-                            >
-                              <div className="relative w-10 h-14 rounded-lg overflow-hidden bg-surface flex-shrink-0">
-                                <Image
-                                  src={getImageUrl(suggestion.poster_path, 'w92')}
-                                  alt={suggestion.title || suggestion.name || ''}
-                                  fill
-                                  className="object-cover"
-                                  sizes="40px"
-                                />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <p className="text-white text-sm font-medium truncate">
-                                  {suggestion.title || suggestion.name}
-                                </p>
-                                <p className="text-white/50 text-xs">
-                                  {suggestion.media_type === 'movie' ? 'Movie' : 'TV Show'}
-                                  {(suggestion.release_date || suggestion.first_air_date) && (
-                                    <span>
-                                      {' · '}
-                                      {new Date(
-                                        suggestion.release_date || suggestion.first_air_date || ''
-                                      ).getFullYear()}
-                                    </span>
-                                  )}
-                                </p>
-                              </div>
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-
-                      {!isLoading && !query && history.length > 0 && (
-                        <div className="p-2">
-                          <p className="px-3 py-2 text-xs font-medium text-white/40 uppercase tracking-wider">
-                            Recent Searches
-                          </p>
-                          {history.map((item) => (
-                            <div
-                              key={item}
-                              onClick={() => handleHistoryClick(item)}
-                              className="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-colors cursor-pointer group"
-                            >
-                              <svg
-                                className="w-4 h-4 text-white/30"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={2}
-                                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                                />
-                              </svg>
-                              <span className="flex-1 text-white/70 text-sm">{item}</span>
-                              <button
-                                onClick={(e) => handleRemoveHistory(e, item)}
-                                className="p-1 text-white/30 hover:text-white opacity-0 group-hover:opacity-100 transition-all"
-                              >
-                                <IconX className="w-4 h-4" />
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-
-                      {!isLoading && query && suggestions.length === 0 && (
-                        <div className="p-4 text-center text-white/50 text-sm">
-                          No results found for &quot;{query}&quot;
-                        </div>
-                      )}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
               </motion.div>
             ) : (
               <motion.button
@@ -584,9 +588,9 @@ export function Header() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="overflow-hidden px-2 pb-3"
+              className="px-2 pb-3 relative z-40"
             >
-              <form onSubmit={handleSubmit} className="relative">
+              <form onSubmit={handleSubmit} className="relative z-50">
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -597,6 +601,7 @@ export function Header() {
                   className="w-full h-10 pl-10 pr-4 bg-white/10 backdrop-blur-sm rounded-full text-white text-sm placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-primary/50 border border-white/10"
                 />
                 <IconSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+                {renderSearchDropdown()}
               </form>
             </motion.div>
           )}
