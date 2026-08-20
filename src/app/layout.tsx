@@ -51,49 +51,56 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              /* 🔴 Disable Right Click */
-              document.addEventListener("contextmenu", e => e.preventDefault());
+              (function() {
+                var isMobileOrTablet = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet|Kindle|Silk|PlayBook|BB10/i.test(navigator.userAgent) ||
+                  (navigator.maxTouchPoints && navigator.maxTouchPoints > 2 && /Macintosh/.test(navigator.userAgent));
 
-              /* 🔴 Disable Keyboard Shortcuts */
-              document.addEventListener("keydown", function (e) {
-                const key = e.key.toLowerCase();
-                const code = e.code.toLowerCase();
-                if (
-                  e.key === "F12" ||
-                  // Ctrl+Shift+I/C/J/K/U or Meta+Shift+I/C/J/K/U
-                  ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i","c","j","k","u"].includes(key)) ||
-                  ((e.ctrlKey || e.metaKey) && e.shiftKey && ["keyi","keyc","keyj","keyk","keyu"].includes(code)) ||
-                  // Meta+Alt+I/J (Mac DevTools shortcut, Option+Command+I/J)
-                  (e.metaKey && e.altKey && ["i","j"].includes(key)) ||
-                  (e.metaKey && e.altKey && ["keyi","keyj"].includes(code)) ||
-                  // Ctrl+U or Meta+U (View Source)
-                  ((e.ctrlKey || e.metaKey) && key === "u") ||
-                  ((e.ctrlKey || e.metaKey) && code === "keyu")
-                ) {
-                  e.preventDefault();
-                }
-              });
+                if (isMobileOrTablet) return;
 
-              /* 🔴 Disable Copy / Cut / Paste */
-              ["copy","cut","paste"].forEach(event => {
-                document.addEventListener(event, e => e.preventDefault());
-              });
+                /* 🔴 Disable Right Click */
+                document.addEventListener("contextmenu", e => e.preventDefault());
 
-              /* 🔴 Disable Text Selection */
-              document.addEventListener("selectstart", e => e.preventDefault());
+                /* 🔴 Disable Keyboard Shortcuts */
+                document.addEventListener("keydown", function (e) {
+                  const key = e.key.toLowerCase();
+                  const code = e.code.toLowerCase();
+                  if (
+                    e.key === "F12" ||
+                    // Ctrl+Shift+I/C/J/K/U or Meta+Shift+I/C/J/K/U
+                    ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i","c","j","k","u"].includes(key)) ||
+                    ((e.ctrlKey || e.metaKey) && e.shiftKey && ["keyi","keyc","keyj","keyk","keyu"].includes(code)) ||
+                    // Meta+Alt+I/J (Mac DevTools shortcut, Option+Command+I/J)
+                    (e.metaKey && e.altKey && ["i","j"].includes(key)) ||
+                    (e.metaKey && e.altKey && ["keyi","keyj"].includes(code)) ||
+                    // Ctrl+U or Meta+U (View Source)
+                    ((e.ctrlKey || e.metaKey) && key === "u") ||
+                    ((e.ctrlKey || e.metaKey) && code === "keyu")
+                  ) {
+                    e.preventDefault();
+                  }
+                });
 
-              /* 🔴 Disable Drag */
-              document.addEventListener("dragstart", e => e.preventDefault());
+                /* 🔴 Disable Copy / Cut / Paste */
+                ["copy","cut","paste"].forEach(event => {
+                  document.addEventListener(event, e => e.preventDefault());
+                });
 
-              /* 🔴 Detect DevTools Open */
-              setInterval(() => {
-                if (
-                  window.outerHeight - window.innerHeight > 150 ||
-                  window.outerWidth - window.innerWidth > 150
-                ) {
-                  document.body.innerHTML = "<h1 style='color:white;background:black;height:100vh;display:flex;align-items:center;justify-content:center;'>DevTools not allowed</h1>";
-                }
-              }, 1000);
+                /* 🔴 Disable Text Selection */
+                document.addEventListener("selectstart", e => e.preventDefault());
+
+                /* 🔴 Disable Drag */
+                document.addEventListener("dragstart", e => e.preventDefault());
+
+                /* 🔴 Detect DevTools Open */
+                setInterval(() => {
+                  if (
+                    window.outerHeight - window.innerHeight > 150 ||
+                    window.outerWidth - window.innerWidth > 150
+                  ) {
+                    document.body.innerHTML = "<h1 style='color:white;background:black;height:100vh;display:flex;align-items:center;justify-content:center;'>DevTools not allowed</h1>";
+                  }
+                }, 1000);
+              })();
             `
           }}
         />
