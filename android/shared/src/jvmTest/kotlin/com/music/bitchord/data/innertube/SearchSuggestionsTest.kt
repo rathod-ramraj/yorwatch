@@ -1,6 +1,6 @@
-package com.music.MUZO.data.innertube
+package com.music.ONEFLIX.data.innertube
 
-import com.music.MUZO.data.model.SearchResult
+import com.music.ONEFLIX.data.model.SearchResult
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject

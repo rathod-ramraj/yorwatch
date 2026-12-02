@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
@@ -35,8 +35,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.ui.graphics.fadingEdges
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.ui.graphics.fadingEdges
 
 fun Modifier.thumbnailBorder(shape: Shape): Modifier = composed {
     this.border(

@@ -1,14 +1,14 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.lyrics.EmbeddedLyrics
-import com.music.MUZO.data.lyrics.LrcLib
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.lyrics.LyricWord
-import com.music.MUZO.data.lyrics.toEnhancedLrc
-import com.music.MUZO.data.lyrics.toLrc
-import com.music.MUZO.download.FlacTagger
-import com.music.MUZO.download.Mp4Tagger
-import com.music.MUZO.download.WebmTagger
+import com.music.ONEFLIX.data.lyrics.EmbeddedLyrics
+import com.music.ONEFLIX.data.lyrics.LrcLib
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricWord
+import com.music.ONEFLIX.data.lyrics.toEnhancedLrc
+import com.music.ONEFLIX.data.lyrics.toLrc
+import com.music.ONEFLIX.download.FlacTagger
+import com.music.ONEFLIX.download.Mp4Tagger
+import com.music.ONEFLIX.download.WebmTagger
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

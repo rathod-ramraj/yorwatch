@@ -1,4 +1,4 @@
-package com.music.MUZO.widget
+package com.music.ONEFLIX.widget
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

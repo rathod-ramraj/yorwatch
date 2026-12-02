@@ -1,8 +1,8 @@
-package com.music.MUZO.data.sources.module
+package com.music.ONEFLIX.data.sources.module
 
 import android.util.Log
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.data.sources.readBounded
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.data.sources.readBounded
 import com.dokar.quickjs.QuickJs
 import com.dokar.quickjs.binding.AsyncFunctionBinding
 import com.dokar.quickjs.binding.FunctionBinding
@@ -56,7 +56,7 @@ import java.util.Locale
  */
 internal object QuickJsExecutor {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
 
     /**
      * How many modules stay resident.

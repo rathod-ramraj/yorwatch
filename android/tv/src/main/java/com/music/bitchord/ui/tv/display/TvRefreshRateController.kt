@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.display
+package com.music.ONEFLIX.ui.tv.display
 
 import android.app.Activity
 import android.content.Context
@@ -8,8 +8,8 @@ import android.util.Log
 import android.view.Display
 import android.view.Surface
 import android.view.WindowManager
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.TvSettings
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.TvSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

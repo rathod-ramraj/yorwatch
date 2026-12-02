@@ -1,4 +1,4 @@
-package com.music.MUZO.data.canvas
+package com.music.ONEFLIX.data.canvas
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray

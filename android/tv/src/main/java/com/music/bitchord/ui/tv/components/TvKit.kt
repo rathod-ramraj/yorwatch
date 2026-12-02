@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.components
+package com.music.ONEFLIX.ui.tv.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
@@ -83,14 +83,14 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.zIndex
 import coil3.compose.AsyncImage
-import com.music.MUZO.data.model.MoodGenre
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.artworkAt
-import com.music.MUZO.ui.screens.MOOD_CARD_ASPECT
-import com.music.MUZO.ui.screens.MoodGenreSleeve
-import com.music.MUZO.ui.tv.theme.TvDimensions
-import com.music.MUZO.ui.tv.theme.TvGlass
-import com.music.MUZO.ui.tv.theme.TvType
+import com.music.ONEFLIX.data.model.MoodGenre
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.artworkAt
+import com.music.ONEFLIX.ui.screens.MOOD_CARD_ASPECT
+import com.music.ONEFLIX.ui.screens.MoodGenreSleeve
+import com.music.ONEFLIX.ui.tv.theme.TvDimensions
+import com.music.ONEFLIX.ui.tv.theme.TvGlass
+import com.music.ONEFLIX.ui.tv.theme.TvType
 import kotlin.math.floor
 
 // ─────────────────────────────────────────────────────────────────────────────

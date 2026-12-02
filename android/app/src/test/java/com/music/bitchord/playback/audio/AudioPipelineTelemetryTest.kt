@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MUZO Project
+ * Copyright (C) 2026 ONEFLIX Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -8,13 +8,13 @@
  *      http://www.apache.org/licenses/LICENSE-2.0
  */
 
-package com.music.MUZO.playback.audio
+package com.music.ONEFLIX.playback.audio
 
 import android.media.AudioFormat
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.TelemetryProvenance
-import com.music.MUZO.playback.AudioOutputStatus
-import com.music.MUZO.playback.AudioRouting
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.TelemetryProvenance
+import com.music.ONEFLIX.playback.AudioOutputStatus
+import com.music.ONEFLIX.playback.AudioRouting
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -345,7 +345,7 @@ class AudioPipelineTelemetryTest {
             deviceName = "Speaker",
             advertisedEncodings = listOf(AudioFormat.ENCODING_PCM_16BIT),
             advertisedSampleRates = listOf(48000),
-            requestedMode = com.music.MUZO.data.settings.OutputPcmMode.PCM_16,
+            requestedMode = com.music.ONEFLIX.data.settings.OutputPcmMode.PCM_16,
         )
 
         AudioOutputStatus.publishNegotiation(phoneNegotiation)

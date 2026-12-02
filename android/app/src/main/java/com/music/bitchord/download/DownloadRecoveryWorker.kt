@@ -1,4 +1,4 @@
-package com.music.MUZO.download
+package com.music.ONEFLIX.download
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -11,7 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
-import com.music.MUZO.R
+import com.music.ONEFLIX.R
 
 /**
  * WorkManager wake-up for a download queue that outlived its process. It does

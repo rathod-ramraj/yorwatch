@@ -1,4 +1,4 @@
-package com.music.MUZO.data.backup
+package com.music.ONEFLIX.data.backup
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

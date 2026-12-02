@@ -1,4 +1,4 @@
-package com.music.MUZO.data.web
+package com.music.ONEFLIX.data.web
 
 import android.webkit.ConsoleMessage
 import android.webkit.WebChromeClient

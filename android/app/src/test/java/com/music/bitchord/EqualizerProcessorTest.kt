@@ -1,13 +1,13 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
-import com.music.MUZO.playback.EqLayout
-import com.music.MUZO.playback.EqualizerPreset
-import com.music.MUZO.playback.EqualizerProcessor
-import com.music.MUZO.playback.PeakLimiter
-import com.music.MUZO.playback.manualCurve
-import com.music.MUZO.playback.toneCurve
+import com.music.ONEFLIX.playback.EqLayout
+import com.music.ONEFLIX.playback.EqualizerPreset
+import com.music.ONEFLIX.playback.EqualizerProcessor
+import com.music.ONEFLIX.playback.PeakLimiter
+import com.music.ONEFLIX.playback.manualCurve
+import com.music.ONEFLIX.playback.toneCurve
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.PI
@@ -52,7 +52,7 @@ class EqualizerProcessorTest {
     }
 
     /**
-     * The two end bands are shelves, not bells — see [com.music.MUZO.playback.FilterKind].
+     * The two end bands are shelves, not bells — see [com.music.ONEFLIX.playback.FilterKind].
      * A shelf's labelled frequency is its corner, which is the half-way point of
      * its travel, so 60 Hz reads +3 dB when the slider says +6 and the full +6
      * arrives below it.

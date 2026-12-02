@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MUZO Project
+ * Copyright (C) 2026 ONEFLIX Project
  *
  * Adapted from Mornye (https://github.com/mornyeapp/Mornye),
  * rust_backend/crates/mobile/src/usb_audio/transport.rs,
@@ -30,12 +30,12 @@
 
 #include "iso_packet_policy.h"
 
-using MUZO::usb::IsoPacketView;
-using MUZO::usb::packetCompleted;
-using MUZO::usb::packetMusicBytes;
-using MUZO::usb::packetShort;
-using MUZO::usb::packetUnsentLength;
-using MUZO::usb::packetUnsentOffset;
+using ONEFLIX::usb::IsoPacketView;
+using ONEFLIX::usb::packetCompleted;
+using ONEFLIX::usb::packetMusicBytes;
+using ONEFLIX::usb::packetShort;
+using ONEFLIX::usb::packetUnsentLength;
+using ONEFLIX::usb::packetUnsentOffset;
 
 #include <algorithm>
 #include <chrono>
@@ -614,7 +614,7 @@ std::vector<Candidate> decode(const jint *v, jsize length) {
 }
 } // namespace
 
-#define JNI_USB(name) Java_com_music_MUZO_playback_audio_bitperfect_usb_UsbDirectNative_##name
+#define JNI_USB(name) Java_com_music_ONEFLIX_playback_audio_bitperfect_usb_UsbDirectNative_##name
 
 extern "C" {
 JNIEXPORT jlong JNICALL JNI_USB(open)(JNIEnv *env, jobject, jint fd, jintArray candidates) {

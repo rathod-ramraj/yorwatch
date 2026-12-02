@@ -1,4 +1,4 @@
-package com.music.MUZO.data.innertube
+package com.music.ONEFLIX.data.innertube
 
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.schabi.newpipe.extractor.NewPipe

@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.sources.addon.addonAuthStillAllowed
-import com.music.MUZO.data.sources.addon.addonRedirectTarget
+import com.music.ONEFLIX.data.sources.addon.addonAuthStillAllowed
+import com.music.ONEFLIX.data.sources.addon.addonRedirectTarget
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals

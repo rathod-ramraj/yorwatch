@@ -1,4 +1,4 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.app.SearchManager
 import android.content.Intent
@@ -32,17 +32,17 @@ sealed interface LinkRequest {
     /**
      * An audio file another app asked to have played — "Open with" from a file
      * manager, a tapped attachment — by the `content://` or `file://` uri it
-     * handed over. See [com.music.MUZO.data.LocalMediaRepository.songFromUri].
+     * handed over. See [com.music.ONEFLIX.data.LocalMediaRepository.songFromUri].
      */
     data class LocalFile(val uri: Uri) : LinkRequest
 }
 
 /**
- * Links and voice requests handed to MUZO from elsewhere on the device.
+ * Links and voice requests handed to ONEFLIX from elsewhere on the device.
  *
  * The same relay [PlayerDeepLink] is, and for the same reason: what has to
  * happen — start a queue, push a page, run a search — is all inside
- * `MUZOApp`'s composition, which [MainActivity][com.music.MUZO.MainActivity]
+ * `ONEFLIXApp`'s composition, which [MainActivity][com.music.ONEFLIX.MainActivity]
  * has no handle on. The activity reads the intent, this holds the answer, and
  * the composition serves it once its controller and view model exist.
  *
@@ -61,7 +61,7 @@ object MusicLink {
      * returning the link that launched it. Without this, rotating the phone an
      * hour later would replay the shared song over whatever is playing.
      */
-    private const val EXTRA_CONSUMED = "MUZO.linkConsumed"
+    private const val EXTRA_CONSUMED = "ONEFLIX.linkConsumed"
 
     private val _pending = MutableStateFlow<LinkRequest?>(null)
 

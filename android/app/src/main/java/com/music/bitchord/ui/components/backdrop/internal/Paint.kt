@@ -7,12 +7,12 @@
  * scale for cheaper effect rendering. KMP expect/actual declarations were
  * merged into this single Android source set. Package renamed accordingly.
  */
-package com.music.MUZO.ui.components.backdrop.internal
+package com.music.ONEFLIX.ui.components.backdrop.internal
 
 import android.graphics.BlurMaskFilter
 import androidx.compose.ui.graphics.Paint
-import com.music.MUZO.ui.components.backdrop.RuntimeShader
-import com.music.MUZO.ui.components.backdrop.asAndroidRuntimeShader
+import com.music.ONEFLIX.ui.components.backdrop.RuntimeShader
+import com.music.ONEFLIX.ui.components.backdrop.asAndroidRuntimeShader
 
 internal fun Paint.blur(radius: Float) {
     this.asFrameworkPaint().maskFilter =

@@ -1,4 +1,4 @@
-package com.music.MUZO.data.innertube.potoken
+package com.music.ONEFLIX.data.innertube.potoken
 
 class PoTokenResult(
     val playerRequestPoToken: String,

@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
-import com.music.MUZO.wear.WearBridge
+import com.music.ONEFLIX.wear.WearBridge
 import android.content.Context
 import android.database.ContentObserver
 import android.media.AudioManager
@@ -15,26 +15,26 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.data.canvas.CanvasArtwork
-import com.music.MUZO.data.canvas.CanvasRepository
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.lyrics.LyricsTranslation
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.LastPlayerScreen
-import com.music.MUZO.playback.MusicOnlyPlayback
-import com.music.MUZO.playback.AudioOutputStatus
-import com.music.MUZO.playback.AudioRouting
-import com.music.MUZO.playback.AutoMixVisualFeed
-import com.music.MUZO.playback.audio.bitperfect.BitPerfectOutput
-import com.music.MUZO.playback.audio.bitperfect.DacVolume
-import com.music.MUZO.playback.cast.CastController
-import com.music.MUZO.ui.components.backdrop.backdrops.SnapshotBackdrop
-import com.music.MUZO.ui.components.backdrop.backdrops.rememberSnapshotBackdrop
-import com.music.MUZO.ui.components.backdrop.backdrops.snapshotBackdropSource
-import com.music.MUZO.ui.components.isGlassSupported
-import com.music.MUZO.ui.components.menuBackdropFrost
+import com.music.ONEFLIX.data.canvas.CanvasArtwork
+import com.music.ONEFLIX.data.canvas.CanvasRepository
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricsTranslation
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.LastPlayerScreen
+import com.music.ONEFLIX.playback.MusicOnlyPlayback
+import com.music.ONEFLIX.playback.AudioOutputStatus
+import com.music.ONEFLIX.playback.AudioRouting
+import com.music.ONEFLIX.playback.AutoMixVisualFeed
+import com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectOutput
+import com.music.ONEFLIX.playback.audio.bitperfect.DacVolume
+import com.music.ONEFLIX.playback.cast.CastController
+import com.music.ONEFLIX.ui.components.backdrop.backdrops.SnapshotBackdrop
+import com.music.ONEFLIX.ui.components.backdrop.backdrops.rememberSnapshotBackdrop
+import com.music.ONEFLIX.ui.components.backdrop.backdrops.snapshotBackdropSource
+import com.music.ONEFLIX.ui.components.isGlassSupported
+import com.music.ONEFLIX.ui.components.menuBackdropFrost
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -130,8 +130,8 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
     override suspend fun canvasFor(song: Song): CanvasArtwork? = CanvasRepository.canvasFor(song)
 
     override suspend fun bestPartMs(song: Song): Long? =
-        com.music.MUZO.ui.replay.year.BestParts.startFor(app, song)
-            .takeIf { it.source != com.music.MUZO.ui.replay.year.BestPartStart.Source.FALLBACK }
+        com.music.ONEFLIX.ui.replay.year.BestParts.startFor(app, song)
+            .takeIf { it.source != com.music.ONEFLIX.ui.replay.year.BestPartStart.Source.FALLBACK }
             ?.startMs
 
     @Composable
@@ -153,7 +153,7 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
 
     @Composable
     override fun rememberRemoteArtworkUrl(song: Song?): String? =
-        com.music.MUZO.ui.components.rememberRemoteArtworkUrl(song)
+        com.music.ONEFLIX.ui.components.rememberRemoteArtworkUrl(song)
 
     // Lazy, all three: the player is not the first thing the process does, and
     // none of these objects should be woken for a launch that never opens it.
@@ -246,11 +246,11 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
 
     @Composable
     override fun CastDialog(hazeState: HazeState, onDismiss: () -> Unit) =
-        com.music.MUZO.ui.components.CastDialog(hazeState = hazeState, onDismiss = onDismiss)
+        com.music.ONEFLIX.ui.components.CastDialog(hazeState = hazeState, onDismiss = onDismiss)
 
     @Composable
     override fun AudioPipelineDialog(hazeState: HazeState, isPlaying: Boolean, onDismiss: () -> Unit) =
-        com.music.MUZO.ui.components.AudioPipelineDialog(
+        com.music.ONEFLIX.ui.components.AudioPipelineDialog(
             hazeState = hazeState,
             onDismiss = onDismiss,
             isPlaying = isPlaying,

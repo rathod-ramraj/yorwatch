@@ -1,4 +1,4 @@
-package com.music.MUZO.data.sources
+package com.music.ONEFLIX.data.sources
 
 /**
  * The shape of a source-backed track's id — `src:<configId>::<trackId>` — as the

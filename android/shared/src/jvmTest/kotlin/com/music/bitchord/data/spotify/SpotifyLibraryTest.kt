@@ -1,4 +1,4 @@
-package com.music.MUZO.data.spotify
+package com.music.ONEFLIX.data.spotify
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject

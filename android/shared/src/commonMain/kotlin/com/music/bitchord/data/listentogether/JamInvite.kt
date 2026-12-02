@@ -1,4 +1,4 @@
-package com.music.MUZO.data.listentogether
+package com.music.ONEFLIX.data.listentogether
 
 /**
  * The public invite URL for a party, and the only shape that is accepted back.

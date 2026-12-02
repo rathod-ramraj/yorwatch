@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -32,7 +32,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material.icons.Icons
-import com.music.MUZO.ui.icons.SfIcons
+import com.music.ONEFLIX.ui.icons.SfIcons
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -71,10 +71,10 @@ import androidx.compose.ui.unit.max
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.launch
-import com.music.MUZO.R
-import com.music.MUZO.data.model.Account
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.ui.theme.stableStatusBarInsets
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.model.Account
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.ui.theme.stableStatusBarInsets
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
@@ -317,10 +317,15 @@ fun FrostedTopBar(
             // The accessory takes everything from the leading gutter up to the
             // actions, which keep their own width at the trailing end.
             val edge = if (useFloatingChrome) BAR_GUTTER else 4.dp
+            val accessoryStart = when {
+                onBack == null -> edge
+                useFloatingChrome -> BAR_GUTTER + TOP_CONTROL_SIZE + ACCESSORY_GAP
+                else -> BackInset
+            }
             Row(
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
-                    .then(if (accessory != null) Modifier.fillMaxWidth().padding(start = edge) else Modifier)
+                    .then(if (accessory != null) Modifier.fillMaxWidth().padding(start = accessoryStart) else Modifier)
                     // The page's gutter (the navbar keeps Apple's wider one);
                     // the pill's inset below is internal padding around the
                     // icons, not extra margin.

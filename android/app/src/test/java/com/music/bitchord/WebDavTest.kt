@@ -1,12 +1,12 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.webdav.update
+import com.music.ONEFLIX.data.webdav.update
 import coil3.network.NetworkHeaders
-import com.music.MUZO.data.webdav.WebDavAuth
-import com.music.MUZO.data.webdav.WebDavClient
-import com.music.MUZO.data.webdav.WebDavCoilAuth
-import com.music.MUZO.data.webdav.WebDavConfig
-import com.music.MUZO.data.webdav.WebDavRepository
+import com.music.ONEFLIX.data.webdav.WebDavAuth
+import com.music.ONEFLIX.data.webdav.WebDavClient
+import com.music.ONEFLIX.data.webdav.WebDavCoilAuth
+import com.music.ONEFLIX.data.webdav.WebDavConfig
+import com.music.ONEFLIX.data.webdav.WebDavRepository
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer

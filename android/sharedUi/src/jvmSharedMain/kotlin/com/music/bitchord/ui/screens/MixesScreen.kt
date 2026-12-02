@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -37,27 +37,27 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.music.MUZO.data.model.HEADER_ART_PX
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.KeyedMix
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.data.model.artworkAt
-import com.music.MUZO.sharedui.resources.Res
-import com.music.MUZO.sharedui.resources.ic_logo
-import com.music.MUZO.sharedui.resources.mixes_none
-import com.music.MUZO.sharedui.resources.mixes_yours
-import com.music.MUZO.sharedui.resources.retry
-import com.music.MUZO.ui.components.MessageState
-import com.music.MUZO.ui.components.PAGE_GUTTER
-import com.music.MUZO.ui.components.PullToRefresh
-import com.music.MUZO.ui.components.ShelfRow
-import com.music.MUZO.ui.components.SignInBanner
-import com.music.MUZO.ui.components.contextClick
-import com.music.MUZO.ui.components.feedSkeleton
-import com.music.MUZO.ui.components.longPressMenuClickable
-import com.music.MUZO.ui.components.thumbnailBorder
-import com.music.MUZO.ui.theme.rememberArtworkPalette
+import com.music.ONEFLIX.data.model.HEADER_ART_PX
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.KeyedMix
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.data.model.artworkAt
+import com.music.ONEFLIX.sharedui.resources.Res
+import com.music.ONEFLIX.sharedui.resources.ic_logo
+import com.music.ONEFLIX.sharedui.resources.mixes_none
+import com.music.ONEFLIX.sharedui.resources.mixes_yours
+import com.music.ONEFLIX.sharedui.resources.retry
+import com.music.ONEFLIX.ui.components.MessageState
+import com.music.ONEFLIX.ui.components.PAGE_GUTTER
+import com.music.ONEFLIX.ui.components.PullToRefresh
+import com.music.ONEFLIX.ui.components.ShelfRow
+import com.music.ONEFLIX.ui.components.SignInBanner
+import com.music.ONEFLIX.ui.components.contextClick
+import com.music.ONEFLIX.ui.components.feedSkeleton
+import com.music.ONEFLIX.ui.components.longPressMenuClickable
+import com.music.ONEFLIX.ui.components.thumbnailBorder
+import com.music.ONEFLIX.ui.theme.rememberArtworkPalette
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -205,7 +205,7 @@ private fun StationGrid(
 
 /**
  * One named mix, as a station: its artwork blurred down to colour alone, the
- * MUZO mark in the middle, and its name along the foot.
+ * ONEFLIX mark in the middle, and its name along the foot.
  *
  * The blur is had twice over. The artwork is loaded tiny, so stretching it to
  * the tile already loses every edge — which is the whole effect on Android

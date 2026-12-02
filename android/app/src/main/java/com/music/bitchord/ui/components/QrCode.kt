@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn

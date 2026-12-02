@@ -1,7 +1,7 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.content.SharedPreferences
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.Song
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull

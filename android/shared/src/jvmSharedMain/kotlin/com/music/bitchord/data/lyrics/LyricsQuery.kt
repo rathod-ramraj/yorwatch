@@ -1,4 +1,4 @@
-package com.music.MUZO.data.lyrics
+package com.music.ONEFLIX.data.lyrics
 
 /**
  * A YouTube title, as a lyrics database would have indexed it.

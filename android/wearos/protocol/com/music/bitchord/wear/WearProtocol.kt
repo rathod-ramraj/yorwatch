@@ -1,4 +1,4 @@
-package com.music.MUZO.wear
+package com.music.ONEFLIX.wear
 
 /**
  * The wire between the phone app and the watch app.
@@ -9,7 +9,7 @@ package com.music.MUZO.wear
  *
  * Which phone a watch talks to is not decided here at all. The Wearable Data
  * Layer only ever delivers between apps with the same package name *and* the
- * same signing key, so the dev watch app (`com.dev.MUZO`) can only ever see
+ * same signing key, so the dev watch app (`com.dev.ONEFLIX`) can only ever see
  * the dev phone app, and prod only prod. That is why the watch app takes the
  * phone app's application ids rather than ids of its own.
  *
@@ -23,15 +23,15 @@ package com.music.MUZO.wear
 object WearProtocol {
 
     /** Advertised by the phone app (res/values/wear.xml) so the watch can find it. */
-    const val CAPABILITY_PHONE = "MUZO_phone"
+    const val CAPABILITY_PHONE = "ONEFLIX_phone"
 
     /** Advertised by the watch app, so the phone only does the work with one around. */
-    const val CAPABILITY_WATCH = "MUZO_watch"
+    const val CAPABILITY_WATCH = "ONEFLIX_watch"
 
-    const val PATH_NOW_PLAYING = "/MUZO/now_playing"
-    const val PATH_QUEUE = "/MUZO/queue"
-    const val PATH_COMMAND = "/MUZO/command"
-    const val PATH_OUTPUTS = "/MUZO/outputs"
+    const val PATH_NOW_PLAYING = "/ONEFLIX/now_playing"
+    const val PATH_QUEUE = "/ONEFLIX/queue"
+    const val PATH_COMMAND = "/ONEFLIX/command"
+    const val PATH_OUTPUTS = "/ONEFLIX/outputs"
 
     /**
      * Phone → watch messages driving the watch as the speaker, the command as
@@ -39,7 +39,7 @@ object WearProtocol {
      * [SPEAKER_PLAY], [SPEAKER_PAUSE], [SPEAKER_SEEK], [SPEAKER_REPEAT],
      * [SPEAKER_VOLUME], [SPEAKER_STOP].
      */
-    const val PATH_SPEAKER = "/MUZO/speaker"
+    const val PATH_SPEAKER = "/ONEFLIX/speaker"
 
     /** DataMap: [KEY_TRACKS] (the playing one first), [KEY_POSITION_MS], [KEY_PLAYING], [KEY_REPEAT]. */
     const val SPEAKER_LOAD = "load"
@@ -70,14 +70,14 @@ object WearProtocol {
      * and then the bytes, through the same resolver and cache its own player
      * reads from.
      */
-    const val PATH_STREAM = "/MUZO/stream"
+    const val PATH_STREAM = "/ONEFLIX/stream"
     /**
      * Phone → watch message: say what is installed. Answered with a
      * [PATH_WATCH_INFO] DataItem ([KEY_VERSION_CODE], [KEY_VERSION_NAME],
      * [KEY_APK_SHA256]) — one per watch, told apart by the item's node.
      */
-    const val PATH_WATCH_INFO_REQUEST = "/MUZO/watch/info_request"
-    const val PATH_WATCH_INFO = "/MUZO/watch/info"
+    const val PATH_WATCH_INFO_REQUEST = "/ONEFLIX/watch/info_request"
+    const val PATH_WATCH_INFO = "/ONEFLIX/watch/info"
     const val KEY_VERSION_CODE = "version_code"
     const val KEY_VERSION_NAME = "version_name"
 
@@ -88,7 +88,7 @@ object WearProtocol {
      * Phone → watch channel carrying a newer watch APK, which the watch app
      * hands to its package installer. Payload: the raw APK.
      */
-    const val PATH_APK = "/MUZO/watch/apk"
+    const val PATH_APK = "/ONEFLIX/watch/apk"
 
     const val STREAM_OK: Int = 0
     const val STREAM_FAILED: Int = 1

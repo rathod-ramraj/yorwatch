@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.spotify.LocalPlaylistStore
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.spotify.LocalPlaylistStore
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test

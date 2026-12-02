@@ -1,6 +1,6 @@
-package com.music.MUZO.data.lyrics
+package com.music.ONEFLIX.data.lyrics
 
-import com.music.MUZO.data.innertube.Innertube
+import com.music.ONEFLIX.data.innertube.Innertube
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonArray

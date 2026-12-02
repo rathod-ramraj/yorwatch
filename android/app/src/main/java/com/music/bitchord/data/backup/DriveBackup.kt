@@ -1,4 +1,4 @@
-package com.music.MUZO.data.backup
+package com.music.ONEFLIX.data.backup
 
 import android.app.Application
 import android.content.Context
@@ -19,9 +19,9 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import com.music.MUZO.data.stats.Backup
-import com.music.MUZO.data.stats.ListeningStats
-import com.music.MUZO.data.stats.PeerListening
+import com.music.ONEFLIX.data.stats.Backup
+import com.music.ONEFLIX.data.stats.ListeningStats
+import com.music.ONEFLIX.data.stats.PeerListening
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -108,7 +108,7 @@ object DriveBackup {
     /** The grant has gone; the run stops and the screen asks again. */
     class NeedsSignIn : Exception("Sign in to Google Drive again to continue")
 
-    private const val PREFS = "MUZO_drive_backup"
+    private const val PREFS = "ONEFLIX_drive_backup"
     private const val KEY_ACCOUNT = "account"
     private const val KEY_ACCOUNT_NAME = "account_name"
     private const val KEY_FREQUENCY = "frequency"

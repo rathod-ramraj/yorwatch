@@ -1,4 +1,4 @@
-package com.music.MUZO.data.lyrics
+package com.music.ONEFLIX.data.lyrics
 
 /**
  * The databases [LyricsRepository] can ask, in the order it asks them.

@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.AnimatedVisibility
@@ -56,14 +56,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import com.music.MUZO.R
-import com.music.MUZO.data.model.ROW_ART_PX
-import com.music.MUZO.data.model.artworkAt
-import com.music.MUZO.download.DownloadProgress
-import com.music.MUZO.download.DownloadSession
-import com.music.MUZO.download.Downloads
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.model.ROW_ART_PX
+import com.music.ONEFLIX.data.model.artworkAt
+import com.music.ONEFLIX.download.DownloadProgress
+import com.music.ONEFLIX.download.DownloadSession
+import com.music.ONEFLIX.download.Downloads
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
 
 /**
  * The download indicator in the top bar, beside the account photo.
@@ -393,7 +393,7 @@ private fun DownloadManagerRow(
                         },
                     )
                 }
-                is DownloadProgress.Done -> RowStatus(stringResource(R.string.saved_to_MUZO_folder))
+                is DownloadProgress.Done -> RowStatus(stringResource(R.string.saved_to_ONEFLIX_folder))
                 is DownloadProgress.Failed ->
                     RowStatus(progress.reason, MaterialTheme.colorScheme.error)
             }

@@ -1,8 +1,8 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
-import com.music.MUZO.data.innertube.Innertube
-import com.music.MUZO.data.innertube.InnertubeParser
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.innertube.Innertube
+import com.music.ONEFLIX.data.innertube.InnertubeParser
+import com.music.ONEFLIX.data.model.Song
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.HttpTimeout

@@ -1,4 +1,4 @@
-package com.music.MUZO.wear.playback
+package com.music.ONEFLIX.wear.playback
 
 import android.app.PendingIntent
 import android.content.Intent
@@ -10,7 +10,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
-import com.music.MUZO.wear.WearActivity
+import com.music.ONEFLIX.wear.WearActivity
 
 /**
  * The watch as the phone's speaker: the player [Speaker] drives.

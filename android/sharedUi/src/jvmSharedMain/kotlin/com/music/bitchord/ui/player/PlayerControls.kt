@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.ui.graphics.graphicsLayer
@@ -8,10 +8,10 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.isSpecified
-import com.music.MUZO.data.model.ArtistCredit
-import com.music.MUZO.data.model.CreditSegment
-import com.music.MUZO.data.model.creditSegments
-import com.music.MUZO.sharedui.resources.*
+import com.music.ONEFLIX.data.model.ArtistCredit
+import com.music.ONEFLIX.data.model.CreditSegment
+import com.music.ONEFLIX.data.model.creditSegments
+import com.music.ONEFLIX.sharedui.resources.*
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.foundation.shape.GenericShape
@@ -19,9 +19,9 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.expandVertically
 import dev.chrisbanes.haze.HazeState
-import com.music.MUZO.ui.components.liveMenuFrost
-import com.music.MUZO.ui.components.MenuFrostDark
-import com.music.MUZO.playback.PlaybackPosition
+import com.music.ONEFLIX.ui.components.liveMenuFrost
+import com.music.ONEFLIX.ui.components.MenuFrostDark
+import com.music.ONEFLIX.playback.PlaybackPosition
 import androidx.compose.ui.semantics.Role
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -123,18 +123,18 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.music.MUZO.ui.components.LINE_FADE
-import com.music.MUZO.ui.graphics.fadingEdges
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
-import com.music.MUZO.ui.icons.MUZOIcons
+import com.music.ONEFLIX.ui.components.LINE_FADE
+import com.music.ONEFLIX.ui.graphics.fadingEdges
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.listentogether.PartyMember
-import com.music.MUZO.data.settings.TrackAnalysisState
-import com.music.MUZO.data.settings.AudioQuality
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.playback.AutoMixVisualPhase
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.listentogether.PartyMember
+import com.music.ONEFLIX.data.settings.TrackAnalysisState
+import com.music.ONEFLIX.data.settings.AudioQuality
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.playback.AutoMixVisualPhase
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
@@ -424,7 +424,7 @@ private fun NerdStatsLines(song: Song) {
     val smartAnalysis by PlayerSettings.smartAnalysis.collectAsStateWithLifecycle()
     val automixDetail by PlayerSettings.automixDetail.collectAsStateWithLifecycle()
     // A party doesn't mix, and doesn't analyse for one either — see
-    // [com.music.MUZO.playback.CrossfadeController]. So the two flows above
+    // [com.music.ONEFLIX.playback.CrossfadeController]. So the two flows above
     // simply stop moving there, and the stats line has to say why rather than
     // leave their last values on screen as if they still described something.
     //
@@ -592,7 +592,7 @@ internal fun BestPartPill(
                 modifier = Modifier.padding(start = 12.dp, end = 15.dp, top = 7.dp, bottom = 7.dp),
             ) {
                 Icon(
-                    imageVector = MUZOIcons.MusicNote,
+                    imageVector = ONEFLIXIcons.MusicNote,
                     contentDescription = null,
                     tint = Color.White,
                     modifier = Modifier.size(15.dp),
@@ -819,7 +819,7 @@ internal fun PlayerActionRow(
                     .offset { IntOffset((closeIn.toPx() * compactness.value).roundToInt(), 0) },
             ) {
                 BottomGlyph(
-                    icon = MUZOIcons.LyricsQuote,
+                    icon = ONEFLIXIcons.LyricsQuote,
                     contentDescription = stringResource(if (lyricsOpen) Res.string.close_lyrics else Res.string.open_lyrics),
                     // Lyrics and the queue are two things to show in one place, so
                     // opening either closes the other; lit to say which is up.
@@ -844,7 +844,7 @@ internal fun PlayerActionRow(
                     // read as one control growing a segment.
                     Pill {
                         PillSegment(
-                            icon = MUZOIcons.Shuffle,
+                            icon = ONEFLIXIcons.Shuffle,
                             contentDescription = stringResource(
                                 if (shuffleEnabled) Res.string.shuffle_on else Res.string.shuffle_off,
                             ),
@@ -855,7 +855,7 @@ internal fun PlayerActionRow(
                         )
                         PillDivider()
                         PillSegment(
-                            icon = if (repeatMode == RepeatModes.ONE) null else MUZOIcons.Repeat,
+                            icon = if (repeatMode == RepeatModes.ONE) null else ONEFLIXIcons.Repeat,
                             label = if (repeatMode == RepeatModes.ONE) "1" else null,
                             contentDescription = when (repeatMode) {
                                 RepeatModes.ONE -> stringResource(Res.string.repeat_one)
@@ -876,7 +876,7 @@ internal fun PlayerActionRow(
                         )
                         PillDivider()
                         PillSegment(
-                            icon = MUZOIcons.Infinity,
+                            icon = ONEFLIXIcons.Infinity,
                             contentDescription = stringResource(
                                 if (autoplayEnabled) Res.string.autoplay_on else Res.string.autoplay_off,
                             ),
@@ -900,7 +900,7 @@ internal fun PlayerActionRow(
                     .offset { IntOffset(-(closeIn.toPx() * compactness.value).roundToInt(), 0) },
             ) {
                 BottomGlyph(
-                    icon = MUZOIcons.Queue,
+                    icon = ONEFLIXIcons.Queue,
                     contentDescription = stringResource(Res.string.up_next),
                     onClick = onToggleQueue,
                     highlighted = queueOpen,
@@ -1000,7 +1000,7 @@ private fun sliderInk(): SliderInk? =
  * [active] brightens the disc rather than only the glyph: this sits on album
  * artwork of any colour, and a white icon on a white-ish sleeve has no tint
  * change left to make. The filled star carries the state as a shape too —
- * see [MUZOIcons.StarFilled].
+ * see [ONEFLIXIcons.StarFilled].
  */
 @Composable
 internal fun CircleGlyph(
@@ -1442,7 +1442,7 @@ private fun rememberOutputGlyph(): OutputGlyph {
             // No active row is the phone too — the caption under the pill
             // says "This phone" in the same case. AirPlay rather than a phone:
             // on the phone itself the button's job is to send it elsewhere.
-            null, AudioOutputKind.PHONE -> OutputGlyph(MUZOIcons.AirPlay, PILL_OUTPUT_AIRPLAY_SIZE)
+            null, AudioOutputKind.PHONE -> OutputGlyph(ONEFLIXIcons.AirPlay, PILL_OUTPUT_AIRPLAY_SIZE)
             AudioOutputKind.BLUETOOTH -> when (active.form) {
                 BluetoothForm.BUDS -> OutputGlyph(vectorResource(Res.drawable.ic_output_buds), PILL_OUTPUT_BUDS_SIZE)
                 BluetoothForm.SPEAKER -> OutputGlyph(vectorResource(Res.drawable.ic_output_speaker))

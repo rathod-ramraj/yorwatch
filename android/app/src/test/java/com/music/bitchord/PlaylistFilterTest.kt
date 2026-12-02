@@ -1,6 +1,6 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.ui.components.filterPlaylists
+import com.music.ONEFLIX.ui.components.filterPlaylists
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

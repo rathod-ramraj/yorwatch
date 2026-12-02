@@ -1,4 +1,4 @@
-package com.music.MUZO.wear.data
+package com.music.ONEFLIX.wear.data
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -15,13 +15,13 @@ import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.ChannelClient
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
-import com.music.MUZO.wear.playback.Speaker
-import com.music.MUZO.wear.R
-import com.music.MUZO.wear.WearActivity
-import com.music.MUZO.wear.WearProtocol as P
+import com.music.ONEFLIX.wear.playback.Speaker
+import com.music.ONEFLIX.wear.R
+import com.music.ONEFLIX.wear.WearActivity
+import com.music.ONEFLIX.wear.WearProtocol as P
 
 /**
- * Puts MUZO's own icon on the watch face while the phone plays.
+ * Puts ONEFLIX's own icon on the watch face while the phone plays.
  *
  * The icon Wear OS shows by itself for phone playback belongs to the system's
  * media controller and opens that, whatever app is playing. An Ongoing Activity
@@ -42,7 +42,7 @@ class NowPlayingListener : WearableListenerService() {
         }
     }
 
-    /** A newer build of this app, sent by the phone's "MUZO for Wear OS" settings. */
+    /** A newer build of this app, sent by the phone's "ONEFLIX for Wear OS" settings. */
     override fun onChannelOpened(channel: ChannelClient.Channel) {
         if (channel.path == P.PATH_APK) SelfUpdate.receive(this, channel)
     }

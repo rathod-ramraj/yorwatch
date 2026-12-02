@@ -1,6 +1,6 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
-import com.music.MUZO.playback.audio.AudioBlock
+import com.music.ONEFLIX.playback.audio.AudioBlock
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

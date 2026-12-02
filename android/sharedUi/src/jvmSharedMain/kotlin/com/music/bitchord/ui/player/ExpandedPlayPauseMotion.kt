@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearOutSlowInEasing
@@ -26,7 +26,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
-import com.music.MUZO.ui.rememberIsForeground
+import com.music.ONEFLIX.ui.rememberIsForeground
 import kotlin.math.abs
 
 /**

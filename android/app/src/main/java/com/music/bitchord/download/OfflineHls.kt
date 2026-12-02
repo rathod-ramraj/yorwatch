@@ -1,9 +1,9 @@
-package com.music.MUZO.download
+package com.music.ONEFLIX.download
 
 import android.content.Context
 import android.net.Uri
-import com.music.MUZO.data.Http
-import com.music.MUZO.data.lyrics.WORD_LYRICS_FIELD
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.data.lyrics.WORD_LYRICS_FIELD
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext

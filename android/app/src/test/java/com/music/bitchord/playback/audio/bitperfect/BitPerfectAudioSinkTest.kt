@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.audio.bitperfect
+package com.music.ONEFLIX.playback.audio.bitperfect
 
 import androidx.media3.common.C
 import androidx.media3.common.Format

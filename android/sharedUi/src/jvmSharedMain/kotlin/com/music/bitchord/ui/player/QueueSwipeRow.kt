@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -44,10 +44,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.sharedui.resources.*
-import com.music.MUZO.ui.AppUi
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.sharedui.resources.*
+import com.music.ONEFLIX.ui.AppUi
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay

@@ -1,10 +1,10 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.LocalMusicSort
-import com.music.MUZO.download.DownloadedCollection
-import com.music.MUZO.download.Downloads
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.LocalMusicSort
+import com.music.ONEFLIX.download.DownloadedCollection
+import com.music.ONEFLIX.download.Downloads
 import java.util.Locale
 
 /**

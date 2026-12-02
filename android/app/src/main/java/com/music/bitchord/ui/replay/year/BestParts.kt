@@ -1,14 +1,14 @@
-package com.music.MUZO.ui.replay.year
+package com.music.ONEFLIX.ui.replay.year
 
 import android.content.Context
 import android.util.Log
-import com.music.MUZO.data.innertube.Innertube
-import com.music.MUZO.data.lyrics.EmbeddedLyrics
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.lyrics.LyricsRepository
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.durationMillis
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.data.innertube.Innertube
+import com.music.ONEFLIX.data.lyrics.EmbeddedLyrics
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricsRepository
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.durationMillis
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -188,7 +188,7 @@ object BestParts {
         fun heatmap(): Heatmap? = if (segmentMs > 0 && intensity.isNotEmpty()) Heatmap(segmentMs, intensity) else null
     }
 
-    private const val TAG = "MUZOBestPart"
+    private const val TAG = "ONEFLIXBestPart"
     private const val FILE_NAME = "replay_heatmaps.json"
     private const val MAX_KEPT = 500
     private const val HEATMAP_TIMEOUT_MS = 8_000L

@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -35,9 +35,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.halilibo.richtext.markdown.Markdown
 import com.halilibo.richtext.ui.RichTextStyle
 import com.halilibo.richtext.ui.material3.RichText
-import com.music.MUZO.R
-import com.music.MUZO.data.AppUpdateChecker
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.AppUpdateChecker
+import com.music.ONEFLIX.data.settings.AppSettings
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials

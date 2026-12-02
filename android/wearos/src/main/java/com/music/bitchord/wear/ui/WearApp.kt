@@ -1,4 +1,4 @@
-package com.music.MUZO.wear.ui
+package com.music.ONEFLIX.wear.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -37,9 +37,9 @@ import androidx.wear.compose.material3.TimeText
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
-import com.music.MUZO.wear.R
-import com.music.MUZO.wear.data.Link
-import com.music.MUZO.wear.data.PhoneLink
+import com.music.ONEFLIX.wear.R
+import com.music.ONEFLIX.wear.data.Link
+import com.music.ONEFLIX.wear.data.PhoneLink
 
 private const val PLAYER = "player"
 private const val QUEUE = "queue"

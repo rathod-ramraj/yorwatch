@@ -1,4 +1,4 @@
-package com.music.MUZO.widget
+package com.music.ONEFLIX.widget
 
 import android.content.Intent
 import android.content.SharedPreferences
@@ -7,7 +7,7 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 
 /**
- * The Quick Settings tile: plays or pauses whatever MUZO last had queued,
+ * The Quick Settings tile: plays or pauses whatever ONEFLIX last had queued,
  * streamed or local, without opening the app.
  *
  * A tap is the widget's own play button — [MediaWidgetActions.ACTION_TOGGLE] —

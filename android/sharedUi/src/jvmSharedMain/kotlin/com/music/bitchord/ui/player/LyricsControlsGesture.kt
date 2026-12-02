@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown

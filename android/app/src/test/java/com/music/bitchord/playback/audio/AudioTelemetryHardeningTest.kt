@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MUZO Project
+ * Copyright (C) 2026 ONEFLIX Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -8,11 +8,11 @@
  *      http://www.apache.org/licenses/LICENSE-2.0
  */
 
-package com.music.MUZO.playback.audio
+package com.music.ONEFLIX.playback.audio
 
 import android.media.AudioFormat
-import com.music.MUZO.playback.AudioOutputStatus
-import com.music.MUZO.playback.AudioRouting
+import com.music.ONEFLIX.playback.AudioOutputStatus
+import com.music.ONEFLIX.playback.AudioRouting
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -200,23 +200,23 @@ class AudioTelemetryHardeningTest {
     fun usbDeviceCapabilityFormattingIsHumanReadable() {
         assertEquals(
             "PCM 24-bit / 96 kHz",
-            com.music.MUZO.ui.components.formatUsbCapability("PCM24 / 96000 Hz"),
+            com.music.ONEFLIX.ui.components.formatUsbCapability("PCM24 / 96000 Hz"),
         )
         assertEquals(
             "PCM 16-bit / 48 kHz",
-            com.music.MUZO.ui.components.formatUsbCapability("PCM16 / 48000 Hz"),
+            com.music.ONEFLIX.ui.components.formatUsbCapability("PCM16 / 48000 Hz"),
         )
         assertEquals(
             "PCM 24-bit / 192 kHz",
-            com.music.MUZO.ui.components.formatUsbCapability("PCM24 / 192000 Hz"),
+            com.music.ONEFLIX.ui.components.formatUsbCapability("PCM24 / 192000 Hz"),
         )
         assertEquals(
             "Float 32-bit / 176.4 kHz",
-            com.music.MUZO.ui.components.formatUsbCapability("Float32 / 176400 Hz"),
+            com.music.ONEFLIX.ui.components.formatUsbCapability("Float32 / 176400 Hz"),
         )
         assertEquals(
             "PCM 24-bit / 44.1 kHz",
-            com.music.MUZO.ui.components.formatUsbCapability("PCM24 / 44100 Hz"),
+            com.music.ONEFLIX.ui.components.formatUsbCapability("PCM24 / 44100 Hz"),
         )
     }
 }

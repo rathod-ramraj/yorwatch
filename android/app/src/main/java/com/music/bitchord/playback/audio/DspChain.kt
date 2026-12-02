@@ -1,14 +1,14 @@
-package com.music.MUZO.playback.audio
+package com.music.ONEFLIX.playback.audio
 
 import android.util.Log
-import com.music.MUZO.BuildConfig
-import com.music.MUZO.playback.EqualizerProcessor
-import com.music.MUZO.playback.LoudnessProcessor
-import com.music.MUZO.playback.SpatialAudioProcessor
-import com.music.MUZO.playback.TransitionFilterProcessor
+import com.music.ONEFLIX.BuildConfig
+import com.music.ONEFLIX.playback.EqualizerProcessor
+import com.music.ONEFLIX.playback.LoudnessProcessor
+import com.music.ONEFLIX.playback.SpatialAudioProcessor
+import com.music.ONEFLIX.playback.TransitionFilterProcessor
 
 /**
- * Composite DSP chain executing MUZO's custom audio processors in their canonical sequence:
+ * Composite DSP chain executing ONEFLIX's custom audio processors in their canonical sequence:
  *
  * AudioBlock(Float32) -> SpatialAudioProcessor -> EqualizerProcessor
  *   -> TransitionFilterProcessor -> LoudnessProcessor -> AudioBlock(Float32)

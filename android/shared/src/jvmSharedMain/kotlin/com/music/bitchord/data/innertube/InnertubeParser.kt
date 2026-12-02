@@ -1,29 +1,29 @@
-package com.music.MUZO.data.innertube
+package com.music.ONEFLIX.data.innertube
 
-import com.music.MUZO.auth.normalizeDataSyncId
-import com.music.MUZO.data.model.Account
-import com.music.MUZO.data.model.AccountChannel
-import com.music.MUZO.data.model.ArtistNameIndex
-import com.music.MUZO.data.model.ArtistPage
-import com.music.MUZO.data.model.ArtistRef
-import com.music.MUZO.data.model.completeArtistCredits
-import com.music.MUZO.data.model.BrowseItem
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.LibraryState
-import com.music.MUZO.data.model.LikeStatus
-import com.music.MUZO.data.model.MoodGenre
-import com.music.MUZO.data.model.MoodGenreSection
-import com.music.MUZO.data.model.SearchResult
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.model.shelfLayoutFor
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.SongMenu
-import com.music.MUZO.data.model.SubscriptionState
-import com.music.MUZO.data.model.UserPlaylist
-import com.music.MUZO.data.model.VersionPair
-import com.music.MUZO.data.model.VersionTimeMap
-import com.music.MUZO.data.model.WatchTarget
+import com.music.ONEFLIX.auth.normalizeDataSyncId
+import com.music.ONEFLIX.data.model.Account
+import com.music.ONEFLIX.data.model.AccountChannel
+import com.music.ONEFLIX.data.model.ArtistNameIndex
+import com.music.ONEFLIX.data.model.ArtistPage
+import com.music.ONEFLIX.data.model.ArtistRef
+import com.music.ONEFLIX.data.model.completeArtistCredits
+import com.music.ONEFLIX.data.model.BrowseItem
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.LibraryState
+import com.music.ONEFLIX.data.model.LikeStatus
+import com.music.ONEFLIX.data.model.MoodGenre
+import com.music.ONEFLIX.data.model.MoodGenreSection
+import com.music.ONEFLIX.data.model.SearchResult
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.model.shelfLayoutFor
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.SongMenu
+import com.music.ONEFLIX.data.model.SubscriptionState
+import com.music.ONEFLIX.data.model.UserPlaylist
+import com.music.ONEFLIX.data.model.VersionPair
+import com.music.ONEFLIX.data.model.VersionTimeMap
+import com.music.ONEFLIX.data.model.WatchTarget
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -834,7 +834,7 @@ object InnertubeParser {
 
     /**
      * "2 hr 43 min" as the "2:43:00" every other row states its runtime in,
-     * which is what [com.music.MUZO.data.model.durationMillis] reads.
+     * which is what [com.music.ONEFLIX.data.model.durationMillis] reads.
      * Null for anything it can't read, such as another language's units.
      */
     private fun episodeRuntime(text: String): String? {
@@ -1140,7 +1140,7 @@ object InnertubeParser {
      * Every other way into a detail page comes from a card that already carried
      * the name and the cover, so nothing used to have to ask. A YouTube Music
      * link tapped outside the app carries a browse id and nothing else — see
-     * [com.music.MUZO.playback.MusicLink] — and a page with a blank title
+     * [com.music.ONEFLIX.playback.MusicLink] — and a page with a blank title
      * over a track list reads as the app having half-loaded.
      */
     fun parseBrowseHeader(root: JsonElement): BrowseHeader? {
@@ -1217,8 +1217,8 @@ object InnertubeParser {
      * header itself on some responses, so both are tried. Absent from a
      * playlist page — YouTube writes these for its own catalogue, not for
      * something a user put together — which is why callers only surface it
-     * for [com.music.MUZO.data.model.BrowseType.ALBUM] and
-     * [com.music.MUZO.data.model.BrowseType.ARTIST].
+     * for [com.music.ONEFLIX.data.model.BrowseType.ALBUM] and
+     * [com.music.ONEFLIX.data.model.BrowseType.ARTIST].
      */
     fun parseDescription(root: JsonElement): String? {
         val shelf = collectRenderers(root, "musicDescriptionShelfRenderer")
@@ -1839,7 +1839,7 @@ private fun JsonElement?.firstRunText(): String? =
  * a square the size of a fingertip.
  *
  * So the size is now decided where the image is drawn rather than here, by
- * [com.music.MUZO.data.model.artworkAt] — which trades up just as freely
+ * [com.music.ONEFLIX.data.model.artworkAt] — which trades up just as freely
  * as it trades down, and is what the player calls.
  */
 private fun JsonArray?.best(): String? = this?.lastOrNull().s("url")

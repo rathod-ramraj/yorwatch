@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
-import com.music.MUZO.R
+import com.music.ONEFLIX.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -54,9 +54,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.data.lyrics.LyricsSource
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.ui.player.edgeScrollSpeed
+import com.music.ONEFLIX.data.lyrics.LyricsSource
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.ui.player.edgeScrollSpeed
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials

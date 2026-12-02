@@ -1,6 +1,6 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.remote.EmbeddedArt
+import com.music.ONEFLIX.data.remote.EmbeddedArt
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

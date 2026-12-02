@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.personalization
+package com.music.ONEFLIX.ui.tv.personalization
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color

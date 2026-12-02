@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,10 +19,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.R
-import com.music.MUZO.data.backup.DriveBackup
-import com.music.MUZO.data.backup.RemoteDevice
-import com.music.MUZO.ui.icons.SfIcons
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.backup.DriveBackup
+import com.music.ONEFLIX.data.backup.RemoteDevice
+import com.music.ONEFLIX.ui.icons.SfIcons
 import kotlinx.coroutines.launch
 
 /**
@@ -36,7 +36,7 @@ import kotlinx.coroutines.launch
  *
  * A page of its own on the app's navigator, so Back leaves it like any other;
  * restoring is confirmed in the app's frosted alert, raised to
- * [com.music.MUZO.MainActivity] through [onConfirmRestore].
+ * [com.music.ONEFLIX.MainActivity] through [onConfirmRestore].
  */
 @Composable
 fun DriveDevicesScreen(

@@ -1,9 +1,9 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.model.ShelfLayout
-import com.music.MUZO.data.model.withoutVideos
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.model.ShelfLayout
+import com.music.ONEFLIX.data.model.withoutVideos
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

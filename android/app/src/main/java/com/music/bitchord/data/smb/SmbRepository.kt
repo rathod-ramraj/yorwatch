@@ -1,8 +1,8 @@
-package com.music.MUZO.data.smb
+package com.music.ONEFLIX.data.smb
 
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.remote.RemoteArtwork
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.remote.RemoteArtwork
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

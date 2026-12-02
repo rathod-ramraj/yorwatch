@@ -34,6 +34,23 @@ val lastfmSecret: String = (
         ?: ""
     ).trim()
 
+val webEnvProps = Properties().apply {
+    val envFile = rootProject.file("../web/.env.local")
+    if (envFile.exists()) envFile.inputStream().use { load(it) }
+}
+val tmdbApiKey: String = (
+    localProps.getProperty("TMDB_API_KEY")
+        ?: System.getenv("TMDB_API_KEY")
+        ?: webEnvProps.getProperty("TMDB_API_KEY")
+        ?: ""
+    ).trim()
+val tmdbBaseUrl: String = (
+    localProps.getProperty("TMDB_BASE_URL")?.trim()?.takeIf { it.isNotEmpty() }
+        ?: System.getenv("TMDB_BASE_URL")?.trim()?.takeIf { it.isNotEmpty() }
+        ?: webEnvProps.getProperty("TMDB_BASE_URL")?.trim()?.takeIf { it.isNotEmpty() }
+        ?: "https://api.tmdb.org/3"
+    ).trimEnd('/')
+
 /*
  * Where Listen Together's party server lives. Not a credential — it is a public
  * URL, and every device in a party has to be pointed at the same one — but it is
@@ -70,7 +87,7 @@ val listenTogetherServer: String = (
 val betaSuffix = ""
 
 android {
-    namespace = "com.music.MUZO"
+    namespace = "com.music.ONEFLIX"
     // InnerTubeX's AAR requires compiling against 37; targetSdk (runtime behaviour) stays 36.
     compileSdk = 37
 
@@ -85,13 +102,13 @@ android {
     defaultConfig {
         // Its own id, so the TV app is a separate install from the phone app
         // rather than an upgrade over it (or under it).
-        applicationId = "com.music.MUZO.tv"
+        applicationId = "com.music.ONEFLIX.tv"
         // 26 keeps reach wide; real-time blur (RenderEffect) kicks in on API 31+,
         // Haze falls back to a translucent scrim below that.
         minSdk = 26
         targetSdk = 36
-        versionCode = rootProject.extra["MUZOVersionCode"] as Int
-        versionName = rootProject.extra["MUZOVersionName"] as String
+        versionCode = rootProject.extra["ONEFLIXVersionCode"] as Int
+        versionName = rootProject.extra["ONEFLIXVersionName"] as String
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -107,10 +124,12 @@ android {
         // shared phone sources, so it gets no server.
         buildConfigField("String", "ADDON_AUTH_URL", "\"\"")
         // The TV APKs share a GitHub release with the phone ones and are told
-        // apart by name (MUZOTV-v1.8.apk, MUZOTV-v1.8_x86_64.apk), so
+        // apart by name (ONEFLIXTV-v1.8.apk, ONEFLIXTV-v1.8_x86_64.apk), so
         // the updater installs the TV app here, never the phone app. See
         // AppUpdateChecker.apkAssetUrl.
-        buildConfigField("String", "UPDATE_APK_PREFIX", "\"MUZOTV-\"")
+        buildConfigField("String", "UPDATE_APK_PREFIX", "\"ONEFLIXTV-\"")
+        buildConfigField("String", "TMDB_API_KEY", "\"${tmdbApiKey.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
+        buildConfigField("String", "TMDB_BASE_URL", "\"${tmdbBaseUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
     }
 
     splits {
@@ -158,12 +177,12 @@ android {
     productFlavors {
         create("dev") {
             dimension = "env"
-            applicationId = "com.dev.MUZO.tv"
-            resValue("string", "app_name", "MUZO TV")
+            applicationId = "com.dev.ONEFLIX.tv"
+            resValue("string", "app_name", "ONEFLIX TV")
         }
         create("prod") {
             dimension = "env"
-            resValue("string", "app_name", "MUZO TV")
+            resValue("string", "app_name", "ONEFLIX TV")
         }
     }
 
@@ -393,7 +412,7 @@ dependencies {
     // a camera scanner and an Activity with it, and nothing here reads a code —
     // a party is joined by tapping somebody else's link or typing six
     // characters. This produces the bit matrix; the drawing is ours, in
-    // [com.music.MUZO.ui.components.QrCode], so the result is styled like
+    // [com.music.ONEFLIX.ui.components.QrCode], so the result is styled like
     // the rest of the app rather than a stock black-and-white bitmap.
     implementation("com.google.zxing:core:3.5.3")
 
@@ -460,8 +479,8 @@ dependencies {
     // ---- Casting: Google Cast sender + the route discovery it sits on ----
     // The framework and the router only. media3-cast is left out on purpose:
     // its CastPlayer hands the receiver whatever URI a MediaItem carries, and
-    // ours are `MUZO://` addresses that only the service's resolver can
-    // turn into a real stream — see [com.music.MUZO.playback.cast.CastPlayback].
+    // ours are `ONEFLIX://` addresses that only the service's resolver can
+    // turn into a real stream — see [com.music.ONEFLIX.playback.cast.CastPlayback].
     implementation("com.google.android.gms:play-services-cast-framework:22.2.0")
     implementation("androidx.mediarouter:mediarouter:1.8.1")
 
@@ -505,10 +524,10 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
             .drop(1)
             .mapNotNull { line -> line.split('\t').takeIf { it.size == 2 && it[1] == "device" }?.get(0) }
         serials.forEach { serial ->
-            logger.lifecycle("verifyDevInstall: compiling com.dev.MUZO on $serial")
+            logger.lifecycle("verifyDevInstall: compiling com.dev.ONEFLIX on $serial")
             ProcessBuilder(
                 adbPath, "-s", serial, "shell", "cmd", "package", "compile",
-                "-m", "verify", "-f", "com.dev.MUZO",
+                "-m", "verify", "-f", "com.dev.ONEFLIX",
             ).inheritIO().start().waitFor()
         }
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MUZO Project
+ * Copyright (C) 2026 ONEFLIX Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -7,7 +7,7 @@
  *
  *      http://www.apache.org/licenses/LICENSE-2.0
  */
-package com.music.MUZO.playback.audio.bitperfect
+package com.music.ONEFLIX.playback.audio.bitperfect
 
 import android.media.AudioTrack
 import android.os.SystemClock
@@ -42,7 +42,7 @@ import kotlin.math.abs
  * ignored. Nothing upstream may scale a sample, and a speed other than 1x
  * would have to be resampled to be heard.
  *
- * The one exception, only with [com.music.MUZO.data.settings.AppSettings.convertForLimitedDac]
+ * The one exception, only with [com.music.ONEFLIX.data.settings.AppSettings.convertForLimitedDac]
  * on, is a track the DAC cannot take at all. [DacFormatConverter] then fits it
  * to what the transport opened at, and the status says so.
  *

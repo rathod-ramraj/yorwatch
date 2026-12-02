@@ -1,8 +1,8 @@
-package com.music.MUZO.data.stats
+package com.music.ONEFLIX.data.stats
 
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.durationMillis
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.durationMillis
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

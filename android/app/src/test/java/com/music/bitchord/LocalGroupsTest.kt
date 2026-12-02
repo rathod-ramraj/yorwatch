@@ -1,10 +1,10 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.LocalGroups
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.download.DownloadedCollection
-import com.music.MUZO.download.Downloads
+import com.music.ONEFLIX.data.LocalGroups
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.download.DownloadedCollection
+import com.music.ONEFLIX.download.Downloads
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

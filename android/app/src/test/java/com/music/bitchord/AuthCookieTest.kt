@@ -1,6 +1,6 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.auth.AuthStore
+import com.music.ONEFLIX.auth.AuthStore
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

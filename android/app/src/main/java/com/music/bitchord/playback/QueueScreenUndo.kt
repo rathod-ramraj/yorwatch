@@ -1,18 +1,18 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-const val ACTION_QUEUE_REMOVE_WITH_UNDO = "com.music.MUZO.action.QUEUE_REMOVE_WITH_UNDO"
-const val ACTION_QUEUE_REMOVE_ENTRIES_WITH_UNDO = "com.music.MUZO.action.QUEUE_REMOVE_ENTRIES_WITH_UNDO"
-const val ACTION_QUEUE_CLEAR_WITH_UNDO = "com.music.MUZO.action.QUEUE_CLEAR_WITH_UNDO"
-const val ACTION_QUEUE_UNDO = "com.music.MUZO.action.QUEUE_UNDO"
-const val EXTRA_QUEUE_UNDO_TOKEN = "MUZO.queueUndo.token"
-const val EXTRA_QUEUE_BULK_MEDIA_IDS = "MUZO.queueBulk.mediaIds"
-const val EXTRA_QUEUE_BULK_ENTRY_IDS = "MUZO.queueBulk.entryIds"
-const val EXTRA_QUEUE_BULK_ENTRY_ID_PRESENT = "MUZO.queueBulk.entryIdPresent"
-const val EXTRA_QUEUE_BULK_OCCURRENCES = "MUZO.queueBulk.occurrences"
+const val ACTION_QUEUE_REMOVE_WITH_UNDO = "com.music.ONEFLIX.action.QUEUE_REMOVE_WITH_UNDO"
+const val ACTION_QUEUE_REMOVE_ENTRIES_WITH_UNDO = "com.music.ONEFLIX.action.QUEUE_REMOVE_ENTRIES_WITH_UNDO"
+const val ACTION_QUEUE_CLEAR_WITH_UNDO = "com.music.ONEFLIX.action.QUEUE_CLEAR_WITH_UNDO"
+const val ACTION_QUEUE_UNDO = "com.music.ONEFLIX.action.QUEUE_UNDO"
+const val EXTRA_QUEUE_UNDO_TOKEN = "ONEFLIX.queueUndo.token"
+const val EXTRA_QUEUE_BULK_MEDIA_IDS = "ONEFLIX.queueBulk.mediaIds"
+const val EXTRA_QUEUE_BULK_ENTRY_IDS = "ONEFLIX.queueBulk.entryIds"
+const val EXTRA_QUEUE_BULK_ENTRY_ID_PRESENT = "ONEFLIX.queueBulk.entryIdPresent"
+const val EXTRA_QUEUE_BULK_OCCURRENCES = "ONEFLIX.queueBulk.occurrences"
 
 /** Process-local, latest-only UI feedback; never persisted or sent to a party. */
 data class QueueUndoNotice(val token: String, val message: String)

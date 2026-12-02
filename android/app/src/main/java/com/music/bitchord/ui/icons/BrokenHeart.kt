@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.icons
+package com.music.ONEFLIX.ui.icons
 
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color

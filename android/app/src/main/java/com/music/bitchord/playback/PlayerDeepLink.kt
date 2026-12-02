@@ -1,4 +1,4 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.content.Intent
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -10,9 +10,9 @@ import kotlinx.coroutines.flow.asStateFlow
  *
  * Tapping a widget's artwork should land on the now-playing sheet, and there is
  * nothing to hand that intent to: whether the sheet is up is `showNowPlaying`, a
- * `remember`ed boolean inside `MUZOApp`, which only exists once the
+ * `remember`ed boolean inside `ONEFLIXApp`, which only exists once the
  * composition is running and which
- * [MainActivity][com.music.MUZO.MainActivity] cannot reach. Because the
+ * [MainActivity][com.music.ONEFLIX.MainActivity] cannot reach. Because the
  * activity is `singleTask`, the intent also arrives down two different paths
  * depending on whether the app happened to be alive — `onCreate` for a cold
  * launch, `onNewIntent` for every other time — so both relay through here and
@@ -21,7 +21,7 @@ import kotlinx.coroutines.flow.asStateFlow
 object PlayerDeepLink {
 
     /** Set on the widget's artwork intent. Nothing else sets it. */
-    const val EXTRA_OPEN_PLAYER = "MUZO.openPlayer"
+    const val EXTRA_OPEN_PLAYER = "ONEFLIX.openPlayer"
 
     private val _pending = MutableStateFlow(false)
 

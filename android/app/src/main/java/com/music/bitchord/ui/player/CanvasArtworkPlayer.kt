@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -58,14 +58,14 @@ import androidx.media3.common.VideoSize
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
-import com.music.MUZO.ui.graphics.FADE_CURVE_STOPS
-import com.music.MUZO.ui.graphics.smootherStep
-import com.music.MUZO.ui.rememberIsForeground
+import com.music.ONEFLIX.ui.graphics.FADE_CURVE_STOPS
+import com.music.ONEFLIX.ui.graphics.smootherStep
+import com.music.ONEFLIX.ui.rememberIsForeground
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
-import com.music.MUZO.data.Http
-import com.music.MUZO.data.canvas.CanvasArtwork
-import com.music.MUZO.data.canvas.CanvasCache
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.data.canvas.CanvasArtwork
+import com.music.ONEFLIX.data.canvas.CanvasCache
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -160,7 +160,7 @@ internal fun AndroidCanvasArtworkPlayer(
      * which is worth following as it plays rather than settling on whatever
      * colours its opening frame happened to have. That holds for every
      * source, not just
-     * [CanvasSource.SPOTIFY][com.music.MUZO.data.canvas.CanvasSource.SPOTIFY]:
+     * [CanvasSource.SPOTIFY][com.music.ONEFLIX.data.canvas.CanvasSource.SPOTIFY]:
      * a clip is a clip, and one that pans or cuts changes colour under its own
      * still sleeve exactly the same way regardless of who published it. Null
      * when a caller has nothing worth re-tinting off a moving colour at all —

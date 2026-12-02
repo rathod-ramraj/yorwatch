@@ -1,6 +1,6 @@
-package com.music.MUZO.data.remote
+package com.music.ONEFLIX.data.remote
 
-import com.music.MUZO.data.model.UiState
+import com.music.ONEFLIX.data.model.UiState
 
 /**
  * What a remote library page shows for a listing. A failed listing names

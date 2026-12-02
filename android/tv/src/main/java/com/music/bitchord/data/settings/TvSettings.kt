@@ -1,4 +1,4 @@
-package com.music.MUZO.data.settings
+package com.music.ONEFLIX.data.settings
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -19,9 +19,9 @@ enum class TvPlayerStyle(val label: String) {
 
 /**
  * The Android TV app's own preferences. They live in the same preferences file
- * as [AppSettings] — `MUZO_settings` — under `tv_`-prefixed keys, so the
+ * as [AppSettings] — `ONEFLIX_settings` — under `tv_`-prefixed keys, so the
  * phone's settings class carries nothing of TV. Loaded by
- * [com.music.MUZO.data.TvStartup] before anything reads them.
+ * [com.music.ONEFLIX.data.TvStartup] before anything reads them.
  */
 object TvSettings {
     private lateinit var prefs: SharedPreferences
@@ -69,7 +69,7 @@ object TvSettings {
     }
 
     fun init(context: Context) {
-        init(context.getSharedPreferences("MUZO_settings", Context.MODE_PRIVATE))
+        init(context.getSharedPreferences("ONEFLIX_settings", Context.MODE_PRIVATE))
     }
 
     private fun save(edit: SharedPreferences.Editor.() -> Unit) {

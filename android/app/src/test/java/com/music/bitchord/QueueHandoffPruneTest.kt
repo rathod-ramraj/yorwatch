@@ -1,11 +1,11 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.playback.QueueCoordinator
-import com.music.MUZO.playback.toMediaItem
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.playback.QueueCoordinator
+import com.music.ONEFLIX.playback.toMediaItem
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.lang.reflect.Proxy

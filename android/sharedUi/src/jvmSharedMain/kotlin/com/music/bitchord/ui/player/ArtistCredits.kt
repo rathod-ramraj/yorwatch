@@ -1,9 +1,9 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
-import com.music.MUZO.data.model.ArtistCredit
-import com.music.MUZO.data.model.ArtistNameIndex
-import com.music.MUZO.data.model.ArtistRef
-import com.music.MUZO.data.model.CreditJoiner
+import com.music.ONEFLIX.data.model.ArtistCredit
+import com.music.ONEFLIX.data.model.ArtistNameIndex
+import com.music.ONEFLIX.data.model.ArtistRef
+import com.music.ONEFLIX.data.model.CreditJoiner
 
 /**
  * The credits to draw for a track, and how the line is cut into the stretches

@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
@@ -44,10 +44,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.R
-import com.music.MUZO.data.lyrics.TRANSLATION_LANGUAGES
-import com.music.MUZO.data.lyrics.translationLanguageName
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.lyrics.TRANSLATION_LANGUAGES
+import com.music.ONEFLIX.data.lyrics.translationLanguageName
+import com.music.ONEFLIX.data.settings.AppSettings
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials

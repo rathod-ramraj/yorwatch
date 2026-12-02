@@ -1,6 +1,6 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.download.Downloads
+import com.music.ONEFLIX.download.Downloads
 import kotlinx.coroutines.Dispatchers
 import org.junit.Assert.assertNotSame
 import org.junit.Test

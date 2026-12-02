@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MUZO Project
+ * Copyright (C) 2026 ONEFLIX Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -8,13 +8,13 @@
  *      http://www.apache.org/licenses/LICENSE-2.0
  */
 
-package com.music.MUZO.playback.audio
+package com.music.ONEFLIX.playback.audio
 
 import android.media.AudioFormat
-import com.music.MUZO.data.settings.OutputPcmMode
-import com.music.MUZO.playback.AudioOutputPolicy
-import com.music.MUZO.playback.AudioRouting
-import com.music.MUZO.playback.audio.bluetooth.BluetoothTelemetry
+import com.music.ONEFLIX.data.settings.OutputPcmMode
+import com.music.ONEFLIX.playback.AudioOutputPolicy
+import com.music.ONEFLIX.playback.AudioRouting
+import com.music.ONEFLIX.playback.audio.bluetooth.BluetoothTelemetry
 
 /**
  * Output transport mechanism selected by the universal best-path engine.
@@ -103,9 +103,9 @@ data class OutputNegotiationResult(
  * 4. Safe fallback.
  *
  * This describes the ordinary sink only. A track on the bit-perfect output
- * ([com.music.MUZO.playback.audio.bitperfect.BitPerfectRoutingSink])
+ * ([com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectRoutingSink])
  * never reaches it, and reports through
- * [com.music.MUZO.playback.audio.bitperfect.BitPerfectOutput.status].
+ * [com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectOutput.status].
  *
  * Core Rules:
  * - Internal DSP is ALWAYS canonical Float32.

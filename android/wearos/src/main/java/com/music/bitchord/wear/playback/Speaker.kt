@@ -1,4 +1,4 @@
-package com.music.MUZO.wear.playback
+package com.music.ONEFLIX.wear.playback
 
 import android.content.ComponentName
 import android.content.Context
@@ -17,7 +17,7 @@ import com.google.android.gms.wearable.Wearable
 import com.google.common.util.concurrent.ListenableFuture
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
-import com.music.MUZO.wear.WearProtocol as P
+import com.music.ONEFLIX.wear.WearProtocol as P
 
 /**
  * This watch as the phone's speaker.

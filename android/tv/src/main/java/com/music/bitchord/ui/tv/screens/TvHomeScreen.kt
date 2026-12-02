@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.screens
+package com.music.ONEFLIX.ui.tv.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,24 +23,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.media3.session.MediaController
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.playback.playSongs
-import com.music.MUZO.ui.MainViewModel
-import com.music.MUZO.ui.tv.components.TvActivityIndicator
-import com.music.MUZO.ui.tv.components.TvCard
-import com.music.MUZO.ui.tv.components.TvChromeScrollEffect
-import com.music.MUZO.ui.tv.components.TvEmptyState
-import com.music.MUZO.ui.tv.components.TvErrorState
-import com.music.MUZO.ui.tv.components.ProvideTvFeedScrolling
-import com.music.MUZO.ui.tv.components.TvLockup
-import com.music.MUZO.ui.tv.components.TvShelf
-import com.music.MUZO.ui.tv.components.TvShelfPlaceholder
-import com.music.MUZO.ui.tv.dialogs.TvSongMenu
-import com.music.MUZO.ui.tv.theme.TvDimensions
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.playback.playSongs
+import com.music.ONEFLIX.ui.MainViewModel
+import com.music.ONEFLIX.ui.tv.components.TvActivityIndicator
+import com.music.ONEFLIX.ui.tv.components.TvCard
+import com.music.ONEFLIX.ui.tv.components.TvChromeScrollEffect
+import com.music.ONEFLIX.ui.tv.components.TvEmptyState
+import com.music.ONEFLIX.ui.tv.components.TvErrorState
+import com.music.ONEFLIX.ui.tv.components.ProvideTvFeedScrolling
+import com.music.ONEFLIX.ui.tv.components.TvLockup
+import com.music.ONEFLIX.ui.tv.components.TvShelf
+import com.music.ONEFLIX.ui.tv.components.TvShelfPlaceholder
+import com.music.ONEFLIX.ui.tv.dialogs.TvSongMenu
+import com.music.ONEFLIX.ui.tv.theme.TvDimensions
 import kotlinx.coroutines.launch
 
 @Composable

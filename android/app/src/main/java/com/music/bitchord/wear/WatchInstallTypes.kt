@@ -1,7 +1,7 @@
-package com.music.MUZO.wear
+package com.music.ONEFLIX.wear
 
 /**
- * What Settings → "MUZO for Wear OS" draws, kept apart from
+ * What Settings → "ONEFLIX for Wear OS" draws, kept apart from
  * [WatchInstaller] so the TV build — which replaces that file with a stub —
  * still has the types.
  */
@@ -19,7 +19,7 @@ enum class WatchAppStatus {
     /** Asked; no answer yet. */
     CHECKING,
 
-    /** This build of MUZO (dev or prod) isn't on the watch. */
+    /** This build of ONEFLIX (dev or prod) isn't on the watch. */
     NOT_INSTALLED,
 
     /** The watch has exactly the build this phone carries. */
@@ -32,7 +32,7 @@ enum class WatchAppStatus {
     UNKNOWN,
 }
 
-/** Sending this phone's watch build to a watch that already has MUZO. */
+/** Sending this phone's watch build to a watch that already has ONEFLIX. */
 sealed interface WatchUpdateState {
     data object Idle : WatchUpdateState
     data class Sending(val nodeId: String) : WatchUpdateState

@@ -1,4 +1,4 @@
-package com.music.MUZO.data.scrobbling
+package com.music.ONEFLIX.data.scrobbling
 
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.okhttp.OkHttp
@@ -86,7 +86,7 @@ object LastFM {
         extra: Map<String, String> = emptyMap(),
         format: String = "json",
     ) {
-        headers.append(HttpHeaders.UserAgent, "MUZO (https://github.com/rathod-ramraj/MOZO)")
+        headers.append(HttpHeaders.UserAgent, "ONEFLIX (https://github.com/rathod-ramraj/MOZO)")
         val paramsForSig =
             mutableMapOf(
                 "method" to method,

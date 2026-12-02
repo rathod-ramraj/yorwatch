@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
-import com.music.MUZO.R
+import com.music.ONEFLIX.R
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -52,21 +52,21 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import com.music.MUZO.data.model.ROW_ART_PX
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.artworkAt
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.ui.components.thumbnailBorder
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
-import com.music.MUZO.playback.MusicOnlyPlayback
-import com.music.MUZO.ui.player.PlayerDock
-import com.music.MUZO.ui.player.PlayerSkipGlyph
-import com.music.MUZO.ui.player.PlayerSkipMotion
-import com.music.MUZO.ui.player.rememberPlayerSkipMotion
-import com.music.MUZO.ui.player.PlayerPlayPauseGlyph
-import com.music.MUZO.ui.player.rememberPlayerPlayPauseMotion
-import com.music.MUZO.ui.player.AndroidMusicVideo
+import com.music.ONEFLIX.data.model.ROW_ART_PX
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.artworkAt
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.ui.components.thumbnailBorder
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.playback.MusicOnlyPlayback
+import com.music.ONEFLIX.ui.player.PlayerDock
+import com.music.ONEFLIX.ui.player.PlayerSkipGlyph
+import com.music.ONEFLIX.ui.player.PlayerSkipMotion
+import com.music.ONEFLIX.ui.player.rememberPlayerSkipMotion
+import com.music.ONEFLIX.ui.player.PlayerPlayPauseGlyph
+import com.music.ONEFLIX.ui.player.rememberPlayerPlayPauseMotion
+import com.music.ONEFLIX.ui.player.AndroidMusicVideo
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.animation.core.animateDpAsState
@@ -359,7 +359,7 @@ fun MiniPlayer(
     onNext: () -> Unit,
     onPrevious: () -> Unit,
     onExpand: () -> Unit,
-    /** @see com.music.MUZO.data.listentogether.ListenTogether.State.controlsLocked */
+    /** @see com.music.ONEFLIX.data.listentogether.ListenTogether.State.controlsLocked */
     controlsLocked: Boolean = false,
     onBlockedControl: () -> Unit = {},
     /** Where the player's artwork lands when it closes into this bar. */

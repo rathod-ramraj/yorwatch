@@ -1,23 +1,23 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.unit.IntSize
-import com.music.MUZO.data.canvas.CanvasArtwork
-import com.music.MUZO.data.listentogether.PartyMember
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.lyrics.LyricsSource
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AudioQuality
-import com.music.MUZO.data.settings.LastPlayerScreen
-import com.music.MUZO.data.settings.PlayerTheme
-import com.music.MUZO.data.settings.SmartAnalysis
-import com.music.MUZO.data.settings.MixBlend
-import com.music.MUZO.data.settings.MixTransitionView
-import com.music.MUZO.data.settings.TransitionWindow
-import com.music.MUZO.playback.AutoMixVisualState
+import com.music.ONEFLIX.data.canvas.CanvasArtwork
+import com.music.ONEFLIX.data.listentogether.PartyMember
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricsSource
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AudioQuality
+import com.music.ONEFLIX.data.settings.LastPlayerScreen
+import com.music.ONEFLIX.data.settings.PlayerTheme
+import com.music.ONEFLIX.data.settings.SmartAnalysis
+import com.music.ONEFLIX.data.settings.MixBlend
+import com.music.ONEFLIX.data.settings.MixTransitionView
+import com.music.ONEFLIX.data.settings.TransitionWindow
+import com.music.ONEFLIX.playback.AutoMixVisualState
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -149,7 +149,7 @@ interface PlayerHost {
     val castState: StateFlow<CastUi> get() = NoCast
 
     /**
-     * The MUZO watch app as an output: the watch plays the queue the way a
+     * The ONEFLIX watch app as an output: the watch plays the queue the way a
      * Cast receiver does. Absent, and so never drawn, where there is no watch.
      */
     val watchOutput: StateFlow<WatchOutputUi> get() = NoWatch
@@ -230,7 +230,7 @@ private val NoWatch = MutableStateFlow(WatchOutputUi())
 
 /** What the output drawer needs to draw the watch's row. */
 data class WatchOutputUi(
-    /** A watch with MUZO on it is in reach. False (and not [active]) hides the row. */
+    /** A watch with ONEFLIX on it is in reach. False (and not [active]) hides the row. */
     val available: Boolean = false,
     /** What the watch calls itself; the drawer has a generic name for when it says nothing. */
     val name: String? = null,

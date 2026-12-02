@@ -1,4 +1,4 @@
-package com.music.MUZO.download
+package com.music.ONEFLIX.download
 
 import android.Manifest
 import android.app.Application
@@ -25,13 +25,13 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import com.music.MUZO.R
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.LikeState
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.model.LikeStatus
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.LikeState
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.model.LikeStatus
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -64,11 +64,11 @@ import java.util.concurrent.TimeUnit
  */
 object PlaylistSync {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
     private const val PERIODIC_WORK = "playlist_sync"
     private const val ONE_OFF_WORK = "playlist_sync_now"
     private const val LIKED_WORK = "liked_sync_soon"
-    private const val PREFS = "MUZO_playlist_sync"
+    private const val PREFS = "ONEFLIX_playlist_sync"
     private const val KEY_LAST_CHECK = "last_complete_check"
     private const val CHANNEL_ID = "playlist_updates"
     internal const val KEY_APPROVED = "approved"

@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,13 +9,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.lyrics.LyricsSource
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.playback.PlaybackPosition
-import com.music.MUZO.sharedui.resources.*
-import com.music.MUZO.ui.LyricsProviderState
-import com.music.MUZO.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricsSource
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.playback.PlaybackPosition
+import com.music.ONEFLIX.sharedui.resources.*
+import com.music.ONEFLIX.ui.LyricsProviderState
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import org.jetbrains.compose.resources.stringArrayResource

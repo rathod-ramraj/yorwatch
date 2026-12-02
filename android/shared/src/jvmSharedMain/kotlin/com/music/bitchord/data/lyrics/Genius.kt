@@ -1,6 +1,6 @@
-package com.music.MUZO.data.lyrics
+package com.music.ONEFLIX.data.lyrics
 
-import com.music.MUZO.data.Http
+import com.music.ONEFLIX.data.Http
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -50,7 +50,7 @@ object Genius {
      * which travels up as "no lyrics for this track" — indistinguishable from
      * a song Genius genuinely does not have.
      */
-    private const val USER_AGENT = "MUZO"
+    private const val USER_AGENT = "ONEFLIX"
 
     private val json by lazy { Json { ignoreUnknownKeys = true; isLenient = true } }
 

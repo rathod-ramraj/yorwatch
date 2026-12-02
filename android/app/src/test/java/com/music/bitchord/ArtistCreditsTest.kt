@@ -1,12 +1,12 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.ArtistCredit
-import com.music.MUZO.data.model.ArtistNameIndex
-import com.music.MUZO.data.model.ArtistRef
-import com.music.MUZO.data.model.completeArtistCredits
-import com.music.MUZO.data.model.creditSegments
-import com.music.MUZO.data.scrobbling.primaryArtist
-import com.music.MUZO.ui.player.artistCredits
+import com.music.ONEFLIX.data.model.ArtistCredit
+import com.music.ONEFLIX.data.model.ArtistNameIndex
+import com.music.ONEFLIX.data.model.ArtistRef
+import com.music.ONEFLIX.data.model.completeArtistCredits
+import com.music.ONEFLIX.data.model.creditSegments
+import com.music.ONEFLIX.data.scrobbling.primaryArtist
+import com.music.ONEFLIX.ui.player.artistCredits
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Assert.assertNull

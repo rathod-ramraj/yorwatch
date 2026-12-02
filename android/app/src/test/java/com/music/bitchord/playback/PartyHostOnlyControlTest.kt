@@ -1,9 +1,9 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.listentogether.PartyMember
-import com.music.MUZO.data.listentogether.PartyPlayback
-import com.music.MUZO.data.listentogether.PartySnapshot
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.listentogether.PartyMember
+import com.music.ONEFLIX.data.listentogether.PartyPlayback
+import com.music.ONEFLIX.data.listentogether.PartySnapshot
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

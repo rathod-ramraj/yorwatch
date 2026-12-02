@@ -1,10 +1,10 @@
-package com.music.MUZO.data.stats
+package com.music.ONEFLIX.data.stats
 
 import android.content.Context
 import android.net.Uri
-import com.music.MUZO.BuildConfig
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.SearchHistory
+import com.music.ONEFLIX.BuildConfig
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.SearchHistory
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.ExperimentalSerializationApi
@@ -56,7 +56,7 @@ object Backup {
 
     /** A suggested filename, dated so successive exports don't collide. */
     fun suggestedName(): String =
-        "MUZO-backup-${DateTimeFormatter.ofPattern("yyyy-MM-dd").format(
+        "ONEFLIX-backup-${DateTimeFormatter.ofPattern("yyyy-MM-dd").format(
             Instant.now().atZone(ZoneId.systemDefault()),
         )}.json"
 
@@ -126,10 +126,10 @@ object Backup {
     @OptIn(ExperimentalSerializationApi::class)
     suspend fun readFrom(input: InputStream): Summary = withContext(Dispatchers.IO) {
         val file = runCatching { json.decodeFromStream(BackupFile.serializer(), input) }
-            .getOrElse { error("That doesn't look like a MUZO backup") }
+            .getOrElse { error("That doesn't look like a ONEFLIX backup") }
         require(file.app == APP_TAG) { "That backup is from another app" }
         require(file.version <= SCHEMA_VERSION) {
-            "That backup was written by a newer version of MUZO"
+            "That backup was written by a newer version of ONEFLIX"
         }
 
         ListeningStats.importAll(file.listening)
@@ -153,7 +153,7 @@ object Backup {
         val at: String,
     )
 
-    private const val APP_TAG = "MUZO"
+    private const val APP_TAG = "ONEFLIX"
 
     /**
      * Bump when the shape below stops being readable by an older build. A file

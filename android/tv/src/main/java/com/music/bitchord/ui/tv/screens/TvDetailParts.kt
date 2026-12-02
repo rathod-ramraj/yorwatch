@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.screens
+package com.music.ONEFLIX.ui.tv.screens
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
@@ -22,12 +22,12 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.music.MUZO.ui.icons.MUZOIcons
-import com.music.MUZO.ui.tv.components.tvClick
-import com.music.MUZO.ui.tv.components.tvInitialFocus
-import com.music.MUZO.ui.tv.components.tvLift
-import com.music.MUZO.ui.tv.components.tvPlatter
-import com.music.MUZO.ui.tv.theme.TvGlass
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
+import com.music.ONEFLIX.ui.tv.components.tvClick
+import com.music.ONEFLIX.ui.tv.components.tvInitialFocus
+import com.music.ONEFLIX.ui.tv.components.tvLift
+import com.music.ONEFLIX.ui.tv.components.tvPlatter
+import com.music.ONEFLIX.ui.tv.theme.TvGlass
 
 /**
  * The phone's action row, as icon-only circles: Shuffle, a larger Play, and —
@@ -55,14 +55,14 @@ internal fun TvActionRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         TvCircleAction(
-            icon = MUZOIcons.Shuffle,
+            icon = ONEFLIXIcons.Shuffle,
             contentDescription = "Shuffle",
             size = 43.dp,
             enabled = canPlay,
             onClick = onShuffle,
         )
         TvCircleAction(
-            icon = MUZOIcons.Play,
+            icon = ONEFLIXIcons.Play,
             contentDescription = "Play",
             size = 58.dp,
             iconScale = 0.5f,

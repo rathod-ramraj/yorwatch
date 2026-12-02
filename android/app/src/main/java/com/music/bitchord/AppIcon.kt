@@ -1,4 +1,4 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import android.content.ComponentName
 import android.content.Context
@@ -13,7 +13,7 @@ import android.content.pm.PackageManager
  * The glass icons are adaptive icons whose foreground already holds the finished
  * icon in its own shape (Apple squircle, Samsung squircle or Pixel circle), so
  * [previewRes] — that foreground — shows the variant as designed rather than
- * through the device's launcher mask. When [AppName.MUZO] is active, the alias
+ * through the device's launcher mask. When [AppName.ONEFLIX] is active, the alias
  * keeps the original bare name so a choice made before an update stays enabled.
  */
 enum class AppIcon(val alias: String, val iconRes: Int, val labelRes: Int, val previewRes: Int? = null) {
@@ -42,10 +42,10 @@ enum class AppIcon(val alias: String, val iconRes: Int, val labelRes: Int, val p
     PixelNeonViolet("LauncherPixelNeonViolet", R.mipmap.ic_pixel_neon_violet, R.string.app_icon_pixel_neon_violet, R.mipmap.ic_pixel_neon_violet_foreground);
 
     companion object {
-        private const val ALIAS_PACKAGE = "com.music.MUZO"
+        private const val ALIAS_PACKAGE = "com.music.ONEFLIX"
 
         internal fun aliasName(icon: AppIcon, name: AppName): String =
-            if (name == AppName.MUZO) icon.alias else "${icon.alias}_${name.aliasSuffix}"
+            if (name == AppName.ONEFLIX) icon.alias else "${icon.alias}_${name.aliasSuffix}"
 
         private val aliasLookup: Map<String, Pair<AppIcon, AppName>> by lazy {
             buildMap(AppIcon.entries.size * AppName.entries.size) {
@@ -73,7 +73,7 @@ enum class AppIcon(val alias: String, val iconRes: Int, val labelRes: Int, val p
                 if (state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) return pair
                 if (fallback == null) fallback = pair
             }
-            return fallback ?: (Default to AppName.MUZO)
+            return fallback ?: (Default to AppName.ONEFLIX)
         }
 
         fun current(context: Context): AppIcon = currentSelection(context).first
@@ -124,7 +124,7 @@ enum class AppIcon(val alias: String, val iconRes: Int, val labelRes: Int, val p
  * entries in AndroidManifest.xml so both the icon and label can be changed independently.
  */
 enum class AppName(val aliasSuffix: String, val labelRes: Int) {
-    MUZO("", R.string.app_name),
+    ONEFLIX("", R.string.app_name),
     MOZO("MOZO", R.string.app_name_mozo),
     BitChord("BitChord", R.string.app_name_bitchord),
     Spotify("Spotify", R.string.app_name_spotify),

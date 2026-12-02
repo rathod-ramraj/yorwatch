@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.replay.year
+package com.music.ONEFLIX.ui.replay.year
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -6,11 +6,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.stats.ArtistFacts
-import com.music.MUZO.data.stats.ListeningStats
-import com.music.MUZO.data.stats.RankedSong
-import com.music.MUZO.data.stats.ReplayYearData
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.stats.ArtistFacts
+import com.music.ONEFLIX.data.stats.ListeningStats
+import com.music.ONEFLIX.data.stats.RankedSong
+import com.music.ONEFLIX.data.stats.ReplayYearData
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.Month

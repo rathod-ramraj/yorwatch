@@ -1,17 +1,17 @@
-package com.music.MUZO.data.sources
+package com.music.ONEFLIX.data.sources
 
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.sources.addon.AddonAuth
-import com.music.MUZO.data.sources.addon.AddonClient
-import com.music.MUZO.data.sources.addon.AddonException
-import com.music.MUZO.data.sources.addon.AddonManifest
-import com.music.MUZO.data.sources.addon.AddonNotFound
-import com.music.MUZO.data.sources.addon.AddonStream
-import com.music.MUZO.data.sources.addon.AddonTrack
-import com.music.MUZO.data.sources.addon.AddonUnavailable
-import com.music.MUZO.playback.StreamContainer
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.sources.addon.AddonAuth
+import com.music.ONEFLIX.data.sources.addon.AddonClient
+import com.music.ONEFLIX.data.sources.addon.AddonException
+import com.music.ONEFLIX.data.sources.addon.AddonManifest
+import com.music.ONEFLIX.data.sources.addon.AddonNotFound
+import com.music.ONEFLIX.data.sources.addon.AddonStream
+import com.music.ONEFLIX.data.sources.addon.AddonTrack
+import com.music.ONEFLIX.data.sources.addon.AddonUnavailable
+import com.music.ONEFLIX.playback.StreamContainer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Collections
@@ -48,7 +48,7 @@ class AddonSource(
      *
      * Two things need them after the fact and neither is reachable from a bare
      * id. The first is the duration the catalogue claimed, which
-     * [QualityUpgrade][com.music.MUZO.playback.QualityUpgrade] checks a
+     * [QualityUpgrade][com.music.ONEFLIX.playback.QualityUpgrade] checks a
      * substitute against before cutting it into a track already playing — a
      * match on title and artist alone has put a 189s cut under a 163s
      * recording before. The second is the row's own `streamURL`, which the
@@ -87,7 +87,7 @@ class AddonSource(
      * rather than after it. The manifest is the client's shared, cached copy,
      * which the request was about to read for its settings anyway.
      *
-     * An addon that doesn't declare `MUZOAuth` is out of date but still
+     * An addon that doesn't declare `ONEFLIXAuth` is out of date but still
      * used: the sources screen flags it, and nothing is sent to it but the
      * plain requests it has always had. One that declares it needs this device
      * verified. While the device was just refused, every request would fail
@@ -98,7 +98,7 @@ class AddonSource(
         if (shutOut(what)) return false
         val declared = refreshPolicy()
         if (shutOut(what)) return false
-        if ((declared ?: live.MUZOAuth) != true) return true
+        if ((declared ?: live.ONEFLIXAuth) != true) return true
         AddonAuth.standingRefusal()?.let { reason ->
             if (reason != loggedRefusal) {
                 loggedRefusal = reason
@@ -117,7 +117,7 @@ class AddonSource(
     /**
      * Reads the manifest (the client's cached copy when there is one) and
      * stores what it says. An addon with no usable manifest is recorded as out
-     * of date, since it has nowhere to declare `MUZOAuth`; a manifest that
+     * of date, since it has nowhere to declare `ONEFLIXAuth`; a manifest that
      * merely couldn't be fetched just now changes nothing.
      *
      * Returns whether the addon is up to date by what was just read, or null
@@ -127,7 +127,7 @@ class AddonSource(
         client.manifest().fold(
             onSuccess = { manifest ->
                 recordPolicy(manifest)
-                manifest.requiresMUZOAuth
+                manifest.requiresONEFLIXAuth
             },
             onFailure = { failure ->
                 if (failure is AddonException) {
@@ -145,7 +145,7 @@ class AddonSource(
             manifest.downloadsAllowed,
             manifest.requiresLosslessOutput,
             manifest.qualityOptions,
-            manifest.requiresMUZOAuth,
+            manifest.requiresONEFLIXAuth,
         )
 
     // ── Health ────────────────────────────────────────────────────────────
@@ -175,8 +175,8 @@ class AddonSource(
                 // because otherwise the row reads healthy while every search
                 // fails, and the reason is only in the log. One that doesn't ask
                 // is out of date, which the row flags on its own line, but works.
-                if (manifest.requiresMUZOAuth) client.checkAuth().exceptionOrNull()?.let { failure ->
-                    val reason = failure.message ?: "MUZO couldn't verify this device"
+                if (manifest.requiresONEFLIXAuth) client.checkAuth().exceptionOrNull()?.let { failure ->
+                    val reason = failure.message ?: "ONEFLIX couldn't verify this device"
                     return@fold if (failure is AddonUnavailable) {
                         SourceHealth.Unreachable(reason)
                     } else {
@@ -194,7 +194,7 @@ class AddonSource(
                 // No readable manifest is not the same as no addon: one that
                 // never published a manifest still answers a search, and is
                 // healthy the moment it does. It has nowhere to declare
-                // `MUZOAuth`, though, so it is recorded as out of date and
+                // `ONEFLIXAuth`, though, so it is recorded as out of date and
                 // the row flags that on its own line.
                 if (failure is AddonException) SourceRegistry.markAddonOutdated(config.id)
                 if (client.probeSearch().isSuccess) {
@@ -246,7 +246,7 @@ class AddonSource(
      * where the best the catalogue holds is exactly what should be shown.
      *
      * The order is left exactly as it arrived.
-     * [TrackMatcher][com.music.MUZO.data.sources.TrackMatcher] decides which
+     * [TrackMatcher][com.music.ONEFLIX.data.sources.TrackMatcher] decides which
      * rows are the recording and [SourceResolver] decides which to open; an
      * addon knows its own catalogue better than a re-sort here would.
      */
@@ -404,7 +404,7 @@ class AddonSource(
         if (answer.isEncrypted) {
             TrackLog.w(
                 TAG,
-                "${config.displayName}: $trackId came back encrypted, which MUZO never asked for — passing",
+                "${config.displayName}: $trackId came back encrypted, which ONEFLIX never asked for — passing",
             )
             return null
         }
@@ -500,7 +500,7 @@ class AddonSource(
     }
 
     private companion object {
-        const val TAG = "MUZO"
+        const val TAG = "ONEFLIX"
 
         /** What a gated addon's health says, for the editor's Test line. The sources list draws its own. */
         const val NEEDS_LOSSLESS_OUTPUT =

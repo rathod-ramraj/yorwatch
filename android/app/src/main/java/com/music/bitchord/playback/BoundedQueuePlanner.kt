@@ -1,7 +1,7 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.data.model.Song
 
 data class BoundedContextPlan(
     val canonicalContext: List<Song>,

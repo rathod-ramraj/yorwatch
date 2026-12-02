@@ -1,17 +1,17 @@
-package com.music.MUZO.ui.navigation
+package com.music.ONEFLIX.ui.navigation
 
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateListOf
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.ui.screens.SettingsCategory
-import com.music.MUZO.ui.screens.SettingsChoiceKind
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.ui.screens.SettingsCategory
+import com.music.ONEFLIX.ui.screens.SettingsChoiceKind
 
 /**
  * A page pushed over the tabs: Settings and every page under it, and the
  * handful of pages a tab opens that are not a release.
  *
  * Album, artist and playlist pages are not routes. They live on
- * [com.music.MUZO.ui.MainViewModel.detailStack], which loads them and
+ * [com.music.ONEFLIX.ui.MainViewModel.detailStack], which loads them and
  * updates them in place, and [AppNavigator] interleaves the two stacks into
  * one — see [RouteEntry.detailDepth].
  */

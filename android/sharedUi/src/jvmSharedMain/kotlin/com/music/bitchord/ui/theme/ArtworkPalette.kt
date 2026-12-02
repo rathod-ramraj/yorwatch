@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.theme
+package com.music.ONEFLIX.ui.theme
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.AnimationSpec
@@ -16,17 +16,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.ImageBitmap
 import coil3.compose.LocalPlatformContext
-import com.music.MUZO.ui.graphics.ColorUtils
-import com.music.MUZO.ui.graphics.forPixelAccess
-import com.music.MUZO.ui.graphics.paletteSwatches
-import com.music.MUZO.ui.graphics.toImageBitmap
+import com.music.ONEFLIX.ui.graphics.ColorUtils
+import com.music.ONEFLIX.ui.graphics.forPixelAccess
+import com.music.ONEFLIX.ui.graphics.paletteSwatches
+import com.music.ONEFLIX.ui.graphics.toImageBitmap
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.SingletonImageLoader
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
-import com.music.MUZO.data.model.CARD_ART_PX
-import com.music.MUZO.data.model.artworkAt
-import com.music.MUZO.ui.player.PlayerPlatform
+import com.music.ONEFLIX.data.model.CARD_ART_PX
+import com.music.ONEFLIX.data.model.artworkAt
+import com.music.ONEFLIX.ui.player.PlayerPlatform
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.pow

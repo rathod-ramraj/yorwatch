@@ -1,4 +1,4 @@
-package com.music.MUZO.data.innertube.potoken
+package com.music.ONEFLIX.data.innertube.potoken
 
 class PoTokenException(message: String) : Exception(message)
 

@@ -1,4 +1,4 @@
-package com.music.MUZO.wear.ui
+package com.music.ONEFLIX.wear.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.ColorScheme
 import androidx.wear.compose.material3.MaterialTheme
 import androidx.wear.compose.material3.Typography
-import com.music.MUZO.wear.R
+import com.music.ONEFLIX.wear.R
 
 /**
  * SF Pro Display, as on the phone — subset to Latin for the watch (the phone's
@@ -44,7 +44,7 @@ object WearType {
 }
 
 @Composable
-fun MUZOWearTheme(content: @Composable () -> Unit) {
+fun ONEFLIXWearTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = ColorScheme(
             primary = Color.White,

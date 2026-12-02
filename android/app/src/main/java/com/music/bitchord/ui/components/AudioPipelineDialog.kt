@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import android.media.AudioFormat
 import android.provider.Settings
@@ -61,15 +61,15 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.R
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.playback.AudioOutputStatus
-import com.music.MUZO.playback.AudioRouting
-import com.music.MUZO.playback.audio.LosslessOutput
-import com.music.MUZO.playback.audio.bitperfect.BitPerfectOutput
-import com.music.MUZO.playback.dsd.DsdFilter
-import com.music.MUZO.playback.dsd.DsdFormat
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.playback.AudioOutputStatus
+import com.music.ONEFLIX.playback.AudioRouting
+import com.music.ONEFLIX.playback.audio.LosslessOutput
+import com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectOutput
+import com.music.ONEFLIX.playback.dsd.DsdFilter
+import com.music.ONEFLIX.playback.dsd.DsdFormat
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.isActive
 import java.util.Locale
@@ -160,7 +160,7 @@ internal fun bitExactVerdict(
 
 /**
  * Full audio playback pipeline inspection surface, opened from the "Audio Pipeline"
- * row at the bottom of [com.music.MUZO.ui.player.AudioOutputSheet].
+ * row at the bottom of [com.music.ONEFLIX.ui.player.AudioOutputSheet].
  *
  * Displays live, authoritative details for each stage in the audio pipeline:
  * Track Info -> Decoder -> Resampler -> DSP -> Output Device.
@@ -545,7 +545,7 @@ fun AudioPipelineDialog(
                     PipelineNote("Reported by Android for the connected USB device. This describes device capabilities and may differ from the active playback format.")
                 }
 
-                if (outputStatus.routeKind == com.music.MUZO.playback.AudioRouting.Kind.BLUETOOTH) {
+                if (outputStatus.routeKind == com.music.ONEFLIX.playback.AudioRouting.Kind.BLUETOOTH) {
                     val bt = outputStatus.bluetoothTelemetry
                     outputStatus.bluetoothProfile?.let { PipelineRow("Bluetooth", it) }
                     if (bt != null && bt.isConnected) {
@@ -559,7 +559,7 @@ fun AudioPipelineDialog(
                     }
                 }
 
-                if (outputStatus.fallbackReason != com.music.MUZO.playback.audio.FallbackReason.NONE) {
+                if (outputStatus.fallbackReason != com.music.ONEFLIX.playback.audio.FallbackReason.NONE) {
                     val fallbackText = outputStatus.fallbackDetail ?: outputStatus.fallbackReason.label
                     PipelineRow("Fallback", fallbackText)
                 }

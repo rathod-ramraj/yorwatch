@@ -1,13 +1,13 @@
-package com.music.MUZO.data.scrobbling
+package com.music.ONEFLIX.data.scrobbling
 
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.model.Song
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-import com.music.MUZO.data.Http
+import com.music.ONEFLIX.data.Http
 
 /**
  * ListenBrainz's submit endpoint.
@@ -117,7 +117,7 @@ object ListenBrainzManager {
                 .orEmpty()
         return "\"track_metadata\":{\"artist_name\":\"${escapeJson(artist)}\"," +
             "\"track_name\":\"${escapeJson(track)}\",$releasePart\"additional_info\":{" +
-            "$durationPart$extra\"submission_client\":\"MUZO\"}}"
+            "$durationPart$extra\"submission_client\":\"ONEFLIX\"}}"
     }
 
     private suspend fun post(

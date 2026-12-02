@@ -1,11 +1,11 @@
-package com.music.MUZO.download
+package com.music.ONEFLIX.download
 
-import com.music.MUZO.download.Mp4Boxes.boxes
-import com.music.MUZO.download.Mp4Boxes.child
-import com.music.MUZO.download.Mp4Boxes.readU32
-import com.music.MUZO.download.Mp4Boxes.readU64
-import com.music.MUZO.download.Mp4Boxes.writeU32
-import com.music.MUZO.download.Mp4Boxes.writeU64
+import com.music.ONEFLIX.download.Mp4Boxes.boxes
+import com.music.ONEFLIX.download.Mp4Boxes.child
+import com.music.ONEFLIX.download.Mp4Boxes.readU32
+import com.music.ONEFLIX.download.Mp4Boxes.readU64
+import com.music.ONEFLIX.download.Mp4Boxes.writeU32
+import com.music.ONEFLIX.download.Mp4Boxes.writeU64
 
 /**
  * Gives a fragmented MP4 the segment index its player needs in order to seek.

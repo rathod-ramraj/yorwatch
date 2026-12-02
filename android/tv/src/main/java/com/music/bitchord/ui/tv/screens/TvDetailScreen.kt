@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.screens
+package com.music.ONEFLIX.ui.tv.screens
 
 import android.Manifest
 import android.os.Build
@@ -43,29 +43,29 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.media3.session.MediaController
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.DetailPage
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.playback.PlayerState
-import com.music.MUZO.playback.playSongs
-import com.music.MUZO.ui.MainViewModel
-import com.music.MUZO.ui.tv.components.ProvideTvComfortScrolling
-import com.music.MUZO.ui.tv.components.TvActivityIndicator
-import com.music.MUZO.ui.tv.components.TvArtwork
-import com.music.MUZO.ui.tv.components.TvButton
-import com.music.MUZO.ui.tv.components.TvChromeScrollEffect
-import com.music.MUZO.ui.tv.components.TvEmptyState
-import com.music.MUZO.ui.tv.components.TvErrorState
-import com.music.MUZO.ui.tv.components.TvLockup
-import com.music.MUZO.ui.tv.components.TvShelf
-import com.music.MUZO.ui.tv.components.TvShelfTitle
-import com.music.MUZO.ui.tv.components.TvSongRow
-import com.music.MUZO.ui.tv.components.rememberDominantCardColor
-import com.music.MUZO.ui.tv.dialogs.TvSongMenu
-import com.music.MUZO.ui.tv.theme.TvDimensions
-import com.music.MUZO.ui.tv.theme.TvGlass
-import com.music.MUZO.ui.tv.theme.TvType
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.DetailPage
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.playback.PlayerState
+import com.music.ONEFLIX.playback.playSongs
+import com.music.ONEFLIX.ui.MainViewModel
+import com.music.ONEFLIX.ui.tv.components.ProvideTvComfortScrolling
+import com.music.ONEFLIX.ui.tv.components.TvActivityIndicator
+import com.music.ONEFLIX.ui.tv.components.TvArtwork
+import com.music.ONEFLIX.ui.tv.components.TvButton
+import com.music.ONEFLIX.ui.tv.components.TvChromeScrollEffect
+import com.music.ONEFLIX.ui.tv.components.TvEmptyState
+import com.music.ONEFLIX.ui.tv.components.TvErrorState
+import com.music.ONEFLIX.ui.tv.components.TvLockup
+import com.music.ONEFLIX.ui.tv.components.TvShelf
+import com.music.ONEFLIX.ui.tv.components.TvShelfTitle
+import com.music.ONEFLIX.ui.tv.components.TvSongRow
+import com.music.ONEFLIX.ui.tv.components.rememberDominantCardColor
+import com.music.ONEFLIX.ui.tv.dialogs.TvSongMenu
+import com.music.ONEFLIX.ui.tv.theme.TvDimensions
+import com.music.ONEFLIX.ui.tv.theme.TvGlass
+import com.music.ONEFLIX.ui.tv.theme.TvType
 import kotlinx.coroutines.launch
 
 @Composable
@@ -229,7 +229,7 @@ private fun TvReleaseContent(
                     if (songsState.message.contains("permission", ignoreCase = true)) {
                         TvEmptyState(
                             title = "Allow Access to Music",
-                            message = "MUZO needs permission to read music on this TV and on connected USB drives.",
+                            message = "ONEFLIX needs permission to read music on this TV and on connected USB drives.",
                             modifier = Modifier.height(224.dp),
                             action = { TvButton(text = "Allow Access", onClick = onRequestPermission) },
                         )

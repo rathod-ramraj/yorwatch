@@ -1,14 +1,14 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.sources.SourceResolver
-import com.music.MUZO.data.sources.SourceStream
-import com.music.MUZO.data.sources.StreamFormat
-import com.music.MUZO.data.sources.TrackMatcher
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.sources.SourceResolver
+import com.music.ONEFLIX.data.sources.SourceStream
+import com.music.ONEFLIX.data.sources.StreamFormat
+import com.music.ONEFLIX.data.sources.TrackMatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
@@ -56,7 +56,7 @@ import java.util.concurrent.ConcurrentHashMap
  */
 object DirectSourceGate {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
 
     /** How far ahead of a transition the next track may be resolved and read ahead. */
     const val WINDOW_MS = 25_000L
@@ -155,7 +155,7 @@ object DirectSourceGate {
      */
     fun isStreamReady(item: androidx.media3.common.MediaItem): Boolean {
         val uri = item.localConfiguration?.uri ?: return true
-        if (uri.scheme != "MUZO") return true
+        if (uri.scheme != "ONEFLIX") return true
         val now = android.os.SystemClock.elapsedRealtime()
         readyCheck?.let { (id, ready, at) ->
             if (id == item.mediaId && (ready || now - at < READY_RECHECK_MS)) return ready

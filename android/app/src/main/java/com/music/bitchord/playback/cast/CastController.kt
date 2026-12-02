@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.cast
+package com.music.ONEFLIX.playback.cast
 
 import android.content.Context
 import android.util.Log
@@ -27,7 +27,7 @@ import java.util.concurrent.Executors
  * Everything here is main-thread, like the router it wraps.
  */
 object CastController {
-    private const val TAG = "MUZOCast"
+    private const val TAG = "ONEFLIXCast"
 
     data class Device(
         val id: String,

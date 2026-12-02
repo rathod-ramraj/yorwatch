@@ -1,10 +1,10 @@
-package com.music.MUZO.data.webdav
+package com.music.ONEFLIX.data.webdav
 
 /**
- * In-memory credentials for [com.music.MUZO.data.Http]'s interceptor.
+ * In-memory credentials for [com.music.ONEFLIX.data.Http]'s interceptor.
  *
  * Held outside SharedPreferences so the network layer never touches prefs:
- * [com.music.MUZO.data.settings.AppSettings] publishes here on init and
+ * [com.music.ONEFLIX.data.settings.AppSettings] publishes here on init and
  * on every WebDAV edit.
  */
 object WebDavAuth {

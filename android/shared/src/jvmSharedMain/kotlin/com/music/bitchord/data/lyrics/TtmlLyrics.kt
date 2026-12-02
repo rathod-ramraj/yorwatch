@@ -1,4 +1,4 @@
-package com.music.MUZO.data.lyrics
+package com.music.ONEFLIX.data.lyrics
 
 import org.w3c.dom.Element
 import org.w3c.dom.Node

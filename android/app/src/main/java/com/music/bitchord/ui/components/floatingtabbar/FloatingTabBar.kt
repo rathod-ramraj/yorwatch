@@ -20,8 +20,8 @@
  *   animation morphs around the center instead of the start edge.
  *
  * Taken from EchoMusicApp/Echo-Music, which carries the three modifications
- * listed above; MUZO's own use of it is in
- * [com.music.MUZO.ui.components.GlassNavBar]. One further change here:
+ * listed above; ONEFLIX's own use of it is in
+ * [com.music.ONEFLIX.ui.components.GlassNavBar]. One further change here:
  *
  * - `tabBarContentModifier` is a `@Composable () -> Modifier` factory rather
  *   than a single Modifier value. It is applied to three surfaces of three
@@ -40,7 +40,7 @@
  *   resist at the ends, tick across tab boundaries, and settle on release.
  */
 
-package com.music.MUZO.ui.components.floatingtabbar
+package com.music.ONEFLIX.ui.components.floatingtabbar
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibilityScope
@@ -115,14 +115,14 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.ui.components.GlassSpring
-import com.music.MUZO.ui.components.LocalGlassExport
-import com.music.MUZO.ui.components.backdrop.backdrops.layerBackdrop
-import com.music.MUZO.ui.components.backdrop.backdrops.rememberLayerBackdrop
-import com.music.MUZO.ui.components.isGlassSupported
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.ui.components.GlassSpring
+import com.music.ONEFLIX.ui.components.LocalGlassExport
+import com.music.ONEFLIX.ui.components.backdrop.backdrops.layerBackdrop
+import com.music.ONEFLIX.ui.components.backdrop.backdrops.rememberLayerBackdrop
+import com.music.ONEFLIX.ui.components.isGlassSupported
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import kotlin.math.roundToInt
 
 /** Hoisted so the default is one stable lambda rather than a new one per call. */

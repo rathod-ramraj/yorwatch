@@ -1,4 +1,4 @@
-package com.music.MUZO.data.model
+package com.music.ONEFLIX.data.model
 
 /**
  * One step of a playlist reorder: put the entry [setVideoId] directly before

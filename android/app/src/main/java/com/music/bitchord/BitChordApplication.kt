@@ -1,4 +1,4 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import android.app.Application
 import androidx.annotation.OptIn
@@ -16,41 +16,41 @@ import coil3.request.crossfade
 import coil3.svg.SvgDecoder
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import okhttp3.OkHttpClient
-import com.music.MUZO.auth.AuthStore
-import com.music.MUZO.data.DebugLog
-import com.music.MUZO.data.YouTubeThumbnailFallback
-import com.music.MUZO.data.lyrics.LyricsTranslation
+import com.music.ONEFLIX.auth.AuthStore
+import com.music.ONEFLIX.data.DebugLog
+import com.music.ONEFLIX.data.YouTubeThumbnailFallback
+import com.music.ONEFLIX.data.lyrics.LyricsTranslation
 import androidx.appcompat.app.AppCompatDelegate
-import com.music.MUZO.ui.player.AndroidPlayerHost
-import com.music.MUZO.ui.player.PlayerPlatform
-import com.music.MUZO.data.canvas.CanvasCache
-import com.music.MUZO.data.smb.SmbCoverFetcher
-import com.music.MUZO.data.webdav.WebDavCoilAuth
-import com.music.MUZO.data.canvas.SpotifyToken
-import com.music.MUZO.data.spotify.SpotifyLibrary
-import com.music.MUZO.playback.AudioCache
-import com.music.MUZO.playback.LastPlayed
-import com.music.MUZO.playback.BoundedContextPersistence
-import com.music.MUZO.playback.OriginalVersion
-import com.music.MUZO.data.innertube.Innertube
-import com.music.MUZO.data.innertube.AndroidStreamHooks
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.scrobbling.LastFM
-import com.music.MUZO.data.scrobbling.ScrobbleRetry
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.SearchHistory
-import com.music.MUZO.data.sources.SourceRegistry
-import com.music.MUZO.data.stats.ArtistFacts
-import com.music.MUZO.data.stats.ListeningStats
-import com.music.MUZO.download.Downloads
-import com.music.MUZO.download.PlaylistSync
+import com.music.ONEFLIX.ui.player.AndroidPlayerHost
+import com.music.ONEFLIX.ui.player.PlayerPlatform
+import com.music.ONEFLIX.data.canvas.CanvasCache
+import com.music.ONEFLIX.data.smb.SmbCoverFetcher
+import com.music.ONEFLIX.data.webdav.WebDavCoilAuth
+import com.music.ONEFLIX.data.canvas.SpotifyToken
+import com.music.ONEFLIX.data.spotify.SpotifyLibrary
+import com.music.ONEFLIX.playback.AudioCache
+import com.music.ONEFLIX.playback.LastPlayed
+import com.music.ONEFLIX.playback.BoundedContextPersistence
+import com.music.ONEFLIX.playback.OriginalVersion
+import com.music.ONEFLIX.data.innertube.Innertube
+import com.music.ONEFLIX.data.innertube.AndroidStreamHooks
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.scrobbling.LastFM
+import com.music.ONEFLIX.data.scrobbling.ScrobbleRetry
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.SearchHistory
+import com.music.ONEFLIX.data.sources.SourceRegistry
+import com.music.ONEFLIX.data.stats.ArtistFacts
+import com.music.ONEFLIX.data.stats.ListeningStats
+import com.music.ONEFLIX.download.Downloads
+import com.music.ONEFLIX.download.PlaylistSync
 import androidx.work.Configuration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlin.concurrent.thread
 
-class MUZOApplication : Application(), SingletonImageLoader.Factory, Configuration.Provider {
+class ONEFLIXApplication : Application(), SingletonImageLoader.Factory, Configuration.Provider {
 
     init {
         // SLF4J (through Ktor) has no provider here and says so on System.err, which
@@ -71,7 +71,7 @@ class MUZOApplication : Application(), SingletonImageLoader.Factory, Configurati
         // underneath — settings, the Canvas decoder, outputs, the party.
         AndroidStreamHooks.installEarly()
         PlayerPlatform.install(AndroidPlayerHost(this))
-        com.music.MUZO.ui.AppUi.install(com.music.MUZO.ui.AndroidAppUiHost)
+        com.music.ONEFLIX.ui.AppUi.install(com.music.ONEFLIX.ui.AndroidAppUiHost)
         // The shared data layer (lyrics, the YouTube Music client) logs to
         // logcat on debug builds only, as the app's own DebugLog always has.
         if (BuildConfig.DEBUG) {
@@ -156,13 +156,13 @@ class MUZOApplication : Application(), SingletonImageLoader.Factory, Configurati
         ScrobbleRetry.install(this)
         // After AppSettings: fetches Automix's models as soon as Automix is on,
         // rather than waiting for the first song it would mix.
-        com.music.MUZO.playback.smart.AutomixModels.install(this)
+        com.music.ONEFLIX.playback.smart.AutomixModels.install(this)
         // Restores the addon token, so the first search after a process restart
         // doesn't have to attest the device again.
-        com.music.MUZO.data.sources.addon.AddonAuth.init(this)
+        com.music.ONEFLIX.data.sources.addon.AddonAuth.init(this)
         // Before anything resolves a track: an addon with `checkValidLossless`
         // is gated on this, and the gate reads "no" until it has looked.
-        com.music.MUZO.playback.audio.LosslessOutput.init(this)
+        com.music.ONEFLIX.playback.audio.LosslessOutput.init(this)
         // Restores a party this device is still a member of, so a process death
         // mid-session is something the rest of the party never sees. The socket
         // and the clock offset are not restored — both are re-established on
@@ -171,7 +171,7 @@ class MUZOApplication : Application(), SingletonImageLoader.Factory, Configurati
         SearchHistory.init(this)
         LastPlayed.init(this)
         BoundedContextPersistence.init(this)
-        com.music.MUZO.playback.PartyPersonalQueueStash.init(this)
+        com.music.ONEFLIX.playback.PartyPersonalQueueStash.init(this)
         // Which tracks the listener has reverted to YouTube's own upload. Read
         // by [Song.toMediaItem], so it has to be open before the restart
         // snapshot below is turned back into queue items.
@@ -228,11 +228,11 @@ class MUZOApplication : Application(), SingletonImageLoader.Factory, Configurati
         PlaylistSync.init(this)
         // Before anything could run a scheduled backup: its worker reads the
         // account and the schedule this loads.
-        com.music.MUZO.data.backup.DriveBackup.init(this)
+        com.music.ONEFLIX.data.backup.DriveBackup.init(this)
         // Initialize LastFM with saved settings if available
         initLastfm()
         // The public "apps open right now" count; see Presence.
-        com.music.MUZO.data.presence.AndroidPresence.install(this)
+        com.music.ONEFLIX.data.presence.AndroidPresence.install(this)
         backgroundInit.join()
         // Offline packages no record points at are reclaimed away from the
         // startup path: a save interrupted by process death, or a re-download
@@ -242,8 +242,8 @@ class MUZOApplication : Application(), SingletonImageLoader.Factory, Configurati
         // thread, because deleting files is not something the first frame should
         // wait for, and the age guard means nothing in flight can match.
         CoroutineScope(Dispatchers.IO).launch {
-            Downloads.reclaimOrphanedPackages(this@MUZOApplication)
-            Downloads.reclaimOrphanedArtwork(this@MUZOApplication)
+            Downloads.reclaimOrphanedPackages(this@ONEFLIXApplication)
+            Downloads.reclaimOrphanedArtwork(this@ONEFLIXApplication)
         }
         // Listens queued before the app was killed go out now rather than
         // waiting for the next play to trigger a flush. Off the joined thread:
@@ -252,7 +252,7 @@ class MUZOApplication : Application(), SingletonImageLoader.Factory, Configurati
     }
 
     /**
-     * Coil's own transport, separate from [Http][com.music.MUZO.data.Http]'s
+     * Coil's own transport, separate from [Http][com.music.ONEFLIX.data.Http]'s
      * playback-tuned client.
      *
      * Wikimedia (which serves signature art) answers generic clients with
@@ -266,7 +266,7 @@ class MUZOApplication : Application(), SingletonImageLoader.Factory, Configurati
                     chain.request().newBuilder()
                         .header(
                             "User-Agent",
-                            "MUZO/${BuildConfig.VERSION_NAME} (Android; +https://github.com/rathod-ramraj/MOZO)",
+                            "ONEFLIX/${BuildConfig.VERSION_NAME} (Android; +https://github.com/rathod-ramraj/MOZO)",
                         )
                         .build(),
                 )

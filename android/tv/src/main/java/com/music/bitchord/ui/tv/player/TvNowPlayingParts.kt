@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.player
+package com.music.ONEFLIX.ui.tv.player
 
 import android.view.KeyEvent
 import androidx.compose.animation.AnimatedVisibility
@@ -79,37 +79,37 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
 import androidx.media3.common.Player
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.canvas.CanvasArtwork
-import com.music.MUZO.data.canvas.CanvasRepository
-import com.music.MUZO.data.canvas.CanvasSource
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.playback.PlaybackPosition
-import com.music.MUZO.sharedui.resources.Res
-import com.music.MUZO.sharedui.resources.ic_dolby_atmos
-import com.music.MUZO.sharedui.resources.ic_player_next
-import com.music.MUZO.sharedui.resources.ic_player_pause
-import com.music.MUZO.sharedui.resources.ic_player_play
-import com.music.MUZO.sharedui.resources.ic_player_previous
-import com.music.MUZO.ui.icons.MUZOIcons
-import com.music.MUZO.data.settings.TvPlayerStyle
-import com.music.MUZO.ui.player.ArtworkMeshBackdrop
-import com.music.MUZO.ui.player.CanvasArtworkPlayer
-import com.music.MUZO.ui.player.SyncedLyricsPanel
-import com.music.MUZO.ui.player.rememberArtworkMesh
-import com.music.MUZO.ui.tv.components.TvActivityIndicator
-import com.music.MUZO.ui.tv.components.TvArtwork
-import com.music.MUZO.ui.tv.components.TvButton
-import com.music.MUZO.ui.tv.components.TvRow
-import com.music.MUZO.ui.tv.components.TvLockup
-import com.music.MUZO.ui.tv.components.tvClick
-import com.music.MUZO.ui.tv.components.tvInitialFocus
-import com.music.MUZO.ui.tv.components.tvLift
-import com.music.MUZO.ui.tv.components.tvPlatter
-import com.music.MUZO.ui.tv.theme.TvGlass
-import com.music.MUZO.ui.tv.theme.TvType
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.canvas.CanvasArtwork
+import com.music.ONEFLIX.data.canvas.CanvasRepository
+import com.music.ONEFLIX.data.canvas.CanvasSource
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.playback.PlaybackPosition
+import com.music.ONEFLIX.sharedui.resources.Res
+import com.music.ONEFLIX.sharedui.resources.ic_dolby_atmos
+import com.music.ONEFLIX.sharedui.resources.ic_player_next
+import com.music.ONEFLIX.sharedui.resources.ic_player_pause
+import com.music.ONEFLIX.sharedui.resources.ic_player_play
+import com.music.ONEFLIX.sharedui.resources.ic_player_previous
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
+import com.music.ONEFLIX.data.settings.TvPlayerStyle
+import com.music.ONEFLIX.ui.player.ArtworkMeshBackdrop
+import com.music.ONEFLIX.ui.player.CanvasArtworkPlayer
+import com.music.ONEFLIX.ui.player.SyncedLyricsPanel
+import com.music.ONEFLIX.ui.player.rememberArtworkMesh
+import com.music.ONEFLIX.ui.tv.components.TvActivityIndicator
+import com.music.ONEFLIX.ui.tv.components.TvArtwork
+import com.music.ONEFLIX.ui.tv.components.TvButton
+import com.music.ONEFLIX.ui.tv.components.TvRow
+import com.music.ONEFLIX.ui.tv.components.TvLockup
+import com.music.ONEFLIX.ui.tv.components.tvClick
+import com.music.ONEFLIX.ui.tv.components.tvInitialFocus
+import com.music.ONEFLIX.ui.tv.components.tvLift
+import com.music.ONEFLIX.ui.tv.components.tvPlatter
+import com.music.ONEFLIX.ui.tv.theme.TvGlass
+import com.music.ONEFLIX.ui.tv.theme.TvType
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.painterResource
 import java.util.Locale
@@ -368,19 +368,19 @@ internal fun TvTransport(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
                 TvTransportButton(
-                    icon = if (isLiked) MUZOIcons.StarFilled else MUZOIcons.Star,
+                    icon = if (isLiked) ONEFLIXIcons.StarFilled else ONEFLIXIcons.Star,
                     contentDescription = if (isLiked) "Unfavorite" else "Favorite",
                     onClick = onToggleLike,
                 )
                 TvTransportButton(
-                    icon = MUZOIcons.LyricsQuote,
+                    icon = ONEFLIXIcons.LyricsQuote,
                     contentDescription = "Lyrics",
                     active = lyricsOn,
                     enabled = lyricsAvailable,
                     onClick = onToggleLyrics,
                 )
                 TvTransportButton(
-                    icon = MUZOIcons.Queue,
+                    icon = ONEFLIXIcons.Queue,
                     contentDescription = "Up Next",
                     active = upNextOpen,
                     onClick = onToggleUpNext,
@@ -699,14 +699,14 @@ internal fun TvUpNext(
             )
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 TvTransportButton(
-                    icon = MUZOIcons.Shuffle,
+                    icon = ONEFLIXIcons.Shuffle,
                     contentDescription = "Shuffle",
                     active = shuffle,
                     size = 32.dp,
                     onClick = onToggleShuffle,
                 )
                 TvTransportButton(
-                    icon = if (repeatMode == Player.REPEAT_MODE_ONE) null else MUZOIcons.Repeat,
+                    icon = if (repeatMode == Player.REPEAT_MODE_ONE) null else ONEFLIXIcons.Repeat,
                     contentDescription = when (repeatMode) {
                         Player.REPEAT_MODE_ONE -> "Repeat One"
                         Player.REPEAT_MODE_ALL -> "Repeat All"
@@ -718,7 +718,7 @@ internal fun TvUpNext(
                     onClick = onCycleRepeat,
                 )
                 TvTransportButton(
-                    icon = MUZOIcons.Infinity,
+                    icon = ONEFLIXIcons.Infinity,
                     contentDescription = "Autoplay",
                     active = autoplay,
                     size = 32.dp,
@@ -823,7 +823,7 @@ internal fun TvNothingPlaying(onBrowse: () -> Unit, modifier: Modifier = Modifie
         verticalArrangement = Arrangement.Center,
     ) {
         Icon(
-            imageVector = MUZOIcons.MusicNote,
+            imageVector = ONEFLIXIcons.MusicNote,
             contentDescription = null,
             tint = TvGlass.TextTertiary,
             modifier = Modifier.size(58.dp),

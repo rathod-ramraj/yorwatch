@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -79,17 +79,17 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
-import com.music.MUZO.ui.graphics.toImageBitmap
-import com.music.MUZO.ui.graphics.forPixelAccess
+import com.music.ONEFLIX.ui.graphics.toImageBitmap
+import com.music.ONEFLIX.ui.graphics.forPixelAccess
 import coil3.request.SuccessResult
 import coil3.request.ImageRequest
 import coil3.compose.LocalPlatformContext
 import coil3.SingletonImageLoader
-import com.music.MUZO.data.settings.MixDeck
-import com.music.MUZO.data.settings.MixTransitionView
-import com.music.MUZO.sharedui.resources.*
-import com.music.MUZO.ui.components.optimizedHazeEffect
-import com.music.MUZO.ui.utils.containSheetGestures
+import com.music.ONEFLIX.data.settings.MixDeck
+import com.music.ONEFLIX.data.settings.MixTransitionView
+import com.music.ONEFLIX.sharedui.resources.*
+import com.music.ONEFLIX.ui.components.optimizedHazeEffect
+import com.music.ONEFLIX.ui.utils.containSheetGestures
 import dev.chrisbanes.haze.ExperimentalHazeApi
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi

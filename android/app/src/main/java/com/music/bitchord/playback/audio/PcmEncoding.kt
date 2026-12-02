@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.audio
+package com.music.ONEFLIX.playback.audio
 
 /**
  * Supported raw PCM sample encodings for audio stream input decoding and output formatting.

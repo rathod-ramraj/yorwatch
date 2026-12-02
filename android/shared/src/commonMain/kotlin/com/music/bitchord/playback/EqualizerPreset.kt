@@ -1,4 +1,4 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 /**
  * The manual tab's starting points, one gain per centre in

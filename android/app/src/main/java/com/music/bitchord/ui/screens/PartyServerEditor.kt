@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
 import android.widget.Toast
 import androidx.compose.runtime.Composable
@@ -10,18 +10,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.R
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.listentogether.ServerConnectionState
-import com.music.MUZO.data.listentogether.ServerUrlValidationResult
-import com.music.MUZO.ui.components.AddonEditorAlert
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.listentogether.ServerConnectionState
+import com.music.ONEFLIX.data.listentogether.ServerUrlValidationResult
+import com.music.ONEFLIX.ui.components.AddonEditorAlert
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.launch
 
 /**
  * The party server's address, on the card an addon is added with.
  *
- * **Mounted from [MainActivity][com.music.MUZO.MainActivity], not from
+ * **Mounted from [MainActivity][com.music.ONEFLIX.MainActivity], not from
  * [ListenTogetherScreen], and it has to stay that way.** The card underneath is
  * a haze effect reading the app's own backdrop layer, and it covers the window
  * with a scrim — neither of which a composable inside the settings sheet can do.

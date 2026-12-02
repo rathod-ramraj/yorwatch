@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv
+package com.music.ONEFLIX.ui.tv
 
 import android.app.ActivityManager
 import android.app.UiModeManager

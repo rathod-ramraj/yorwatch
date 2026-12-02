@@ -1,8 +1,8 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.canvas.normalizeForMatch
-import com.music.MUZO.data.model.isExactArtistMatch
-import com.music.MUZO.data.model.normalizedArtistName
+import com.music.ONEFLIX.data.canvas.normalizeForMatch
+import com.music.ONEFLIX.data.model.isExactArtistMatch
+import com.music.ONEFLIX.data.model.normalizedArtistName
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals

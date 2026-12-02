@@ -1,4 +1,4 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.app.PendingIntent
 import android.content.Context
@@ -14,7 +14,7 @@ import android.widget.Toast
 import android.os.Bundle
 import android.os.Handler
 import android.os.SystemClock
-import com.music.MUZO.data.TelemetryProvenance
+import com.music.ONEFLIX.data.TelemetryProvenance
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import android.util.Log
@@ -76,92 +76,92 @@ import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.guava.future
-import com.music.MUZO.playback.audio.DspChain
-import com.music.MUZO.playback.cast.CastController
-import com.music.MUZO.playback.cast.CastPlayback
-import com.music.MUZO.playback.cast.CastSink
-import com.music.MUZO.playback.cast.RemoteSpeaker
-import com.music.MUZO.playback.cast.Speakers
-import com.music.MUZO.playback.cast.CastStream
-import com.music.MUZO.playback.audio.PrecisionAudioSink
-import com.music.MUZO.playback.dsd.DsdExtractorsFactory
-import com.music.MUZO.playback.audio.DirectAudioProbe
-import com.music.MUZO.playback.audio.OutputNegotiator
-import com.music.MUZO.playback.audio.PcmEncoding
-import com.music.MUZO.playback.audio.SourceDescriptor
-import com.music.MUZO.playback.audio.bitperfect.AndroidIdleReleaseScheduler
-import com.music.MUZO.playback.audio.bitperfect.BitPerfectAudioSink
-import com.music.MUZO.playback.audio.bitperfect.BitPerfectOutput
-import com.music.MUZO.playback.audio.bitperfect.BitPerfectRoutingSink
-import com.music.MUZO.playback.audio.bitperfect.DacVolume
-import com.music.MUZO.playback.audio.bitperfect.usb.UsbDirectDevices
-import com.music.MUZO.playback.audio.bluetooth.BluetoothAudioTracker
-import com.music.MUZO.playback.audio.bluetooth.BluetoothTelemetry
-import com.music.MUZO.MainActivity
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.listentogether.partyQueueIndexOf
-import com.music.MUZO.data.listentogether.partyUpcomingAfter
-import com.music.MUZO.R
-import com.music.MUZO.data.LocalMediaRepository
-import com.music.MUZO.data.OfflinePlaylists
-import com.music.MUZO.data.canvas.CanvasRepository
-import com.music.MUZO.data.innertube.InnertubeParser
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.lyrics.EmbeddedLyrics
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.lyrics.LyricsRepository
-import com.music.MUZO.data.lyrics.LyricsSource
-import com.music.MUZO.data.model.NOTIFICATION_ART_PX
-import com.music.MUZO.data.model.PlaybackSourceType
-import com.music.MUZO.data.model.QueueEntryIdentity
-import com.music.MUZO.data.model.SearchFilter
-import com.music.MUZO.data.model.SearchResult
-import com.music.MUZO.data.model.BrowseItem
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.model.artworkAt
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.data.sources.SourceRegistry
-import com.music.MUZO.download.Downloads
+import com.music.ONEFLIX.playback.audio.DspChain
+import com.music.ONEFLIX.playback.cast.CastController
+import com.music.ONEFLIX.playback.cast.CastPlayback
+import com.music.ONEFLIX.playback.cast.CastSink
+import com.music.ONEFLIX.playback.cast.RemoteSpeaker
+import com.music.ONEFLIX.playback.cast.Speakers
+import com.music.ONEFLIX.playback.cast.CastStream
+import com.music.ONEFLIX.playback.audio.PrecisionAudioSink
+import com.music.ONEFLIX.playback.dsd.DsdExtractorsFactory
+import com.music.ONEFLIX.playback.audio.DirectAudioProbe
+import com.music.ONEFLIX.playback.audio.OutputNegotiator
+import com.music.ONEFLIX.playback.audio.PcmEncoding
+import com.music.ONEFLIX.playback.audio.SourceDescriptor
+import com.music.ONEFLIX.playback.audio.bitperfect.AndroidIdleReleaseScheduler
+import com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectAudioSink
+import com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectOutput
+import com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectRoutingSink
+import com.music.ONEFLIX.playback.audio.bitperfect.DacVolume
+import com.music.ONEFLIX.playback.audio.bitperfect.usb.UsbDirectDevices
+import com.music.ONEFLIX.playback.audio.bluetooth.BluetoothAudioTracker
+import com.music.ONEFLIX.playback.audio.bluetooth.BluetoothTelemetry
+import com.music.ONEFLIX.MainActivity
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.listentogether.partyQueueIndexOf
+import com.music.ONEFLIX.data.listentogether.partyUpcomingAfter
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.LocalMediaRepository
+import com.music.ONEFLIX.data.OfflinePlaylists
+import com.music.ONEFLIX.data.canvas.CanvasRepository
+import com.music.ONEFLIX.data.innertube.InnertubeParser
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.lyrics.EmbeddedLyrics
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricsRepository
+import com.music.ONEFLIX.data.lyrics.LyricsSource
+import com.music.ONEFLIX.data.model.NOTIFICATION_ART_PX
+import com.music.ONEFLIX.data.model.PlaybackSourceType
+import com.music.ONEFLIX.data.model.QueueEntryIdentity
+import com.music.ONEFLIX.data.model.SearchFilter
+import com.music.ONEFLIX.data.model.SearchResult
+import com.music.ONEFLIX.data.model.BrowseItem
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.model.artworkAt
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.data.sources.SourceRegistry
+import com.music.ONEFLIX.download.Downloads
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.atomic.AtomicLong
-import com.music.MUZO.data.Http
-import com.music.MUZO.auth.SignedIn
-import com.music.MUZO.data.LikeState
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.data.discord.DiscordRPC
-import com.music.MUZO.data.discord.discordAudioQualityLine
-import com.music.MUZO.data.innertube.PlaybackTracker
-import com.music.MUZO.data.stats.ListeningRecorder
-import com.music.MUZO.data.innertube.PlayerClient
-import com.music.MUZO.data.innertube.StreamResolver
-import com.music.MUZO.data.model.LikeStatus
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.isUnresolvedSpotify
-import com.music.MUZO.data.remote.RemoteArtworkStore
-import com.music.MUZO.data.scrobbling.LastFM
-import com.music.MUZO.data.scrobbling.ListenBrainzManager
-import com.music.MUZO.data.scrobbling.ScrobbleRetry
-import com.music.MUZO.data.scrobbling.ScrobbleManager
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.AudioQuality
-import com.music.MUZO.data.settings.BitPerfectMode
-import com.music.MUZO.data.settings.permits
-import com.music.MUZO.data.settings.EqualizerMode
-import com.music.MUZO.data.settings.OutputPcmMode
-import com.music.MUZO.data.sources.SourceKind
-import com.music.MUZO.data.sources.SourceResolver
-import com.music.MUZO.data.sources.SourceStream
-import com.music.MUZO.data.sources.StreamFormat
-import com.music.MUZO.data.sources.TrackMatcher
-import com.music.MUZO.playback.smart.AutomixAnalysisSource
-import com.music.MUZO.playback.smart.VersionAudioAligner
-import com.music.MUZO.ui.player.discardBlockedAutoMixAmbient
-import com.music.MUZO.ui.player.prefetchAutoMixArtwork
-import com.music.MUZO.widget.MediaWidget
-import com.music.MUZO.widget.MediaWidgetSnapshot
-import com.music.MUZO.wear.WearBridge
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.auth.SignedIn
+import com.music.ONEFLIX.data.LikeState
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.data.discord.DiscordRPC
+import com.music.ONEFLIX.data.discord.discordAudioQualityLine
+import com.music.ONEFLIX.data.innertube.PlaybackTracker
+import com.music.ONEFLIX.data.stats.ListeningRecorder
+import com.music.ONEFLIX.data.innertube.PlayerClient
+import com.music.ONEFLIX.data.innertube.StreamResolver
+import com.music.ONEFLIX.data.model.LikeStatus
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.isUnresolvedSpotify
+import com.music.ONEFLIX.data.remote.RemoteArtworkStore
+import com.music.ONEFLIX.data.scrobbling.LastFM
+import com.music.ONEFLIX.data.scrobbling.ListenBrainzManager
+import com.music.ONEFLIX.data.scrobbling.ScrobbleRetry
+import com.music.ONEFLIX.data.scrobbling.ScrobbleManager
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.AudioQuality
+import com.music.ONEFLIX.data.settings.BitPerfectMode
+import com.music.ONEFLIX.data.settings.permits
+import com.music.ONEFLIX.data.settings.EqualizerMode
+import com.music.ONEFLIX.data.settings.OutputPcmMode
+import com.music.ONEFLIX.data.sources.SourceKind
+import com.music.ONEFLIX.data.sources.SourceResolver
+import com.music.ONEFLIX.data.sources.SourceStream
+import com.music.ONEFLIX.data.sources.StreamFormat
+import com.music.ONEFLIX.data.sources.TrackMatcher
+import com.music.ONEFLIX.playback.smart.AutomixAnalysisSource
+import com.music.ONEFLIX.playback.smart.VersionAudioAligner
+import com.music.ONEFLIX.ui.player.discardBlockedAutoMixAmbient
+import com.music.ONEFLIX.ui.player.prefetchAutoMixArtwork
+import com.music.ONEFLIX.widget.MediaWidget
+import com.music.ONEFLIX.widget.MediaWidgetSnapshot
+import com.music.ONEFLIX.wear.WearBridge
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -202,45 +202,45 @@ import java.util.UUID
 
 
 /** Session command used by both the player UI and the media notification. */
-const val ACTION_TOGGLE_AUTOPLAY = "com.music.MUZO.action.TOGGLE_AUTOPLAY"
+const val ACTION_TOGGLE_AUTOPLAY = "com.music.ONEFLIX.action.TOGGLE_AUTOPLAY"
 
 /** Backoff before each retry of a failed bounded continuation page. */
 private val BOUNDED_CONTINUATION_RETRIES_MS = longArrayOf(2_000L, 5_000L, 15_000L)
 
 /** Session command used by album/playlist playback to install a bounded context. */
-const val ACTION_START_BOUNDED_CONTEXT = "com.music.MUZO.action.START_BOUNDED_CONTEXT"
-const val ACTION_CLEAR_BOUNDED_CONTEXT = "com.music.MUZO.action.CLEAR_BOUNDED_CONTEXT"
-const val EXTRA_BOUNDED_CONTEXT_SONGS = "MUZO.boundedContext.songs"
-const val EXTRA_BOUNDED_CONTEXT_START_INDEX = "MUZO.boundedContext.startIndex"
-const val EXTRA_BOUNDED_CONTEXT_SOURCE_TITLE = "MUZO.boundedContext.sourceTitle"
-const val EXTRA_BOUNDED_CONTEXT_SOURCE_TYPE = "MUZO.boundedContext.sourceType"
-const val EXTRA_BOUNDED_CONTEXT_SOURCE_ID = "MUZO.boundedContext.sourceId"
-const val EXTRA_BOUNDED_CONTEXT_CONTINUATION = "MUZO.boundedContext.continuation"
+const val ACTION_START_BOUNDED_CONTEXT = "com.music.ONEFLIX.action.START_BOUNDED_CONTEXT"
+const val ACTION_CLEAR_BOUNDED_CONTEXT = "com.music.ONEFLIX.action.CLEAR_BOUNDED_CONTEXT"
+const val EXTRA_BOUNDED_CONTEXT_SONGS = "ONEFLIX.boundedContext.songs"
+const val EXTRA_BOUNDED_CONTEXT_START_INDEX = "ONEFLIX.boundedContext.startIndex"
+const val EXTRA_BOUNDED_CONTEXT_SOURCE_TITLE = "ONEFLIX.boundedContext.sourceTitle"
+const val EXTRA_BOUNDED_CONTEXT_SOURCE_TYPE = "ONEFLIX.boundedContext.sourceType"
+const val EXTRA_BOUNDED_CONTEXT_SOURCE_ID = "ONEFLIX.boundedContext.sourceId"
+const val EXTRA_BOUNDED_CONTEXT_CONTINUATION = "ONEFLIX.boundedContext.continuation"
 
 /** Session command used to smoothly swap the current track's version (film vs release). */
-const val ACTION_SWAP_VERSION = "com.music.MUZO.action.SWAP_VERSION"
-const val EXTRA_SWAP_MEDIA_ITEM = "MUZO.swap.media_item"
+const val ACTION_SWAP_VERSION = "com.music.ONEFLIX.action.SWAP_VERSION"
+const val EXTRA_SWAP_MEDIA_ITEM = "ONEFLIX.swap.media_item"
 
 /** Session command used by the media notification's and the 4×1 widget's Favorite button. */
 /** How long the service may stay in the foreground, paused, while the watch plays. */
 private const val WATCH_SESSION_FOREGROUND_MS = 6 * 60 * 60 * 1000L
 
-const val ACTION_TOGGLE_FAVORITE = "com.music.MUZO.action.TOGGLE_FAVORITE"
+const val ACTION_TOGGLE_FAVORITE = "com.music.ONEFLIX.action.TOGGLE_FAVORITE"
 
 /** Session command used by the media notification's and the 4×1 widget's Shuffle button. */
-const val ACTION_TOGGLE_SHUFFLE = "com.music.MUZO.action.TOGGLE_SHUFFLE"
+const val ACTION_TOGGLE_SHUFFLE = "com.music.ONEFLIX.action.TOGGLE_SHUFFLE"
 
 /** Session actions exposed to Android Auto for the track that is playing. */
-const val ACTION_START_STATION = "com.music.MUZO.action.START_STATION"
-const val ACTION_REVERT_TO_ORIGINAL = "com.music.MUZO.action.REVERT_TO_ORIGINAL"
-const val ACTION_SWAP_TO_VERSION = "com.music.MUZO.action.SWAP_TO_VERSION"
+const val ACTION_START_STATION = "com.music.ONEFLIX.action.START_STATION"
+const val ACTION_REVERT_TO_ORIGINAL = "com.music.ONEFLIX.action.REVERT_TO_ORIGINAL"
+const val ACTION_SWAP_TO_VERSION = "com.music.ONEFLIX.action.SWAP_TO_VERSION"
 
 /** Session commands bracketing an explicit radio queue replacement. */
-const val ACTION_BEGIN_RADIO_QUEUE = "com.music.MUZO.action.BEGIN_RADIO_QUEUE"
-const val ACTION_COMMIT_RADIO_QUEUE = "com.music.MUZO.action.COMMIT_RADIO_QUEUE"
+const val ACTION_BEGIN_RADIO_QUEUE = "com.music.ONEFLIX.action.BEGIN_RADIO_QUEUE"
+const val ACTION_COMMIT_RADIO_QUEUE = "com.music.ONEFLIX.action.COMMIT_RADIO_QUEUE"
 
 /** Session command behind the player menu's "Upgrade quality". */
-const val ACTION_UPGRADE_QUALITY = "com.music.MUZO.action.UPGRADE_QUALITY"
+const val ACTION_UPGRADE_QUALITY = "com.music.ONEFLIX.action.UPGRADE_QUALITY"
 
 /**
  * App-side gate for explicit quality retries.
@@ -272,27 +272,27 @@ internal class ManualUpgradeThrottle(private val cooldownMs: Long) {
  * party publish those moves would otherwise trigger one at a time, so a jam
  * hears about the reorder once, when the row is dropped, not mid-drag.
  */
-const val ACTION_QUEUE_DRAG = "com.music.MUZO.action.QUEUE_DRAG"
-const val EXTRA_QUEUE_DRAG_ACTIVE = "MUZO.queueDrag.active"
+const val ACTION_QUEUE_DRAG = "com.music.ONEFLIX.action.QUEUE_DRAG"
+const val EXTRA_QUEUE_DRAG_ACTIVE = "ONEFLIX.queueDrag.active"
 
 /** Move an existing queue occurrence without resolving or copying its media source. */
-const val ACTION_QUEUE_MOVE_TO_USER = "com.music.MUZO.action.QUEUE_MOVE_TO_USER"
-const val EXTRA_QUEUE_MOVE_INDEX = "MUZO.queueMove.index"
-const val EXTRA_QUEUE_MOVE_ENTRY = "MUZO.queueMove.entry"
-const val EXTRA_QUEUE_MOVE_MEDIA = "MUZO.queueMove.media"
+const val ACTION_QUEUE_MOVE_TO_USER = "com.music.ONEFLIX.action.QUEUE_MOVE_TO_USER"
+const val EXTRA_QUEUE_MOVE_INDEX = "ONEFLIX.queueMove.index"
+const val EXTRA_QUEUE_MOVE_ENTRY = "ONEFLIX.queueMove.entry"
+const val EXTRA_QUEUE_MOVE_MEDIA = "ONEFLIX.queueMove.media"
 
 /**
  * Play a history row again from the queue screen, keeping later history as
  * history. Takes the same index/entry/media extras as [ACTION_QUEUE_MOVE_TO_USER].
  */
-const val ACTION_QUEUE_REPLAY_HISTORY = "com.music.MUZO.action.QUEUE_REPLAY_HISTORY"
+const val ACTION_QUEUE_REPLAY_HISTORY = "com.music.ONEFLIX.action.QUEUE_REPLAY_HISTORY"
 
 /** A full first page for an explicitly requested station. */
 private const val INITIAL_STATION_TRACKS = 24
 
 /**
  * How long a version switch will sit on a not-yet-downloaded opening before
- * it gives up on the head — [com.music.MUZO.playback.AudioCache.awaitAnalysisHead]
+ * it gives up on the head — [com.music.ONEFLIX.playback.AudioCache.awaitAnalysisHead]
  * both starts the fetch and waits on it, so this is the wait a listener sees
  * with the bar running. Shared by the two heads, which are fetched in
  * parallel, so it bounds the pair rather than being paid twice.
@@ -323,7 +323,7 @@ private fun Song.canStartStation(): Boolean =
  * notification, lockscreen/Bluetooth controls, and Android Auto surface for
  * free; UI processes attach with a MediaController.
  *
- * Queue items carry a `MUZO://watch?v=<videoId>` URI. The actual stream
+ * Queue items carry a `ONEFLIX://watch?v=<videoId>` URI. The actual stream
  * URL is resolved lazily by [ResolvingDataSource] the moment ExoPlayer opens
  * the item — stream URLs expire after a few hours, so resolving at play time
  * (on Media3's loader thread, hence runBlocking is safe) keeps queues valid.
@@ -427,7 +427,7 @@ class PlaybackService : MediaLibraryService() {
         songs: List<Song>,
         source: QueueSource,
         continuation: String? = null,
-        cookie: String? = com.music.MUZO.data.innertube.Innertube.cookie,
+        cookie: String? = com.music.ONEFLIX.data.innertube.Innertube.cookie,
     ): List<MediaItem> {
         if (songs.isEmpty()) return emptyList()
         val context = AutoBrowseContext(YtMusicRepository.SongPage(songs, continuation), cookie, source)
@@ -455,7 +455,7 @@ class PlaybackService : MediaLibraryService() {
     private val LIKED_CACHE_TTL_MS = 60_000L
 
     private suspend fun cachedLikedSongs(): List<Song> = likedMutex.withLock {
-        val cookie = com.music.MUZO.data.innertube.Innertube.cookie
+        val cookie = com.music.ONEFLIX.data.innertube.Innertube.cookie
         if (cookie == null) {
             cachedLiked = null
             cachedLikedPage = null
@@ -499,12 +499,12 @@ class PlaybackService : MediaLibraryService() {
         songs
     }
 
-    private var cachedHome: Pair<Long, com.music.MUZO.data.model.HomeFeed>? = null
+    private var cachedHome: Pair<Long, com.music.ONEFLIX.data.model.HomeFeed>? = null
     private val homeMutex = Mutex()
     private val HOME_CACHE_TTL_MS = 60_000L
     private val HOME_NETWORK_TIMEOUT_MS = 2_500L
 
-    private suspend fun cachedHomeFeed(): com.music.MUZO.data.model.HomeFeed? = homeMutex.withLock {
+    private suspend fun cachedHomeFeed(): com.music.ONEFLIX.data.model.HomeFeed? = homeMutex.withLock {
         cachedHome?.let { (at, feed) ->
             if (SystemClock.elapsedRealtime() - at < HOME_CACHE_TTL_MS) return feed
         }
@@ -542,7 +542,7 @@ class PlaybackService : MediaLibraryService() {
     }
 
     private suspend fun cachedPlaylistCards(): List<ShelfItem> = playlistsMutex.withLock {
-        val cookie = com.music.MUZO.data.innertube.Innertube.cookie
+        val cookie = com.music.ONEFLIX.data.innertube.Innertube.cookie
         if (cookie == null) {
             cachedPlaylistCards = null
             cachedPlaylistCookie = null
@@ -565,14 +565,14 @@ class PlaybackService : MediaLibraryService() {
     private fun snapshotRecents(): List<Song> = cachedRecents?.second.orEmpty()
     private fun snapshotQuickPicks(): List<Song> = cachedQuickPicks?.second.orEmpty()
     private fun snapshotLiked(): List<Song> {
-        val cookie = com.music.MUZO.data.innertube.Innertube.cookie
+        val cookie = com.music.ONEFLIX.data.innertube.Innertube.cookie
         return if (cookie != null && cookie == cachedLikedCookie) cachedLiked?.second.orEmpty() else emptyList()
     }
     private fun snapshotPlaylistCards(): List<ShelfItem> {
-        val cookie = com.music.MUZO.data.innertube.Innertube.cookie
+        val cookie = com.music.ONEFLIX.data.innertube.Innertube.cookie
         return if (cookie != null && cookie == cachedPlaylistCookie) cachedPlaylistCards?.second.orEmpty() else emptyList()
     }
-    private fun snapshotHome(): com.music.MUZO.data.model.HomeFeed? = cachedHome?.second
+    private fun snapshotHome(): com.music.ONEFLIX.data.model.HomeFeed? = cachedHome?.second
 
     private fun isFresh(at: Long, ttlMs: Long): Boolean =
         SystemClock.elapsedRealtime() - at < ttlMs
@@ -713,8 +713,8 @@ class PlaybackService : MediaLibraryService() {
     private fun spareLoudness(): LoudnessProcessor =
         if (activeFilter === transitionFilterA) loudnessB else loudnessA
 
-    /** Automix's DSP analyzer — see [com.music.MUZO.playback.smart.TrackAnalyzer]. */
-    private val trackAnalyzer = com.music.MUZO.playback.smart.TrackAnalyzer(this, AudioCache)
+    /** Automix's DSP analyzer — see [com.music.ONEFLIX.playback.smart.TrackAnalyzer]. */
+    private val trackAnalyzer = com.music.ONEFLIX.playback.smart.TrackAnalyzer(this, AudioCache)
 
     /** Shared with the crossfade's tail player, so both read the same disk cache. */
     private var mediaSourceFactory: DefaultMediaSourceFactory? = null
@@ -833,7 +833,7 @@ class PlaybackService : MediaLibraryService() {
     )
 
     /**
-     * The MUZO watch app as the speaker — the same model as Cast: the phone
+     * The ONEFLIX watch app as the speaker — the same model as Cast: the phone
      * keeps the queue paused, the watch plays it and owns the clock. See
      * [WearBridge.createSpeaker].
      */
@@ -946,7 +946,7 @@ class PlaybackService : MediaLibraryService() {
      * replacement mix afterwards is the obvious thing to do and the wrong one:
      * the track that was queued next has usually been analysed for the
      * transition into it by then (see
-     * [com.music.MUZO.playback.smart.TrackAnalyzer]), and a different track
+     * [com.music.ONEFLIX.playback.smart.TrackAnalyzer]), and a different track
      * in its place means that several-second decode is spent again, on a song
      * that is now much closer than it was. Turning repeat on and back off
      * should leave the queue where it found it.
@@ -1013,7 +1013,7 @@ class PlaybackService : MediaLibraryService() {
             if (isPlaying) {
                 trackSelectedAt?.let {
                     TrackLog.d(
-                        "MUZO",
+                        "ONEFLIX",
                         "TIMING first audio: ${SystemClock.elapsedRealtime() - it}ms since track selected",
                         about = exoPlayer.currentMediaItem?.mediaId,
                     )
@@ -1355,7 +1355,7 @@ class PlaybackService : MediaLibraryService() {
             val cutAt = swapCutAt ?: return
             swapCutAt = null
             TrackLog.d(
-                "MUZO",
+                "ONEFLIX",
                 "swap seam: ${SystemClock.elapsedRealtime() - cutAt}ms of silence",
                 about = eventTime.mediaId(),
             )
@@ -1371,7 +1371,7 @@ class PlaybackService : MediaLibraryService() {
             val cutAt = swapCutAt ?: return
             if (state == Player.STATE_READY) {
                 TrackLog.d(
-                    "MUZO",
+                    "ONEFLIX",
                     "swap leg: ready ${SystemClock.elapsedRealtime() - cutAt}ms after the cut",
                     about = eventTime.mediaId(),
                 )
@@ -1392,7 +1392,7 @@ class PlaybackService : MediaLibraryService() {
             )
             val cutAt = swapCutAt ?: return
             TrackLog.d(
-                "MUZO",
+                "ONEFLIX",
                 "swap leg: $decoderName stood up in ${initializationDurationMs}ms, " +
                     "${SystemClock.elapsedRealtime() - cutAt}ms after the cut",
                 about = eventTime.mediaId(),
@@ -1434,8 +1434,8 @@ class PlaybackService : MediaLibraryService() {
     override fun onCreate() {
         super.onCreate()
 
-        if (com.music.MUZO.data.innertube.Innertube.cookie == null) {
-            com.music.MUZO.data.innertube.Innertube.cookie = com.music.MUZO.auth.AuthStore(this).cookie
+        if (com.music.ONEFLIX.data.innertube.Innertube.cookie == null) {
+            com.music.ONEFLIX.data.innertube.Innertube.cookie = com.music.ONEFLIX.auth.AuthStore(this).cookie
         }
 
         // First, because everything below assumes it is standing up fresh and
@@ -1631,7 +1631,7 @@ class PlaybackService : MediaLibraryService() {
                     throw java.io.IOException("Direct YouTube resolution timed out for $videoId", e)
                 }
                 val headers = StreamResolver.mediaHeadersFor(streamUrl)
-                TrackLog.d("MUZO", "serving original YouTube version for $videoId", about = videoId)
+                TrackLog.d("ONEFLIX", "serving original YouTube version for $videoId", about = videoId)
                 return@Resolver dataSpec.buildUpon()
                     .setUri(Uri.parse(streamUrl))
                     .setHttpRequestHeaders(headers)
@@ -1678,7 +1678,7 @@ class PlaybackService : MediaLibraryService() {
                 // one that reached it and got nothing back, and the two have
                 // opposite fixes.
                 TrackLog.d(
-                    "MUZO",
+                    "ONEFLIX",
                     "${if (proving) "auditioning" else "serving"} upgraded $videoId " +
                         "from ${Uri.parse(upgraded.url).host} " +
                         "at ${dataSpec.position} (${upgraded.format.summary})",
@@ -1878,7 +1878,7 @@ class PlaybackService : MediaLibraryService() {
             // is made in one place for every branch of it, and made from what
             // the resolver *returned* rather than from what each branch meant
             // to return. Nothing above this line knows what is really on the
-            // end of a `MUZO://` URI and nothing below it knows which
+            // end of a `ONEFLIX://` URI and nothing below it knows which
             // track's bytes it is fetching; this is the seam where both are in
             // hand. See [StreamContainer].
             streamResolver.resolveDataSpec(dataSpec).also { resolved ->
@@ -2098,7 +2098,7 @@ class PlaybackService : MediaLibraryService() {
             // local files whose videoId is a content:// URI that cannot resolve.
             val fallback = if (uri.scheme == "content" || uri.scheme == "file") {
                 item.mediaId.takeIf { it.isNotBlank() }?.let { vid ->
-                    if (Downloads.saved.value.containsKey(vid)) "MUZO://watch?v=$vid" else null
+                    if (Downloads.saved.value.containsKey(vid)) "ONEFLIX://watch?v=$vid" else null
                 }
             } else null
             if (fallback != null) {
@@ -2161,7 +2161,7 @@ class PlaybackService : MediaLibraryService() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.w("MUZO", "AutoMix artwork prefetch failed", e)
+                Log.w("ONEFLIX", "AutoMix artwork prefetch failed", e)
             }
         }
     }
@@ -2408,7 +2408,7 @@ class PlaybackService : MediaLibraryService() {
                 limit = INITIAL_STATION_TRACKS,
             ).getOrElse {
                 TrackLog.w(
-                    "MUZO",
+                    "ONEFLIX",
                     "Android Auto station failed: ${it.message}",
                     about = seed.videoId,
                 )
@@ -2464,7 +2464,7 @@ class PlaybackService : MediaLibraryService() {
         // the same reason. The toggle is hidden client-side for this, but the
         // command can still arrive from a controller that predates the hide.
         if (ListenTogether.state.value.inParty) {
-            TrackLog.d("MUZO", "version swap ignored: in a Listen Together party", about = currentItem.mediaId)
+            TrackLog.d("ONEFLIX", "version swap ignored: in a Listen Together party", about = currentItem.mediaId)
             return
         }
         // Never while Automix is mid-blend: both fades share the same
@@ -2473,13 +2473,13 @@ class PlaybackService : MediaLibraryService() {
         // reverse — Automix arming while a version swap is running — is
         // guarded symmetrically in [createCrossfadeController].
         if (crossfade?.isTransitioning() == true) {
-            TrackLog.d("MUZO", "version swap deferred: Automix is mid-transition", about = currentItem.mediaId)
+            TrackLog.d("ONEFLIX", "version swap deferred: Automix is mid-transition", about = currentItem.mediaId)
             return
         }
         // A receiver or watch owns the audio path; swapping the local player
         // underneath it would restart/desync the remote stream.
         if (shouldDeferVersionSwap(remoteSpeakerActive = speakers.active)) {
-            TrackLog.d("MUZO", "version swap deferred: remote speaker is active", about = currentItem.mediaId)
+            TrackLog.d("ONEFLIX", "version swap deferred: remote speaker is active", about = currentItem.mediaId)
             return
         }
 
@@ -2527,7 +2527,7 @@ class PlaybackService : MediaLibraryService() {
                         mapped - startPosition,
                     )
                     TrackLog.d(
-                        "MUZO",
+                        "ONEFLIX",
                         "version swap using YouTube's time map: ${startPosition}ms -> ${mapped}ms",
                         about = sourceSong.videoId,
                     )
@@ -2609,7 +2609,7 @@ class PlaybackService : MediaLibraryService() {
             }
 
             if (!isReady) {
-                TrackLog.w("MUZO", "version swap standby player failed to prepare, applying directly", about = mediaId)
+                TrackLog.w("ONEFLIX", "version swap standby player failed to prepare, applying directly", about = mediaId)
                 standbyPlayer.stop()
                 standbyPlayer.clearMediaItems()
                 standbyPlayer.volume = 1f
@@ -2780,7 +2780,7 @@ class PlaybackService : MediaLibraryService() {
                         // whatever opening is largest on disk, and a short one
                         // still correlates better than not trying at all.
                         TrackLog.w(
-                            "MUZO",
+                            "ONEFLIX",
                             "version alignment head short on disk (source=$sourceReady, " +
                                 "target=$targetReady) for '${sourceSong.title}'",
                             sourceId,
@@ -2832,7 +2832,7 @@ class PlaybackService : MediaLibraryService() {
             val measured = deferred.await()
             if (measured == null) {
                 TrackLog.w(
-                    "MUZO",
+                    "ONEFLIX",
                     "version alignment found nothing to measure for '${sourceSong.title}'; switching with no shift",
                     sourceId,
                 )
@@ -3928,7 +3928,7 @@ class PlaybackService : MediaLibraryService() {
                 val result = loadAutoplayTracks(existing, seedSong, remaining)
                 val resolved = result.getOrElse {
                     TrackLog.w(
-                        "MUZO",
+                        "ONEFLIX",
                         "notification autoplay failed: ${it.message}",
                         about = current.videoId,
                     )
@@ -3952,7 +3952,7 @@ class PlaybackService : MediaLibraryService() {
                         val landed = topUpPartyAutoplay(current.videoId, resolved)
                         if (!landed) {
                             TrackLog.w(
-                                "MUZO",
+                                "ONEFLIX",
                                 "party did not take AutoPlay's tracks; releasing the seed to retry",
                                 about = current.videoId,
                             )
@@ -4182,7 +4182,7 @@ class PlaybackService : MediaLibraryService() {
                 .onFailure {
                     LikeState.set(videoId, previous)
                     refreshCustomLayouts()
-                    TrackLog.w("MUZO", "notification favorite failed: ${it.message}", about = videoId)
+                    TrackLog.w("ONEFLIX", "notification favorite failed: ${it.message}", about = videoId)
                 }
         }
     }
@@ -4473,7 +4473,7 @@ class PlaybackService : MediaLibraryService() {
         trackSelectedAt = if (alreadyAudible) null else SystemClock.elapsedRealtime()
         if (alreadyAudible) {
             TrackLog.d(
-                "MUZO",
+                "ONEFLIX",
                 "TIMING first audio: 0ms, the crossfade covered it",
                 about = mediaItem?.mediaId,
             )
@@ -4498,7 +4498,7 @@ class PlaybackService : MediaLibraryService() {
             )
         }
         TrackLog.d(
-            "MUZO",
+            "ONEFLIX",
             "TIMING track selected: ${mediaItem?.mediaId} (reason=$reason)",
             about = mediaItem?.mediaId,
         )
@@ -4734,7 +4734,7 @@ class PlaybackService : MediaLibraryService() {
         val attempts = recoveries.getOrDefault(mediaId, 0) + 1
         recoveries[mediaId] = attempts
         TrackLog.w(
-            "MUZO",
+            "ONEFLIX",
             "playback failed for $mediaId at ${position}ms (${error.errorCodeName}), attempt $attempts",
             error,
             about = mediaId,
@@ -4811,9 +4811,9 @@ class PlaybackService : MediaLibraryService() {
         // player on in between.
         val neverStarted = audibleMediaId != mediaId
         if (verdict != null) {
-            TrackLog.w("MUZO", "$mediaId cannot be played: $verdict", about = mediaId)
+            TrackLog.w("ONEFLIX", "$mediaId cannot be played: $verdict", about = mediaId)
         } else if (givingUp) {
-            TrackLog.w("MUZO", "$mediaId has failed $attempts times; leaving it alone", about = mediaId)
+            TrackLog.w("ONEFLIX", "$mediaId has failed $attempts times; leaving it alone", about = mediaId)
         }
         // The upgraded rendition goes with the cache entry it lived in, so the
         // marker on the URI would otherwise point at nothing.
@@ -4863,7 +4863,7 @@ class PlaybackService : MediaLibraryService() {
             ?.let { videoId ->
                 StreamChoice.refuseSubstitutes(videoId)
                 TrackLog.w(
-                    "MUZO",
+                    "ONEFLIX",
                     "$videoId broke on a substituted stream; YouTube serves it for now",
                     about = mediaId,
                 )
@@ -4903,7 +4903,7 @@ class PlaybackService : MediaLibraryService() {
             withContext(Dispatchers.Main) {
                 val player = this@PlaybackService.player ?: return@withContext
                 if (player.currentMediaItem?.mediaId != mediaId) return@withContext
-                TrackLog.d("MUZO", "retrying $mediaId from ${position}ms")
+                TrackLog.d("ONEFLIX", "retrying $mediaId from ${position}ms")
                 // Claimed before the seek, so the transition it may fire is
                 // recognised as this retry rather than read as a fresh start and
                 // handed a fresh attempt budget.
@@ -4970,7 +4970,7 @@ class PlaybackService : MediaLibraryService() {
         NerdStats.clearDeclared(mediaId)
         recoveries.remove(mediaId)
         TrackLog.w(
-            "MUZO",
+            "ONEFLIX",
             "$mediaId $why; falling back to YouTube audio",
             about = mediaId,
         )
@@ -5028,7 +5028,7 @@ class PlaybackService : MediaLibraryService() {
         val restreamed = item.toSong().copy(localUri = null, localPath = null).toMediaItem()
         if (restreamed.localConfiguration?.uri == uri) {
             TrackLog.w(
-                "MUZO",
+                "ONEFLIX",
                 "$mediaId is a local file that is gone and has no stream behind it",
                 about = mediaId,
             )
@@ -5036,7 +5036,7 @@ class PlaybackService : MediaLibraryService() {
         }
 
         TrackLog.w(
-            "MUZO",
+            "ONEFLIX",
             "$mediaId was downloaded but $uri is gone; streaming it instead",
             about = mediaId,
         )
@@ -5060,8 +5060,8 @@ class PlaybackService : MediaLibraryService() {
      * manifest through a progressive source — [StreamContainer] has the full
      * account of why one cannot be played that way and how it happens anyway.
      * The live path now declines to substitute one at all, but that is only the
-     * `MUZO://watch?v=…` half: a track queued from a module's own search
-     * results plays through `MUZO://source?…`, is resolved by that module
+     * `ONEFLIX://watch?v=…` half: a track queued from a module's own search
+     * results plays through `ONEFLIX://source?…`, is resolved by that module
      * and by nothing else, and has no YouTube copy to start on. For those there
      * is no choice to make in advance, and this is the only place that can see
      * what actually came back.
@@ -5105,7 +5105,7 @@ class PlaybackService : MediaLibraryService() {
         if (reopenedUri == playbackUri.toString()) return false
 
         TrackLog.w(
-            "MUZO",
+            "ONEFLIX",
             "$mediaId was served a manifest through a progressive source; reopening it as $mime",
             about = mediaId,
         )
@@ -5180,7 +5180,7 @@ class PlaybackService : MediaLibraryService() {
         if (!neverStarted) return null
         if (consecutiveErrorSkips >= MAX_CONSECUTIVE_SKIPS) {
             TrackLog.w(
-                "MUZO",
+                "ONEFLIX",
                 "$MAX_CONSECUTIVE_SKIPS tracks in a row failed to start; " +
                     "this is the queue or the connection, not the track — stopping here",
             )
@@ -5207,16 +5207,16 @@ class PlaybackService : MediaLibraryService() {
      * correct end state rather than a failure to recover: the error stays on the
      * player, which is what puts a message in front of the listener — see
      * `rememberPlayerState` in
-     * [PlayerConnection][com.music.MUZO.playback.PlayerConnection].
+     * [PlayerConnection][com.music.ONEFLIX.playback.PlayerConnection].
      */
     private fun skipPastUnplayable(mediaId: String, reason: String) {
         val exoPlayer = player ?: return
         if (exoPlayer.currentMediaItem?.mediaId != mediaId) return
         if (!exoPlayer.hasNextMediaItem()) {
-            TrackLog.w("MUZO", "$reason — and nothing after it in the queue", about = mediaId)
+            TrackLog.w("ONEFLIX", "$reason — and nothing after it in the queue", about = mediaId)
             return
         }
-        TrackLog.w("MUZO", "$reason — skipping to the next track", about = mediaId)
+        TrackLog.w("ONEFLIX", "$reason — skipping to the next track", about = mediaId)
         exoPlayer.seekToNextMediaItem()
         // No play() here: an error does not clear playWhenReady, so prepare()
         // resumes exactly as far as the listener had asked for. Calling play()
@@ -5320,7 +5320,7 @@ class PlaybackService : MediaLibraryService() {
         }
         upgradeFor = mediaId
         if (alreadyPending) {
-            TrackLog.d("MUZO", "looking again for a better copy of $mediaId", about = mediaId)
+            TrackLog.d("ONEFLIX", "looking again for a better copy of $mediaId", about = mediaId)
         }
         upgradeJob = scope.launch(TrackLog.about(mediaId)) {
             // A previous visit to this track already did all the expensive
@@ -5329,7 +5329,7 @@ class PlaybackService : MediaLibraryService() {
             // on disk — so this goes straight to the swap and skips the ten
             // seconds of catalogue searching it would otherwise repeat.
             if (shelved != null) {
-                TrackLog.d("MUZO", "re-offering the upgrade already proved for $mediaId")
+                TrackLog.d("ONEFLIX", "re-offering the upgrade already proved for $mediaId")
                 NerdStats.onLosslessRaceStart(mediaId)
                 try {
                     swapIn(mediaId, shelved)
@@ -5430,13 +5430,13 @@ class PlaybackService : MediaLibraryService() {
         if (mediaId in NerdStats.racingLossless.value ||
             (upgradeJob?.isActive == true && upgradeFor == mediaId)
         ) {
-            TrackLog.d("MUZO", "manual upgrade ignored for $mediaId: upgrade already running", about = mediaId)
+            TrackLog.d("ONEFLIX", "manual upgrade ignored for $mediaId: upgrade already running", about = mediaId)
             return
         }
         val remaining = manualUpgradeThrottle.tryAcquire(SystemClock.elapsedRealtime())
         if (remaining > 0) {
             TrackLog.d(
-                "MUZO",
+                "ONEFLIX",
                 "manual upgrade ignored for $mediaId: ${remaining}ms cooldown remaining",
                 about = mediaId,
             )
@@ -5450,7 +5450,7 @@ class PlaybackService : MediaLibraryService() {
         // answers are discarded. The manifest is intentionally unaffected.
         SourceRegistry.clearCompletedAddonTrackCalls()
         QualityUpgrade.askByHand(mediaId)
-        TrackLog.d("MUZO", "upgrade asked for by hand for $mediaId", about = mediaId)
+        TrackLog.d("ONEFLIX", "upgrade asked for by hand for $mediaId", about = mediaId)
         lookForBetterCopy(player)
     }
 
@@ -5488,13 +5488,13 @@ class PlaybackService : MediaLibraryService() {
         } ?: return false
         val mime = format.sampleMimeType ?: return false
         val videoId = uri.getQueryParameter("v") ?: return false
-        val downloaded = com.music.MUZO.download.Downloads.savedUri(this, videoId) != null
+        val downloaded = com.music.ONEFLIX.download.Downloads.savedUri(this, videoId) != null
         if (downloaded) return false
         val target = SourceResolver.targetIn(uri)
         val expectedSec = target.durationSec
         if (TrackMatcher.isSevereMismatch(expectedSec, durationSec)) {
             TrackLog.w(
-                "MUZO",
+                "ONEFLIX",
                 "cached rendition duration mismatch: playing ${durationSec}s vs catalogue ${expectedSec}s for $videoId; discarding cache rendition",
                 about = mediaId,
             )
@@ -5516,7 +5516,7 @@ class PlaybackService : MediaLibraryService() {
      * Two measurements, in order of directness:
      *
      *  - **What the decoder says.** `Format.bitrate` is populated for the
-     *    containers that carry the field, which for what MUZO plays means
+     *    containers that carry the field, which for what ONEFLIX plays means
      *    MP4/AAC — the 320kbps copy a module served last session reports itself
      *    exactly.
      *  - **What the cache entry weighs.** Opus in WebM, which is what YouTube
@@ -5580,12 +5580,12 @@ class PlaybackService : MediaLibraryService() {
         // under — see [onCeilingLowered]. Asked again here, where it decides
         // whether the audio is cut, rather than only where it was found.
         if (!SourceRegistry.permitsForPlayback(stream.sourceConfigId)) {
-            TrackLog.d("MUZO", "upgrade dropped: the quality ceiling no longer allows its source", about = mediaId)
+            TrackLog.d("ONEFLIX", "upgrade dropped: the quality ceiling no longer allows its source", about = mediaId)
             return
         }
         val at = withContext(Dispatchers.Main) { swapPointFor(mediaId) } ?: return
         if (at.duration > 0 && at.duration - at.position < UPGRADE_MIN_REMAINING_MS) {
-            TrackLog.d("MUZO", "upgrade abandoned: only ${at.duration - at.position}ms of the track left")
+            TrackLog.d("ONEFLIX", "upgrade abandoned: only ${at.duration - at.position}ms of the track left")
             return
         }
 
@@ -5679,7 +5679,7 @@ class PlaybackService : MediaLibraryService() {
         withContext(Dispatchers.Main) { crossfade?.msSinceTransition() }?.let { since ->
             if (since < UPGRADE_AFTER_CROSSFADE_MS) {
                 val settle = UPGRADE_AFTER_CROSSFADE_MS - since
-                TrackLog.d("MUZO", "upgrade for $mediaId holding ${settle}ms; a transition just ended")
+                TrackLog.d("ONEFLIX", "upgrade for $mediaId holding ${settle}ms; a transition just ended")
                 delay(settle)
             }
         }
@@ -5692,7 +5692,7 @@ class PlaybackService : MediaLibraryService() {
                 // for next time rather than throwing away, exactly like the
                 // "queue moved on" case just below.
                 QualityUpgrade.shelve(mediaId, stream)
-                TrackLog.d("MUZO", "upgrade for $mediaId shelved: a crossfade was still running")
+                TrackLog.d("ONEFLIX", "upgrade for $mediaId shelved: a crossfade was still running")
                 return@withContext
             }
             if (now == null) {
@@ -5704,12 +5704,12 @@ class PlaybackService : MediaLibraryService() {
                 // and from the logs "found a FLAC, cached it, swapped nothing"
                 // was indistinguishable from never having looked.
                 QualityUpgrade.shelve(mediaId, stream)
-                TrackLog.d("MUZO", "upgrade for $mediaId proved but the queue moved on; shelved")
+                TrackLog.d("ONEFLIX", "upgrade for $mediaId proved but the queue moved on; shelved")
                 return@withContext
             }
             val player = player ?: return@withContext
             if (now.duration > 0 && now.duration - now.position < UPGRADE_MIN_REMAINING_MS) {
-                TrackLog.d("MUZO", "upgrade abandoned: only ${now.duration - now.position}ms of the track left")
+                TrackLog.d("ONEFLIX", "upgrade abandoned: only ${now.duration - now.position}ms of the track left")
                 QualityUpgrade.forget(mediaId)
                 return@withContext
             }
@@ -5721,7 +5721,7 @@ class PlaybackService : MediaLibraryService() {
             // into the rendition entry the audition just filled — two files,
             // one key, which is the corruption the audition exists to avoid.
             if (QualityUpgrade.forcedStream(Uri.parse(upgradedUri)) == null) {
-                TrackLog.d("MUZO", "upgrade abandoned: its stream was dropped while it was being proved")
+                TrackLog.d("ONEFLIX", "upgrade abandoned: its stream was dropped while it was being proved")
                 return@withContext
             }
             // Not fatal, just slower than intended, and worth being able to see
@@ -5729,7 +5729,7 @@ class PlaybackService : MediaLibraryService() {
             // only lose that race on a connection that is barely keeping up.
             if (now.position > warmedThrough) {
                 TrackLog.d(
-                    "MUZO",
+                    "ONEFLIX",
                     "upgrade landing at ${now.position}ms, past the ${warmedThrough}ms warmed for it",
                 )
             }
@@ -5760,7 +5760,7 @@ class PlaybackService : MediaLibraryService() {
             player.seekTo(player.currentMediaItemIndex, now.position)
             player.prepare()
             QualityUpgrade.unshelve(mediaId)
-            TrackLog.d("MUZO", "upgraded to ${stream.format.summary} at ${now.position}ms ($upgradedSourceName)")
+            TrackLog.d("ONEFLIX", "upgraded to ${stream.format.summary} at ${now.position}ms ($upgradedSourceName)")
             watchUpgrade(mediaId, now.uri, now.position, now.duration, previousFormat)
             if (QualityUpgrade.continueAfterLossySwap(mediaId)) {
                 // The immediate JioSaavn improvement stays audible while a
@@ -5793,7 +5793,7 @@ class PlaybackService : MediaLibraryService() {
             // Which in a party it cannot be: the transition there is the plain
             // one everybody moves through together, and nothing is analysed for
             // it — see [CrossfadeController] and
-            // [com.music.MUZO.playback.smart.TrackAnalyzer]. This is the one
+            // [com.music.ONEFLIX.playback.smart.TrackAnalyzer]. This is the one
             // fetch Automix makes that neither of those two gates, and a
             // megabyte pulled for an analysis that will not run is a megabyte
             // taken off the connection the party is syncing over.
@@ -5827,7 +5827,7 @@ class PlaybackService : MediaLibraryService() {
         // unpins the track, and swapping against that item is the whole point.
         // See [OriginalVersion] and [QualityUpgrade.askByHand].
         if (OriginalVersion.isPinned(mediaId)) {
-            TrackLog.d("MUZO", "no swap for $mediaId: it is held on the original", about = mediaId)
+            TrackLog.d("ONEFLIX", "no swap for $mediaId: it is held on the original", about = mediaId)
             return null
         }
         return SwapPoint(item, uri, player.currentPosition, player.duration)
@@ -5934,7 +5934,7 @@ class PlaybackService : MediaLibraryService() {
                     when (verdict) {
                         is Audition.Ready -> return@withTimeoutOrNull verdict.bufferedTo
                         is Audition.Rejected -> {
-                            TrackLog.w("MUZO", "upgrade dropped before it was heard: ${verdict.why}")
+                            TrackLog.w("ONEFLIX", "upgrade dropped before it was heard: ${verdict.why}")
                             return@withTimeoutOrNull null
                         }
                         Audition.Waiting -> delay(UPGRADE_PROVE_STEP_MS)
@@ -5951,11 +5951,11 @@ class PlaybackService : MediaLibraryService() {
         }
         val took = SystemClock.elapsedRealtime() - startedAt
         if (warmedThrough == null) {
-            TrackLog.d("MUZO", "upgrade for $mediaId never proved itself in ${took}ms")
+            TrackLog.d("ONEFLIX", "upgrade for $mediaId never proved itself in ${took}ms")
             return null
         }
         TrackLog.d(
-            "MUZO",
+            "ONEFLIX",
             "upgrade to ${stream.format.summary} proved in ${took}ms, buffered through ${warmedThrough}ms",
         )
         // Media3 locks a cache entry to one writer, and the audition lets go of
@@ -5965,13 +5965,13 @@ class PlaybackService : MediaLibraryService() {
         // the stall [AudioCache]'s key factory documents. Free to wait for: the
         // old stream is still playing.
         delay(AUDITION_RELEASE_MS)
-        TrackLog.d("MUZO", AudioCache.cachedSummary(Uri.parse(upgradedUri)))
+        TrackLog.d("ONEFLIX", AudioCache.cachedSummary(Uri.parse(upgradedUri)))
         return warmedThrough
     }
 
     /**
      * Tells Media3 the type of a stream found behind one of our virtual
-     * `MUZO://` playback URIs.
+     * `ONEFLIX://` playback URIs.
      *
      * The resolver replaces that URI with the real URL only after
      * [DefaultMediaSourceFactory] has selected a source implementation. A
@@ -6157,7 +6157,7 @@ class PlaybackService : MediaLibraryService() {
             // to one that never loaded at all, and only the second is a fault
             // in the stream rather than a wrong match.
             TrackLog.w(
-                "MUZO",
+                "ONEFLIX",
                 "upgrade reverted: replacement reports ${player.duration}ms against " +
                     "${previousDuration}ms (state=${player.playbackState}, " +
                     "buffered=${player.bufferedPosition}ms)",
@@ -6305,7 +6305,7 @@ class PlaybackService : MediaLibraryService() {
         // A manifest cannot be substituted here, however good it is. This
         // function runs on the loader thread, *inside* the open of a media
         // source that was built minutes ago from an extensionless
-        // `MUZO://` URI — so the source is already progressive and cannot
+        // `ONEFLIX://` URI — so the source is already progressive and cannot
         // be told otherwise, and handing it a manifest is a track that fails
         // at 0ms rather than a track that plays lossless. See [StreamContainer]
         // for the log of exactly that.
@@ -6320,7 +6320,7 @@ class PlaybackService : MediaLibraryService() {
             val url = runCatching { fallback.await().getOrThrow() }.getOrNull()
             if (url != null) {
                 TrackLog.d(
-                    "MUZO",
+                    "ONEFLIX",
                     "'${target.title}' was offered ${quick.format.summary} as a manifest; " +
                         "starting on YouTube and swapping to it under the music",
                     about = videoId,
@@ -6340,7 +6340,7 @@ class PlaybackService : MediaLibraryService() {
             // with the type declared and prepares it again. A cut before the
             // first note beats a track that does not play at all.
             TrackLog.w(
-                "MUZO",
+                "ONEFLIX",
                 "'${target.title}' has only a manifest and YouTube cannot serve it; " +
                     "letting it fail once to declare its type",
                 about = videoId,
@@ -6411,7 +6411,7 @@ class PlaybackService : MediaLibraryService() {
         if (direct != null) return Resolved.Module(direct)
         val running = DirectSourceGate.stillLooking(videoId)
         TrackLog.d(
-            "MUZO",
+            "ONEFLIX",
             if (running != null) {
                 "no addon answered for '${target.title}' within " +
                     "${DirectSourceGate.LOOKUP_TIMEOUT_MS / 1000}s; starting it on YouTube and still looking"
@@ -6632,7 +6632,7 @@ class PlaybackService : MediaLibraryService() {
             if (!name.isNullOrBlank()) return name
         }
 
-        // 5. Virtual MUZO://source?s=... playback URI
+        // 5. Virtual ONEFLIX://source?s=... playback URI
         if (uri?.authority == "source") {
             val configId = uri.getQueryParameter("s")
             val name = configId?.let { SourceRegistry.config(it)?.displayName }
@@ -7134,7 +7134,7 @@ class PlaybackService : MediaLibraryService() {
             }
         }
         TrackLog.d(
-            "MUZO",
+            "ONEFLIX",
             "quality ceiling now ${ceiling.name}; letting go of ${lost.joinToString { it.label }} " +
                 "except for ${keep.joinToString()}",
         )
@@ -7241,7 +7241,7 @@ class PlaybackService : MediaLibraryService() {
             }
             musicOnlyLookups.remove(video.videoId)
             if (audio == null || audio.videoId == video.videoId) {
-                TrackLog.d("MUZO", "music-only: no audio version, playing the video's own audio", about = video.videoId)
+                TrackLog.d("ONEFLIX", "music-only: no audio version, playing the video's own audio", about = video.videoId)
                 MusicOnlyPlayback.settle(video.videoId)
             }
             val live = player ?: return@launch
@@ -7251,7 +7251,7 @@ class PlaybackService : MediaLibraryService() {
     }
 
     private fun applyMusicOnly(exoPlayer: ExoPlayer, index: Int, item: MediaItem, video: Song, audio: Song) {
-        TrackLog.d("MUZO", "music-only: playing '${audio.title}' (${audio.videoId})", about = video.videoId)
+        TrackLog.d("ONEFLIX", "music-only: playing '${audio.title}' (${audio.videoId})", about = video.videoId)
         YtMusicRepository.rememberVideoVersion(audio.videoId, video)
         val replacement = QueueShuffle.withQueueMetadata(
             audio.asMusicOnlyOf(video).toMediaItem(),
@@ -7312,7 +7312,7 @@ class PlaybackService : MediaLibraryService() {
         // A track picked from an addon is that addon's or nothing, an upgrade
         // was auditioned before it was swapped in, and a revert is YouTube's
         // own audio — none of them is a substitute to measure.
-        if (uri.scheme != "MUZO" || uri.authority == "source") return
+        if (uri.scheme != "ONEFLIX" || uri.authority == "source") return
         if (QualityUpgrade.cacheTag(uri) != null) return
         val key = uri.toString()
         if (key == lengthCheckedUri) return
@@ -7333,7 +7333,7 @@ class PlaybackService : MediaLibraryService() {
         }
         if (!wrong) return
         TrackLog.w(
-            "MUZO",
+            "ONEFLIX",
             "'${item.mediaMetadata.title}' decodes to ${decodedMs}ms against ${expectedSec}s listed " +
                 "(tolerance ±${AppSettings.upgradeLengthSlackSeconds.value}s) on " +
                 if (substituted) "an addon copy" else "a cached copy of unknown origin",
@@ -7399,7 +7399,7 @@ class PlaybackService : MediaLibraryService() {
         if (remaining > DirectSourceGate.WINDOW_MS) return
         if (!DirectSourceGate.openNext(next.mediaId)) return
         TrackLog.d(
-            "MUZO",
+            "ONEFLIX",
             "direct window open: ${next.mediaId} with ${remaining}ms to the transition",
             about = next.mediaId,
         )
@@ -8231,7 +8231,7 @@ class PlaybackService : MediaLibraryService() {
     /**
      * The linear gain [LoudnessProcessor] applies to [mediaId]: YouTube's own
      * normalization figure — see
-     * [com.music.MUZO.data.innertube.StreamResolver.loudnessDbFor] —
+     * [com.music.ONEFLIX.data.innertube.StreamResolver.loudnessDbFor] —
      * bounded the way the platform effect this replaced was, or exactly 1 when
      * nothing is known yet or the setting is off.
      *
@@ -8576,7 +8576,7 @@ class PlaybackService : MediaLibraryService() {
                 activityName = AppSettings.discordActivityName.value,
                 audioQuality = audioQuality,
             ).onFailure {
-                TrackLog.d("MUZO", "Discord presence failed: ${it.message}", about = song.videoId)
+                TrackLog.d("ONEFLIX", "Discord presence failed: ${it.message}", about = song.videoId)
             }
         }
     }
@@ -9773,7 +9773,7 @@ class PlaybackService : MediaLibraryService() {
                     )
                 }
                 MEDIA_LIKED_ID -> {
-                    if (com.music.MUZO.data.innertube.Innertube.cookie == null) {
+                    if (com.music.ONEFLIX.data.innertube.Innertube.cookie == null) {
                         listOf(createLoginPromptItem())
                     } else {
                         val snapshot = snapshotLiked()
@@ -9791,7 +9791,7 @@ class PlaybackService : MediaLibraryService() {
                         if (songs.isNotEmpty()) {
                             likedMutex.withLock {
                                 val page = cachedLikedPage
-                                if (cachedLikedCookie != com.music.MUZO.data.innertube.Innertube.cookie) emptyList()
+                                if (cachedLikedCookie != com.music.ONEFLIX.data.innertube.Innertube.cookie) emptyList()
                                 else autoBrowseItems(
                                     page?.songs ?: songs,
                                     QueueSource(getString(R.string.auto_liked), PlaybackSourceType.BROWSE, YtMusicRepository.LIKED_MUSIC),
@@ -9822,7 +9822,7 @@ class PlaybackService : MediaLibraryService() {
                     )
                 }
                 MEDIA_PLAYLISTS_ID -> {
-                    if (com.music.MUZO.data.innertube.Innertube.cookie == null) {
+                    if (com.music.ONEFLIX.data.innertube.Innertube.cookie == null) {
                         listOf(createLoginPromptItem())
                     } else {
                         val snapshot = snapshotPlaylistCards()
@@ -9861,7 +9861,7 @@ class PlaybackService : MediaLibraryService() {
                         parentId.startsWith("playlist:") || parentId.startsWith("browse:") -> {
                             val id = parentId.substringAfter(':')
                             val browseId = if (parentId.startsWith("playlist:")) "VL$id" else id
-                            val cookie = com.music.MUZO.data.innertube.Innertube.cookie
+                            val cookie = com.music.ONEFLIX.data.innertube.Innertube.cookie
                             val songPage = withTimeoutOrNull(2500L) {
                                 YtMusicRepository.browseSongs(browseId).getOrNull()
                                     ?: if (browseId != id) YtMusicRepository.browseSongs(id).getOrNull() else null
@@ -10092,7 +10092,7 @@ class PlaybackService : MediaLibraryService() {
                 }
                 val bounded = withContext(Dispatchers.Main) {
                     if (context.cookie != null) {
-                        check(context.cookie == com.music.MUZO.data.innertube.Innertube.cookie) {
+                        check(context.cookie == com.music.ONEFLIX.data.innertube.Innertube.cookie) {
                             "Account changed; reopen the folder"
                         }
                     }
@@ -10149,7 +10149,7 @@ class PlaybackService : MediaLibraryService() {
             val context = synchronized(autoBrowseContexts) { autoBrowseContexts[parts[1]] }
             if (context == null) throw ExpiredBrowseContextException()
             if (context.cookie != null) {
-                require(context.cookie == com.music.MUZO.data.innertube.Innertube.cookie) {
+                require(context.cookie == com.music.ONEFLIX.data.innertube.Innertube.cookie) {
                     "Account changed; reopen the folder"
                 }
             }
@@ -10560,8 +10560,8 @@ class PlaybackService : MediaLibraryService() {
         /** Length of a FLAC STREAMINFO block, which the format fixes at 34 bytes. */
         const val STREAM_INFO_BYTES = 34
 
-        const val CHANNEL_ID = "MUZO_playback"
-        const val SESSION_ID = "MUZOPlayback"
+        const val CHANNEL_ID = "ONEFLIX_playback"
+        const val SESSION_ID = "ONEFLIXPlayback"
 
         /** How often played-seconds are sampled off the player. */
         const val PROGRESS_SAMPLE_MS = 5_000L

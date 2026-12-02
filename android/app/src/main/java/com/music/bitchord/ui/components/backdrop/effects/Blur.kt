@@ -7,13 +7,13 @@
  * scale for cheaper effect rendering. KMP expect/actual declarations were
  * merged into this single Android source set. Package renamed accordingly.
  */
-package com.music.MUZO.ui.components.backdrop.effects
+package com.music.ONEFLIX.ui.components.backdrop.effects
 
 import androidx.annotation.FloatRange
 import androidx.compose.ui.graphics.BlurEffect
 import androidx.compose.ui.graphics.TileMode
-import com.music.MUZO.ui.components.backdrop.BackdropEffectScope
-import com.music.MUZO.ui.components.backdrop.isRenderEffectSupported
+import com.music.ONEFLIX.ui.components.backdrop.BackdropEffectScope
+import com.music.ONEFLIX.ui.components.backdrop.isRenderEffectSupported
 
 fun BackdropEffectScope.blur(
     @FloatRange(from = 0.0) radius: Float,

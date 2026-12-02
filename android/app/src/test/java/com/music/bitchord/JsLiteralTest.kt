@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.sources.module.JsLiteral
-import com.music.MUZO.data.sources.module.settingsContextArg
+import com.music.ONEFLIX.data.sources.module.JsLiteral
+import com.music.ONEFLIX.data.sources.module.settingsContextArg
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive

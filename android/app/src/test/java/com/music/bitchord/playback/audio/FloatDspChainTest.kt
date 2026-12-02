@@ -1,11 +1,11 @@
-package com.music.MUZO.playback.audio
+package com.music.ONEFLIX.playback.audio
 
-import com.music.MUZO.playback.EqCurve
-import com.music.MUZO.playback.EqLayout
-import com.music.MUZO.playback.EqualizerProcessor
-import com.music.MUZO.playback.PeakLimiter
-import com.music.MUZO.playback.SpatialAudioProcessor
-import com.music.MUZO.playback.TransitionFilterProcessor
+import com.music.ONEFLIX.playback.EqCurve
+import com.music.ONEFLIX.playback.EqLayout
+import com.music.ONEFLIX.playback.EqualizerProcessor
+import com.music.ONEFLIX.playback.PeakLimiter
+import com.music.ONEFLIX.playback.SpatialAudioProcessor
+import com.music.ONEFLIX.playback.TransitionFilterProcessor
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

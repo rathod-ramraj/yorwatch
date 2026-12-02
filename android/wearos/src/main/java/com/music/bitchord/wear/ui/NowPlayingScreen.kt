@@ -1,4 +1,4 @@
-package com.music.MUZO.wear.ui
+package com.music.ONEFLIX.wear.ui
 
 import android.view.HapticFeedbackConstants
 import androidx.annotation.DrawableRes
@@ -75,9 +75,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.wear.compose.foundation.requestFocusOnHierarchyActive
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
-import com.music.MUZO.wear.R
-import com.music.MUZO.wear.data.NowPlaying
-import com.music.MUZO.wear.data.Volume
+import com.music.ONEFLIX.wear.R
+import com.music.ONEFLIX.wear.data.NowPlaying
+import com.music.ONEFLIX.wear.data.Volume
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.roundToInt

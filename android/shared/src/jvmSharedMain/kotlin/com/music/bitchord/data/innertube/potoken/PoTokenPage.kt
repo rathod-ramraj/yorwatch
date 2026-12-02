@@ -1,4 +1,4 @@
-package com.music.MUZO.data.innertube.potoken
+package com.music.ONEFLIX.data.innertube.potoken
 
 /**
  * The page a PoToken browser loads: the BgUtils-style BotGuard client whose

@@ -1,4 +1,4 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
 import okhttp3.ConnectionPool
 import okhttp3.Dispatcher
@@ -27,8 +27,8 @@ import java.util.concurrent.atomic.AtomicLong
  *
  * That sharing has a cost the defaults don't budget for. Every request the
  * app makes — [Innertube]'s player/browse calls, NewPipe's own signature and
- * `next`-endpoint fetches, [ChunkedDataSource][com.music.MUZO.playback.ChunkedDataSource]
- * and [AudioCache][com.music.MUZO.playback.AudioCache]'s multi-megabyte
+ * `next`-endpoint fetches, [ChunkedDataSource][com.music.ONEFLIX.playback.ChunkedDataSource]
+ * and [AudioCache][com.music.ONEFLIX.playback.AudioCache]'s multi-megabyte
  * chunk downloads, and every [StreamResolver] probe — funnels through this
  * transport, and OkHttp's stock [Dispatcher] allows only 5 requests in
  * flight to a single host at a time. A track streaming while its successor
@@ -115,15 +115,15 @@ object Http {
      * server, so both PROPFIND listings and ExoPlayer's media fetches (which
      * share this client via OkHttpDataSource) authenticate the same way.
      *
-     * Read off [com.music.MUZO.data.webdav.WebDavAuth] rather than prefs
+     * Read off [com.music.ONEFLIX.data.webdav.WebDavAuth] rather than prefs
      * so the network layer never touches storage: AppSettings publishes here.
      */
     private val webDavInterceptor = okhttp3.Interceptor { chain ->
         val request = chain.request()
         if (request.header("Authorization") == null &&
-            com.music.MUZO.data.webdav.WebDavAuth.shouldAuthorize(request.url.host)
+            com.music.ONEFLIX.data.webdav.WebDavAuth.shouldAuthorize(request.url.host)
         ) {
-            val header = com.music.MUZO.data.webdav.WebDavAuth.authHeader
+            val header = com.music.ONEFLIX.data.webdav.WebDavAuth.authHeader
             if (!header.isNullOrBlank()) {
                 return@Interceptor chain.proceed(
                     request.newBuilder().header("Authorization", header).build(),

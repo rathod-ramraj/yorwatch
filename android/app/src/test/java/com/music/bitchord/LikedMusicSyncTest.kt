@@ -1,11 +1,11 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.LikeState
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.YtMusicRepository.SongPage
-import com.music.MUZO.data.innertube.InnertubeParser
-import com.music.MUZO.data.model.LikeStatus
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.LikeState
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.YtMusicRepository.SongPage
+import com.music.ONEFLIX.data.innertube.InnertubeParser
+import com.music.ONEFLIX.data.model.LikeStatus
+import com.music.ONEFLIX.data.model.Song
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch

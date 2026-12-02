@@ -1,9 +1,9 @@
-package com.music.MUZO.download
+package com.music.ONEFLIX.download
 
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.Http
-import com.music.MUZO.data.innertube.PlayerClient
-import com.music.MUZO.data.innertube.StreamResolver
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.data.innertube.PlayerClient
+import com.music.ONEFLIX.data.innertube.StreamResolver
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -29,7 +29,7 @@ import kotlin.coroutines.resumeWithException
  *    response down to roughly playback speed — about 15kB/s, against 5.7MB/s
  *    for the same bytes asked for as ranges. That is the difference between a
  *    four-minute track saving in a second and saving in four minutes, and it is
- *    the same finding [ChunkedDataSource][com.music.MUZO.playback.ChunkedDataSource]
+ *    the same finding [ChunkedDataSource][com.music.ONEFLIX.playback.ChunkedDataSource]
  *    exists for.
  *  - **The client's own headers.** googlevideo bakes the identity that minted a
  *    URL into it as `c=`/`cver=` and compares that against the headers of the
@@ -47,7 +47,7 @@ import kotlin.coroutines.resumeWithException
  */
 object Downloader {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
 
     /** Matches the range size read-ahead settled on; large enough to amortise, small enough to cancel promptly. */
     private const val CHUNK_BYTES = 2L * 1024 * 1024
@@ -153,7 +153,7 @@ object Downloader {
      *    opening of the file into the middle of the output and commit something
      *    the right length and unplayable.
      *  - **The source's own headers.** A source hands them over alongside the
-     *    URL — see [SourceStream.headers][com.music.MUZO.data.sources.SourceStream.headers]
+     *    URL — see [SourceStream.headers][com.music.ONEFLIX.data.sources.SourceStream.headers]
      *    — and they are whatever that server binds its links to. The
      *    [PlayerClient] identity [fetch] recovers from a googlevideo URL means
      *    nothing here.

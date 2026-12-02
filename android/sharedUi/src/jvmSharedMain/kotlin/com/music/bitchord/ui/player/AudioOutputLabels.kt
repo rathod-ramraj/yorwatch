@@ -1,7 +1,7 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.runtime.Composable
-import com.music.MUZO.sharedui.resources.*
+import com.music.ONEFLIX.sharedui.resources.*
 import org.jetbrains.compose.resources.stringResource
 
 /**

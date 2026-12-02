@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.audio
+package com.music.ONEFLIX.playback.audio
 
 /**
  * Reusable, audio-thread-owned memory block holding interleaved Float32 PCM samples.

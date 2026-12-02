@@ -1,8 +1,8 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.snapshotFlow
-import com.music.MUZO.playback.PlaybackPosition
+import com.music.ONEFLIX.playback.PlaybackPosition
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -25,11 +25,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImagePainter
 import coil3.memory.MemoryCache
 import coil3.request.ImageRequest
-import com.music.MUZO.data.canvas.CanvasArtwork
-import com.music.MUZO.data.canvas.CanvasSource
-import com.music.MUZO.data.model.PLAYER_ART_MEMORY_CACHE_KEY_EXTRA
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.artworkAt
+import com.music.ONEFLIX.data.canvas.CanvasArtwork
+import com.music.ONEFLIX.data.canvas.CanvasSource
+import com.music.ONEFLIX.data.model.PLAYER_ART_MEMORY_CACHE_KEY_EXTRA
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.artworkAt
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope

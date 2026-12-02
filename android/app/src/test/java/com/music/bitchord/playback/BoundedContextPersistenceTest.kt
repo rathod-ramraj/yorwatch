@@ -1,10 +1,10 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.content.SharedPreferences
-import com.music.MUZO.data.model.ArtistRef
-import com.music.MUZO.data.model.PlaybackSourceType
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.ArtistRef
+import com.music.ONEFLIX.data.model.PlaybackSourceType
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.data.model.Song
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull

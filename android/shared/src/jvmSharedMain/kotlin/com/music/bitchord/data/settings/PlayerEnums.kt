@@ -1,4 +1,4 @@
-package com.music.MUZO.data.settings
+package com.music.ONEFLIX.data.settings
 
 /**
  * Stream bitrate ceiling on the YouTube fallback path — MEDIUM, HIGH and

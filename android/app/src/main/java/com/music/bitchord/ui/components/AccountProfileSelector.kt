@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
-import com.music.MUZO.ui.icons.SfIcons
+import com.music.ONEFLIX.ui.icons.SfIcons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -40,10 +40,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.music.MUZO.R
-import com.music.MUZO.auth.GoogleAccountSession
-import com.music.MUZO.auth.YouTubeProfile
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.auth.GoogleAccountSession
+import com.music.ONEFLIX.auth.YouTubeProfile
+import com.music.ONEFLIX.data.settings.AppSettings
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeStyle

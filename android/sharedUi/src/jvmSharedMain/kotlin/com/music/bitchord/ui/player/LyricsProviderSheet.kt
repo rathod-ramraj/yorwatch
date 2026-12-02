@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,11 +36,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.sharedui.resources.*
-import com.music.MUZO.data.lyrics.LyricsSource
-import com.music.MUZO.ui.LyricsProviderState
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.sharedui.resources.*
+import com.music.ONEFLIX.data.lyrics.LyricsSource
+import com.music.ONEFLIX.ui.LyricsProviderState
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
 
 /**

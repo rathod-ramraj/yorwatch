@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.auth.AccountTransition
-import com.music.MUZO.auth.AccountTransitionRules
+import com.music.ONEFLIX.auth.AccountTransition
+import com.music.ONEFLIX.auth.AccountTransitionRules
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

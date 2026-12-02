@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
-import com.music.MUZO.ui.icons.SfIcons
+import com.music.ONEFLIX.ui.icons.SfIcons
 import android.content.Intent
 import android.text.format.DateFormat
 import android.widget.Toast
@@ -49,7 +49,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import com.music.MUZO.ui.components.IosSwitch
+import com.music.ONEFLIX.ui.components.IosSwitch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -87,13 +87,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import com.music.MUZO.R
-import com.music.MUZO.data.listentogether.JamInviteLink
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.listentogether.PartyActivity
-import com.music.MUZO.data.listentogether.PartyMember
-import com.music.MUZO.data.listentogether.ServerConnectionState
-import com.music.MUZO.data.listentogether.ServerUrlError
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.listentogether.JamInviteLink
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.listentogether.PartyActivity
+import com.music.ONEFLIX.data.listentogether.PartyMember
+import com.music.ONEFLIX.data.listentogether.ServerConnectionState
+import com.music.ONEFLIX.data.listentogether.ServerUrlError
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -122,7 +122,7 @@ internal fun ServerUrlError.toMessageRes(): Int = when (this) {
  * There is no player binding yet. Controls sent from here move the party's
  * state and every other device sees them; nothing starts playing. That join is
  * the next piece of work and is the reason
- * [ListenTogether.partyPositionMs][com.music.MUZO.data.listentogether.ListenTogether.partyPositionMs]
+ * [ListenTogether.partyPositionMs][com.music.ONEFLIX.data.listentogether.ListenTogether.partyPositionMs]
  * exists.
  */
 @OptIn(ExperimentalMaterial3Api::class)

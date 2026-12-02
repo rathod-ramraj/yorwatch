@@ -1,6 +1,6 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.playback.ManualUpgradeThrottle
+import com.music.ONEFLIX.playback.ManualUpgradeThrottle
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

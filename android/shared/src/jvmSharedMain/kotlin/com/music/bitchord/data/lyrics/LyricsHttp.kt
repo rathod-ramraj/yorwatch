@@ -1,6 +1,6 @@
-package com.music.MUZO.data.lyrics
+package com.music.ONEFLIX.data.lyrics
 
-import com.music.MUZO.data.Http
+import com.music.ONEFLIX.data.Http
 import kotlinx.serialization.json.Json
 import okhttp3.Request
 import java.util.concurrent.TimeUnit
@@ -16,7 +16,7 @@ import java.util.concurrent.TimeUnit
  */
 private const val LYRICS_TIMEOUT_SECONDS = 6L
 
-internal const val LYRICS_AGENT = "MUZO (https://github.com/MUZO)"
+internal const val LYRICS_AGENT = "ONEFLIX (https://github.com/ONEFLIX)"
 
 val lyricsJson = Json { ignoreUnknownKeys = true; isLenient = true }
 

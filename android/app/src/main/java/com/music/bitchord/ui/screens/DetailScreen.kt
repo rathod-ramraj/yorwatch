@@ -1,8 +1,8 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
-import com.music.MUZO.ui.components.trackArtSize
+import com.music.ONEFLIX.ui.components.trackArtSize
 import android.os.Build
-import com.music.MUZO.R
+import com.music.ONEFLIX.R
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
@@ -14,10 +14,10 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
-import com.music.MUZO.ui.components.liquidGlassRim
-import com.music.MUZO.ui.components.continuous
-import com.music.MUZO.ui.components.FadingText
-import com.music.MUZO.ui.components.longPressMenuClickable
+import com.music.ONEFLIX.ui.components.liquidGlassRim
+import com.music.ONEFLIX.ui.components.continuous
+import com.music.ONEFLIX.ui.components.FadingText
+import com.music.ONEFLIX.ui.components.longPressMenuClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -53,7 +53,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Check
-import com.music.MUZO.data.model.LibraryState
+import com.music.ONEFLIX.data.model.LibraryState
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.GraphicEq
@@ -126,65 +126,65 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Album
-import com.music.MUZO.data.LocalGroups
-import com.music.MUZO.data.OfflinePlaylists
-import com.music.MUZO.data.matchesSearch
-import com.music.MUZO.data.sortedForLibrary
-import com.music.MUZO.data.useTrackTags
-import com.music.MUZO.ui.components.CoverPlaceholder
-import com.music.MUZO.data.canvas.AppleArtistArt
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.canvas.AppleArtistArtRepository
-import com.music.MUZO.data.canvas.appleCatalogue
-import com.music.MUZO.data.canvas.ArtistSignature
-import com.music.MUZO.data.canvas.ArtistSignatureRepository
-import com.music.MUZO.data.canvas.SignatureInkTransformation
-import com.music.MUZO.data.canvas.keyColors
+import com.music.ONEFLIX.data.LocalGroups
+import com.music.ONEFLIX.data.OfflinePlaylists
+import com.music.ONEFLIX.data.matchesSearch
+import com.music.ONEFLIX.data.sortedForLibrary
+import com.music.ONEFLIX.data.useTrackTags
+import com.music.ONEFLIX.ui.components.CoverPlaceholder
+import com.music.ONEFLIX.data.canvas.AppleArtistArt
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.canvas.AppleArtistArtRepository
+import com.music.ONEFLIX.data.canvas.appleCatalogue
+import com.music.ONEFLIX.data.canvas.ArtistSignature
+import com.music.ONEFLIX.data.canvas.ArtistSignatureRepository
+import com.music.ONEFLIX.data.canvas.SignatureInkTransformation
+import com.music.ONEFLIX.data.canvas.keyColors
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
-import com.music.MUZO.data.canvas.CanvasArtwork
-import com.music.MUZO.data.canvas.CanvasSource
-import com.music.MUZO.data.canvas.CanvasRepository
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.DetailPage
-import com.music.MUZO.data.model.CARD_ART_PX
-import com.music.MUZO.data.model.HEADER_ART_PX
-import com.music.MUZO.data.model.ROW_ART_PX
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.settings.SongSort
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.SubscriptionState
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.data.model.artworkAt
-import com.music.MUZO.data.model.durationMillis
-import com.music.MUZO.data.model.playingRowMatcher
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.ui.components.DownloadedBadge
-import com.music.MUZO.ui.components.ExplicitSongTitle
-import com.music.MUZO.ui.components.LIBRARY_GRID_SPACING
-import com.music.MUZO.ui.components.MessageState
-import com.music.MUZO.ui.components.PAGE_GUTTER
-import com.music.MUZO.ui.components.NUMBERED_ROW_DIVIDER_INSET
-import com.music.MUZO.ui.components.RowMoreButton
-import com.music.MUZO.ui.components.ROW_DIVIDER_INSET
-import com.music.MUZO.ui.components.SHELF_CARD_WIDTH
-import com.music.MUZO.ui.components.SongRow
-import com.music.MUZO.ui.components.SearchPlayingBars
-import com.music.MUZO.ui.components.libraryGrid
-import com.music.MUZO.ui.components.lightweightLiquidGlass
-import com.music.MUZO.ui.components.thumbnailBorder
-import com.music.MUZO.ui.components.detailSkeleton
-import com.music.MUZO.ui.components.topBarContentPadding
-import com.music.MUZO.ui.components.trackColumnWidth
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
-import com.music.MUZO.ui.icons.MUZOIcons
-import com.music.MUZO.ui.graphics.FADE_CURVE_STOPS
-import com.music.MUZO.ui.graphics.smootherStep
-import com.music.MUZO.ui.player.CanvasArtworkPlayer
-import com.music.MUZO.ui.theme.ArtworkPalette
-import com.music.MUZO.ui.theme.rememberArtworkPalette
+import com.music.ONEFLIX.data.canvas.CanvasArtwork
+import com.music.ONEFLIX.data.canvas.CanvasSource
+import com.music.ONEFLIX.data.canvas.CanvasRepository
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.DetailPage
+import com.music.ONEFLIX.data.model.CARD_ART_PX
+import com.music.ONEFLIX.data.model.HEADER_ART_PX
+import com.music.ONEFLIX.data.model.ROW_ART_PX
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.settings.SongSort
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.SubscriptionState
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.data.model.artworkAt
+import com.music.ONEFLIX.data.model.durationMillis
+import com.music.ONEFLIX.data.model.playingRowMatcher
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.ui.components.DownloadedBadge
+import com.music.ONEFLIX.ui.components.ExplicitSongTitle
+import com.music.ONEFLIX.ui.components.LIBRARY_GRID_SPACING
+import com.music.ONEFLIX.ui.components.MessageState
+import com.music.ONEFLIX.ui.components.PAGE_GUTTER
+import com.music.ONEFLIX.ui.components.NUMBERED_ROW_DIVIDER_INSET
+import com.music.ONEFLIX.ui.components.RowMoreButton
+import com.music.ONEFLIX.ui.components.ROW_DIVIDER_INSET
+import com.music.ONEFLIX.ui.components.SHELF_CARD_WIDTH
+import com.music.ONEFLIX.ui.components.SongRow
+import com.music.ONEFLIX.ui.components.SearchPlayingBars
+import com.music.ONEFLIX.ui.components.libraryGrid
+import com.music.ONEFLIX.ui.components.lightweightLiquidGlass
+import com.music.ONEFLIX.ui.components.thumbnailBorder
+import com.music.ONEFLIX.ui.components.detailSkeleton
+import com.music.ONEFLIX.ui.components.topBarContentPadding
+import com.music.ONEFLIX.ui.components.trackColumnWidth
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
+import com.music.ONEFLIX.ui.graphics.FADE_CURVE_STOPS
+import com.music.ONEFLIX.ui.graphics.smootherStep
+import com.music.ONEFLIX.ui.player.CanvasArtworkPlayer
+import com.music.ONEFLIX.ui.theme.ArtworkPalette
+import com.music.ONEFLIX.ui.theme.rememberArtworkPalette
 import kotlin.math.roundToInt
 import java.util.Locale
 
@@ -1120,7 +1120,7 @@ private fun ReleaseHeader(
                     // greyed-out plus would only promise one. Apple Music's
                     // own pair for that case: Play and Shuffle, side by side.
                     ActionPill(
-                        icon = MUZOIcons.Play,
+                        icon = ONEFLIXIcons.Play,
                         label = stringResource(R.string.play),
                         onClick = onPlay,
                         filled = true,
@@ -1128,7 +1128,7 @@ private fun ReleaseHeader(
                         modifier = Modifier.weight(1f),
                     )
                     ActionPill(
-                        icon = MUZOIcons.Shuffle,
+                        icon = ONEFLIXIcons.Shuffle,
                         label = stringResource(R.string.shuffle),
                         onClick = onShuffle,
                         filled = false,
@@ -1148,14 +1148,14 @@ private fun ReleaseHeader(
                     return@Row
                 }
                 CircleIconButton(
-                    icon = MUZOIcons.Shuffle,
+                    icon = ONEFLIXIcons.Shuffle,
                     contentDescription = stringResource(R.string.shuffle),
                     onClick = onShuffle,
                     haptic = Haptic.Resume,
                     size = RELEASE_SIDE_BUTTON,
                 )
                 ActionPill(
-                    icon = MUZOIcons.Play,
+                    icon = ONEFLIXIcons.Play,
                     label = stringResource(R.string.play),
                     onClick = onPlay,
                     filled = true,
@@ -1166,7 +1166,7 @@ private fun ReleaseHeader(
                     CircleIconButton(
                         // A tick, not a filled-in plus: the pair reads as
                         // "not yet / done", which is what the state is.
-                        icon = if (library.saved) MUZOIcons.Check else MUZOIcons.Plus,
+                        icon = if (library.saved) ONEFLIXIcons.Check else ONEFLIXIcons.Plus,
                         contentDescription = if (library.saved) {
                             stringResource(R.string.remove_from_library)
                         } else {
@@ -1180,7 +1180,7 @@ private fun ReleaseHeader(
                     // Shown but greyed out for a guest, rather than leaving a
                     // hole beside Play.
                     CircleIconButton(
-                        icon = MUZOIcons.Plus,
+                        icon = ONEFLIXIcons.Plus,
                         contentDescription = stringResource(R.string.add_to_library),
                         onClick = {},
                         size = RELEASE_SIDE_BUTTON,
@@ -1237,7 +1237,7 @@ private fun DetailSearchField(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            imageVector = MUZOIcons.Search,
+            imageVector = ONEFLIXIcons.Search,
             contentDescription = null,
             tint = palette.onBackgroundVariant,
             modifier = Modifier.size(18.dp),
@@ -1630,7 +1630,7 @@ private fun ActionRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         CircleIconButton(
-            icon = MUZOIcons.Shuffle,
+            icon = ONEFLIXIcons.Shuffle,
             contentDescription = stringResource(R.string.shuffle),
             onClick = onShuffle,
             haptic = Haptic.Resume,
@@ -2497,7 +2497,7 @@ private fun DetailPage.placeholderIcon(): ImageVector = deviceFolderIcon(browseI
     LocalGroups.isDirectory(browseId) -> Icons.Rounded.Folder
     type == BrowseType.ALBUM -> Icons.Rounded.Album
     type == BrowseType.PLAYLIST -> Icons.AutoMirrored.Rounded.QueueMusic
-    else -> MUZOIcons.MusicNote
+    else -> ONEFLIXIcons.MusicNote
 }
 
 /** "10 tracks" → "10 Tracks", "playlist" → "Playlist". */

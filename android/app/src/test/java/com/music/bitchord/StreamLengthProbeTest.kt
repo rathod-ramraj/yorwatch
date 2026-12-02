@@ -1,8 +1,8 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.sources.SourceStream
-import com.music.MUZO.data.sources.StreamFormat
-import com.music.MUZO.data.sources.StreamLengthProbe
+import com.music.ONEFLIX.data.sources.SourceStream
+import com.music.ONEFLIX.data.sources.StreamFormat
+import com.music.ONEFLIX.data.sources.StreamLengthProbe
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer

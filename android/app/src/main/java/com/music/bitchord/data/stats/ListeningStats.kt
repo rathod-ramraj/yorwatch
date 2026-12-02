@@ -1,8 +1,8 @@
-package com.music.MUZO.data.stats
+package com.music.ONEFLIX.data.stats
 
 import android.content.Context
 import android.util.Log
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.Song
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -955,7 +955,7 @@ object ListeningStats {
         RegexOption.IGNORE_CASE,
     )
 
-    private const val TAG = "MUZOListening"
+    private const val TAG = "ONEFLIXListening"
     private const val DIRECTORY = "listening"
 
     /** How far down the artist chart a page opening will send lookups for. */

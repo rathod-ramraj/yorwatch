@@ -1,4 +1,4 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 /**
  * Pending logical edits for a bounded context queue.

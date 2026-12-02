@@ -1,4 +1,4 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -21,9 +21,9 @@ class AppNameAliasTest {
     }
 
     @Test
-    fun `default MUZO name preserves original bare icon alias names`() {
+    fun `default ONEFLIX name preserves original bare icon alias names`() {
         for (icon in AppIcon.entries) {
-            assertEquals(icon.alias, AppIcon.aliasName(icon, AppName.MUZO))
+            assertEquals(icon.alias, AppIcon.aliasName(icon, AppName.ONEFLIX))
         }
     }
 

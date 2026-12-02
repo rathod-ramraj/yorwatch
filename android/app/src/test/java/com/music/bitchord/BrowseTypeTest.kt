@@ -1,8 +1,8 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.download.Downloads
-import com.music.MUZO.ui.MainViewModel
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.download.Downloads
+import com.music.ONEFLIX.ui.MainViewModel
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

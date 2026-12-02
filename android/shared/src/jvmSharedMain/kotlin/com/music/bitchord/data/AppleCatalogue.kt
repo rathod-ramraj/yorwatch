@@ -1,8 +1,8 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
-import com.music.MUZO.data.model.ArtistPage
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.ArtistPage
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.Song
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject

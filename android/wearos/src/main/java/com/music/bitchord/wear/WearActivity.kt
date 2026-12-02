@@ -1,4 +1,4 @@
-package com.music.MUZO.wear
+package com.music.ONEFLIX.wear
 
 import android.Manifest
 import android.app.Application
@@ -8,7 +8,7 @@ import android.os.Bundle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.music.MUZO.wear.data.SelfUpdate
+import com.music.ONEFLIX.wear.data.SelfUpdate
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import androidx.activity.ComponentActivity
@@ -21,11 +21,11 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.viewModelScope
 import androidx.wear.ambient.AmbientLifecycleObserver
-import com.music.MUZO.wear.ui.Ambient
-import com.music.MUZO.wear.ui.LocalAmbient
-import com.music.MUZO.wear.data.PhoneLink
-import com.music.MUZO.wear.ui.MUZOWearTheme
-import com.music.MUZO.wear.ui.WearApp
+import com.music.ONEFLIX.wear.ui.Ambient
+import com.music.ONEFLIX.wear.ui.LocalAmbient
+import com.music.ONEFLIX.wear.data.PhoneLink
+import com.music.ONEFLIX.wear.ui.ONEFLIXWearTheme
+import com.music.ONEFLIX.wear.ui.WearApp
 
 class WearViewModel(app: Application) : AndroidViewModel(app) {
     /** Outlives a rotation-less recreate (theme, locale) so the last state stays drawn. */
@@ -95,7 +95,7 @@ class WearActivity : ComponentActivity() {
             }
         }
         setContent {
-            MUZOWearTheme {
+            ONEFLIXWearTheme {
                 CompositionLocalProvider(LocalAmbient provides ambient.value) {
                     WearApp(model.link)
                 }

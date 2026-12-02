@@ -1,6 +1,6 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
-import com.music.MUZO.data.settings.OutputPcmMode
+import com.music.ONEFLIX.data.settings.OutputPcmMode
 
 /**
  * Decides whether Media3 may open a PCM-float AudioTrack.

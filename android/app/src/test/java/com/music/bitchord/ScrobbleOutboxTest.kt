@@ -1,10 +1,10 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.scrobbling.PendingScrobble
-import com.music.MUZO.data.scrobbling.ScrobbleDelivery
-import com.music.MUZO.data.scrobbling.ScrobbleOutbox
-import com.music.MUZO.data.scrobbling.ScrobbleProvider
-import com.music.MUZO.data.scrobbling.ScrobbleStore
+import com.music.ONEFLIX.data.scrobbling.PendingScrobble
+import com.music.ONEFLIX.data.scrobbling.ScrobbleDelivery
+import com.music.ONEFLIX.data.scrobbling.ScrobbleOutbox
+import com.music.ONEFLIX.data.scrobbling.ScrobbleProvider
+import com.music.ONEFLIX.data.scrobbling.ScrobbleStore
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.playback.QueueBuilder
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.playback.QueueBuilder
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

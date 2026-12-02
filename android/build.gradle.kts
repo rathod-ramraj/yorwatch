@@ -41,8 +41,8 @@ buildscript {
  * No "v" in the name — the in-app updater reads it as a number; the "v" is the
  * release tag's alone.
  */
-extra["MUZOVersionCode"] = (project.findProperty("MUZO_VERSION_CODE") as? String)?.toIntOrNull() ?: 43
-extra["MUZOVersionName"] = (project.findProperty("MUZO_VERSION_NAME") as? String)?.takeIf { it.isNotBlank() } ?: "1.10.1"
+extra["ONEFLIXVersionCode"] = (project.findProperty("ONEFLIX_VERSION_CODE") as? String)?.toIntOrNull() ?: 43
+extra["ONEFLIXVersionName"] = (project.findProperty("ONEFLIX_VERSION_NAME") as? String)?.takeIf { it.isNotBlank() } ?: "1.10.1"
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",
@@ -63,7 +63,7 @@ extra["MUZOVersionName"] = (project.findProperty("MUZO_VERSION_NAME") as? String
  * the phone compares the watch's installed APK with the one it carries, so a
  * beta watch app shows "Update available" as soon as the phone has the release.
  */
-extra["MUZOBetaSuffix"] = ""
+extra["ONEFLIXBetaSuffix"] = ""
 
 plugins {
     id("com.android.application") version "8.10.1" apply false

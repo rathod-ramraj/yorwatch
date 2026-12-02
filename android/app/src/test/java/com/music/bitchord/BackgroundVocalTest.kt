@@ -1,8 +1,8 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.lyrics.LyricWord
-import com.music.MUZO.data.lyrics.withBackgroundVocals
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricWord
+import com.music.ONEFLIX.data.lyrics.withBackgroundVocals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

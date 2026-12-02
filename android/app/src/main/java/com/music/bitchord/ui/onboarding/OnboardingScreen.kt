@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.onboarding
+package com.music.ONEFLIX.ui.onboarding
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -69,17 +69,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.music.MUZO.R
-import com.music.MUZO.sharedui.resources.Res
-import com.music.MUZO.sharedui.resources.ic_google_g
-import com.music.MUZO.sharedui.resources.ic_logo
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.sharedui.resources.Res
+import com.music.ONEFLIX.sharedui.resources.ic_google_g
+import com.music.ONEFLIX.sharedui.resources.ic_logo
 import org.jetbrains.compose.resources.painterResource
-import com.music.MUZO.ui.icons.MUZOIcons
-import com.music.MUZO.ui.player.MeshGradientBackground
-import com.music.MUZO.ui.player.MESH_CYCLE_MILLIS
-import com.music.MUZO.ui.player.MeshPalette
-import com.music.MUZO.ui.player.WelcomeMeshPalettes
-import com.music.MUZO.ui.player.cyclingMeshPalette
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
+import com.music.ONEFLIX.ui.player.MeshGradientBackground
+import com.music.ONEFLIX.ui.player.MESH_CYCLE_MILLIS
+import com.music.ONEFLIX.ui.player.MeshPalette
+import com.music.ONEFLIX.ui.player.WelcomeMeshPalettes
+import com.music.ONEFLIX.ui.player.cyclingMeshPalette
 
 /**
  * The two welcome pages: a name for Listen Together, then the YouTube sign-in.
@@ -423,7 +423,7 @@ private fun BackButton(onClick: () -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            imageVector = MUZOIcons.ChevronRight,
+            imageVector = ONEFLIXIcons.ChevronRight,
             contentDescription = stringResource(R.string.onboarding_back),
             tint = Color.White,
             modifier = Modifier

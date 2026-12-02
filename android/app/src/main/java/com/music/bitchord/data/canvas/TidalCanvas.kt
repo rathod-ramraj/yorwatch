@@ -1,6 +1,6 @@
-package com.music.MUZO.data.canvas
+package com.music.ONEFLIX.data.canvas
 
-import com.music.MUZO.data.DebugLog as Log
+import com.music.ONEFLIX.data.DebugLog as Log
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull

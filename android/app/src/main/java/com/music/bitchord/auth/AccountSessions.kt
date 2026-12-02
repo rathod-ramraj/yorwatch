@@ -1,4 +1,4 @@
-package com.music.MUZO.auth
+package com.music.ONEFLIX.auth
 
 import org.json.JSONArray
 import org.json.JSONObject

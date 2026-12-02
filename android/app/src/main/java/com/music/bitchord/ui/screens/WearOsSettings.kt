@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
-import com.music.MUZO.ui.icons.SfIcons
+import com.music.ONEFLIX.ui.icons.SfIcons
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -42,13 +42,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.R
-import com.music.MUZO.ui.components.PillTextField
-import com.music.MUZO.wear.WatchAppStatus
-import com.music.MUZO.wear.WatchEntry
-import com.music.MUZO.wear.WatchInstaller
-import com.music.MUZO.wear.WatchPairingState
-import com.music.MUZO.wear.WatchUpdateState
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.ui.components.PillTextField
+import com.music.ONEFLIX.wear.WatchAppStatus
+import com.music.ONEFLIX.wear.WatchEntry
+import com.music.ONEFLIX.wear.WatchInstaller
+import com.music.ONEFLIX.wear.WatchPairingState
+import com.music.ONEFLIX.wear.WatchUpdateState
 
 /**
  * Settings' way in: one row, with what is true of the watches right now on the
@@ -76,8 +76,8 @@ internal fun WearOsSettingsRow(onClick: () -> Unit) {
 }
 
 /**
- * Settings → MUZO for Wear OS, a page of its own: every watch paired with
- * this phone, whether it has this build of MUZO, and the one action that
+ * Settings → ONEFLIX for Wear OS, a page of its own: every watch paired with
+ * this phone, whether it has this build of ONEFLIX, and the one action that
  * makes it so. Install switches the page to the steps for it; Back steps out of
  * them before it leaves the page.
  */

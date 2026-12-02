@@ -1,12 +1,12 @@
-package com.music.MUZO.download
+package com.music.ONEFLIX.download
 
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.lyrics.LyricsRepository
-import com.music.MUZO.data.lyrics.toEnhancedLrc
-import com.music.MUZO.data.lyrics.toLrc
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.durationMillis
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.lyrics.LyricsRepository
+import com.music.ONEFLIX.data.lyrics.toEnhancedLrc
+import com.music.ONEFLIX.data.lyrics.toLrc
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.durationMillis
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -34,7 +34,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  */
 internal object LyricsTag {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
 
     /**
      * An LRC document for [track], or null when there is nothing worth writing.
@@ -50,7 +50,7 @@ internal object LyricsTag {
      * other player looks. [enhanced] is the same lines with their word timings
      * kept, in a field only this app reads — null when the source was
      * line-synced and there was nothing extra to say. See
-     * [toEnhancedLrc][com.music.MUZO.data.lyrics.toEnhancedLrc] for why
+     * [toEnhancedLrc][com.music.ONEFLIX.data.lyrics.toEnhancedLrc] for why
      * they are two fields rather than one.
      */
     internal class Embeddable(val plain: String, val enhanced: String?)

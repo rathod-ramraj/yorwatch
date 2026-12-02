@@ -1,4 +1,4 @@
-package com.music.MUZO.data.remote
+package com.music.ONEFLIX.data.remote
 
 /**
  * Cover pictures embedded in audio files, read through bounded ranged

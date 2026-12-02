@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.replay
+package com.music.ONEFLIX.ui.replay
 
-import com.music.MUZO.R
+import com.music.ONEFLIX.R
 
 import android.content.ContentValues
 import android.content.Context
@@ -56,7 +56,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
-import com.music.MUZO.data.stats.ReplaySummary
+import com.music.ONEFLIX.data.stats.ReplaySummary
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -346,7 +346,7 @@ internal suspend fun saveToGallery(
     context: Context,
     bitmap: Bitmap,
     label: String,
-    prefix: String = "MUZO-replay",
+    prefix: String = "ONEFLIX-replay",
 ): Boolean = withContext(Dispatchers.IO) {
     val name = "$prefix-${label.replace(' ', '-').lowercase(Locale.ROOT)}.png"
     runCatching {
@@ -356,7 +356,7 @@ internal suspend fun saveToGallery(
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 put(
                     MediaStore.Images.Media.RELATIVE_PATH,
-                    "${Environment.DIRECTORY_PICTURES}/MUZO",
+                    "${Environment.DIRECTORY_PICTURES}/ONEFLIX",
                 )
             }
         }

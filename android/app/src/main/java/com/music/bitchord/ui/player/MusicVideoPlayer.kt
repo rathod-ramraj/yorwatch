@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import android.content.Context
 import android.view.TextureView
@@ -33,15 +33,15 @@ import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import com.metrolist.innertubex.extraction.StreamResolveException
-import com.music.MUZO.data.Http
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.data.innertube.InnerTubeXResolver
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.playback.ChunkedDataSource
-import com.music.MUZO.playback.MusicOnlyPlayback
-import com.music.MUZO.playback.toSong
-import com.music.MUZO.ui.rememberIsForeground
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.data.innertube.InnerTubeXResolver
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.playback.ChunkedDataSource
+import com.music.ONEFLIX.playback.MusicOnlyPlayback
+import com.music.ONEFLIX.playback.toSong
+import com.music.ONEFLIX.ui.rememberIsForeground
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -61,7 +61,7 @@ import kotlin.math.roundToInt
  * A music video's picture, the way the web player's videoDeck plays one: a
  * second ExoPlayer, video only and silent, held to the main player's clock.
  *
- * The audio is untouched — it stays in [com.music.MUZO.playback.PlaybackService]
+ * The audio is untouched — it stays in [com.music.ONEFLIX.playback.PlaybackService]
  * with everything that runs on it (the cache, the EQ, crossfade, Listen
  * Together) — and stays the clock. The picture follows it: its rate nudged a
  * few percent for small drift, a seek for a large one. It streams only while a

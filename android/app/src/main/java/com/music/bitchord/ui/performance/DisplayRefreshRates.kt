@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.performance
+package com.music.ONEFLIX.ui.performance
 
 import android.view.Display
 import kotlin.math.abs

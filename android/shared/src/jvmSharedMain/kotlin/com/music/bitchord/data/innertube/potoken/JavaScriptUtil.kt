@@ -1,4 +1,4 @@
-package com.music.MUZO.data.innertube.potoken
+package com.music.ONEFLIX.data.innertube.potoken
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull

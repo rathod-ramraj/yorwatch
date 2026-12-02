@@ -1,7 +1,7 @@
-package com.music.MUZO.data.remote
+package com.music.ONEFLIX.data.remote
 
-import com.music.MUZO.data.model.PlaybackSourceType
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.PlaybackSourceType
+import com.music.ONEFLIX.data.model.Song
 
 /**
  * What every remote file library names a track: `Artist - Title`, or just

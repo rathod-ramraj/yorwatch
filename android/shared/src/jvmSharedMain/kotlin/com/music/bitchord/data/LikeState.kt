@@ -1,6 +1,6 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
-import com.music.MUZO.data.model.LikeStatus
+import com.music.ONEFLIX.data.model.LikeStatus
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

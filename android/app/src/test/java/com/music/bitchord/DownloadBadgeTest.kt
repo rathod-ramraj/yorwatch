@@ -1,6 +1,6 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.download.offlinePackageBadge
+import com.music.ONEFLIX.download.offlinePackageBadge
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

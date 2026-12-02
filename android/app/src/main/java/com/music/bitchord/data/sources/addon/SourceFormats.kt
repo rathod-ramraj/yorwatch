@@ -1,9 +1,9 @@
-package com.music.MUZO.data.sources.addon
+package com.music.ONEFLIX.data.sources.addon
 
-import com.music.MUZO.BuildConfig
-import com.music.MUZO.data.Http
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.data.sources.readBounded
+import com.music.ONEFLIX.BuildConfig
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.data.sources.readBounded
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -40,7 +40,7 @@ sealed interface DetectedFormat {
 
     /**
      * A module index: JS plugins listed under `category:*` keys, run in the
-     * QuickJS sandbox. See [ModuleIndex][com.music.MUZO.data.sources.module.ModuleIndex].
+     * QuickJS sandbox. See [ModuleIndex][com.music.ONEFLIX.data.sources.module.ModuleIndex].
      */
     data class ModuleIndex(val moduleCount: Int, val url: String) : DetectedFormat
 
@@ -56,7 +56,7 @@ sealed interface DetectedFormat {
 internal fun cleartextAddonRefusal(url: String, cleartextAllowed: Boolean): String? {
     val parsed = url.toHttpUrlOrNull() ?: return null
     if (!cleartextAllowed && parsed.scheme == "http") {
-        return "MUZO requires an HTTPS addon address; plain HTTP is blocked by this build's network policy"
+        return "ONEFLIX requires an HTTPS addon address; plain HTTP is blocked by this build's network policy"
     }
     return null
 }
@@ -65,7 +65,7 @@ private const val MAX_INDEX_BYTES = 4L * 1024 * 1024
 
 object SourceFormats {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
 
     private val json = Json {
         isLenient = true
@@ -96,10 +96,10 @@ object SourceFormats {
         val url = rawUrl.trim().trimEnd('/')
         if (url.toHttpUrlOrNull() == null) {
             return@withContext Result.success(
-                DetectedFormat.Unsupported("That is not a web address MUZO can open"),
+                DetectedFormat.Unsupported("That is not a web address ONEFLIX can open"),
             )
         }
-        cleartextAddonRefusal(url, cleartextAllowed = com.music.MUZO.data.sources.cleartextPermitted(url))?.let { refusal ->
+        cleartextAddonRefusal(url, cleartextAllowed = com.music.ONEFLIX.data.sources.cleartextPermitted(url))?.let { refusal ->
             return@withContext Result.success(DetectedFormat.Unsupported(refusal))
         }
 
@@ -155,14 +155,14 @@ object SourceFormats {
 
         val obj = root as? JsonObject
             ?: return DetectedFormat.Unsupported(
-                "That JSON is a list, and every format MUZO reads is an object",
+                "That JSON is a list, and every format ONEFLIX reads is an object",
             )
 
         // 1. A module index: JS plugins filed under "category:*" keys. First
         //    because its marker is unmistakable and belongs to no other format.
         if (obj.keys.any { it.startsWith("category:") }) {
             val modules = runCatching {
-                com.music.MUZO.data.sources.module.ModuleIndex.parseModules(json, body)
+                com.music.ONEFLIX.data.sources.module.ModuleIndex.parseModules(json, body)
             }.getOrDefault(emptyList())
             return if (modules.isEmpty()) {
                 DetectedFormat.Unsupported("That module index listed no modules")
@@ -191,7 +191,7 @@ object SourceFormats {
             if (manifest.resources.isNotEmpty() && !manifest.declares("search")) {
                 val declared = manifest.resources.joinToString(", ")
                 return DetectedFormat.Unsupported(
-                    "This addon declares $declared — MUZO needs search",
+                    "This addon declares $declared — ONEFLIX needs search",
                 )
             }
             return DetectedFormat.Addon(manifest, AddonClient.normalizeBase(url))
@@ -205,7 +205,7 @@ object SourceFormats {
             .firstOrNull { it.value is JsonArray && (it.value as JsonArray).isNotEmpty() }?.key
         if (listKey != null) {
             return DetectedFormat.Unsupported(
-                "That JSON lists \"$listKey\", which is not a format MUZO reads",
+                "That JSON lists \"$listKey\", which is not a format ONEFLIX reads",
             )
         }
 
@@ -230,7 +230,7 @@ object SourceFormats {
     private suspend fun fetch(url: String): Result<String> = runCatching {
         val request = Request.Builder().url(url)
             .header("Accept", "application/json")
-            .header("User-Agent", "MUZO/v${com.music.MUZO.BuildConfig.VERSION_NAME}")
+            .header("User-Agent", "ONEFLIX/v${com.music.ONEFLIX.BuildConfig.VERSION_NAME}")
             .build()
         Http.transportClient.newCall(request).execute().use { response ->
             if (!response.isSuccessful) {

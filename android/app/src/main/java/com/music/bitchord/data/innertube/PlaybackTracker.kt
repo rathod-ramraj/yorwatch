@@ -1,7 +1,7 @@
-package com.music.MUZO.data.innertube
+package com.music.ONEFLIX.data.innertube
 
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -41,7 +41,7 @@ import kotlinx.coroutines.withContext
  */
 object PlaybackTracker {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
 
     /** Report watched time once this much new audio has gone by. */
     private const val REPORT_INTERVAL_SECONDS = 30L

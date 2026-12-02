@@ -1,4 +1,4 @@
-package com.music.MUZO.auth
+package com.music.ONEFLIX.auth
 
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 /**
  * Whether a YouTube account is signed in, as one flow for the whole process.
  *
- * [MainViewModel][com.music.MUZO.ui.MainViewModel] owns sign-in and sign-out
+ * [MainViewModel][com.music.ONEFLIX.ui.MainViewModel] owns sign-in and sign-out
  * and writes it; the playback service reads it, so the surfaces it draws — the
  * notification, the home-screen widgets, the watch — offer Like on exactly the
  * tracks the player does. A service started without the app (a widget tap, the

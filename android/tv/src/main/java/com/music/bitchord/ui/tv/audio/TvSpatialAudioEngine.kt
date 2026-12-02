@@ -1,7 +1,7 @@
-package com.music.MUZO.ui.tv.audio
+package com.music.ONEFLIX.ui.tv.audio
 
 import android.media.audiofx.Virtualizer
-import com.music.MUZO.data.DebugLog as Log
+import com.music.ONEFLIX.data.DebugLog as Log
 
 /**
  * Spatial Audio & 3D Surround Virtualizer Engine for TV speakers, soundbars, and headphones.

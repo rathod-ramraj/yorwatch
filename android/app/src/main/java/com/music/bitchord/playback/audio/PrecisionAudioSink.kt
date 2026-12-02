@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.audio
+package com.music.ONEFLIX.playback.audio
 
 import android.util.Log
 import androidx.media3.common.C
@@ -9,15 +9,15 @@ import androidx.media3.common.util.Util
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.audio.ForwardingAudioSink
-import com.music.MUZO.BuildConfig
-import com.music.MUZO.playback.AudioOutputStatus
-import com.music.MUZO.playback.loopmix.LoopMixPort
+import com.music.ONEFLIX.BuildConfig
+import com.music.ONEFLIX.playback.AudioOutputStatus
+import com.music.ONEFLIX.playback.loopmix.LoopMixPort
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 /**
  * Precision audio sink intercepting decoder PCM buffers before Media3's internal
- * processing pipeline can bypass MUZO's custom DSP chain.
+ * processing pipeline can bypass ONEFLIX's custom DSP chain.
  *
  * Architecture:
  * - In Precision Mode (for all supported linear PCM sources):
@@ -490,7 +490,7 @@ class PrecisionAudioSink(
     /**
      * Passed straight through, noting on the way how far the DSP chain is
      * running ahead of it — see
-     * [com.music.MUZO.playback.TransitionFilterProcessor.leadUs]. The
+     * [com.music.ONEFLIX.playback.TransitionFilterProcessor.leadUs]. The
      * renderer polls this on every clock tick, so the lead stays current for
      * free.
      */

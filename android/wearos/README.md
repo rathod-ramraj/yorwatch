@@ -1,6 +1,6 @@
-# MUZO for Wear OS
+# ONEFLIX for Wear OS
 
-A watch remote for the MUZO phone app: now playing over the player's mesh
+A watch remote for the ONEFLIX phone app: now playing over the player's mesh
 backdrop, play/pause on the cover with a progress ring (hold it to seek), skip,
 Love where the phone offers it, Up Next, shuffle, repeat, the phone's volume on
 the crown or bezel, an always-on player, and an Output picker covering the
@@ -34,14 +34,14 @@ the same signing key. So the watch app takes the phone app's ids:
 
 | Watch build | Package | Pairs with |
 | --- | --- | --- |
-| `devDebug` | `com.dev.MUZO` | the phone's `devDebug` (debug key) |
-| `prodRelease` | `com.music.MUZO` | the phone's `prodRelease` (release key) |
+| `devDebug` | `com.dev.ONEFLIX` | the phone's `devDebug` (debug key) |
+| `prodRelease` | `com.music.ONEFLIX` | the phone's `prodRelease` (release key) |
 
 A watch build only finds a phone build of the same flavor **and** signed with
 the same key. Published phone APKs are signed in CI with the key from
 `secrets.KEYSTORE_BASE64`, which is not the keystore in a local checkout, so
 the prod watch APK for those phones has to come from CI too. `android.yml`
-uploads it as `MUZO-wear-prod-release-signed`.
+uploads it as `ONEFLIX-wear-prod-release-signed`.
 
 ## Build and install
 
@@ -49,19 +49,19 @@ uploads it as `MUZO-wear-prod-release-signed`.
 ./gradlew :wearos:assembleDevDebug :wearos:assembleProdRelease
 ```
 
-APKs land in `wearos/build/outputs/apk/<flavor>/<type>/MUZOWear-*.apk`.
+APKs land in `wearos/build/outputs/apk/<flavor>/<type>/ONEFLIXWear-*.apk`.
 To install on a Galaxy Watch, turn on Developer options → ADB debugging and
 Wireless debugging on the watch, then:
 
 ```bash
 adb pair <watch-ip>:<pairing-port>
 adb connect <watch-ip>:<port>
-adb -s <watch-ip>:<port> install -r wearos/build/outputs/apk/dev/debug/MUZOWear-dev-debug.apk
+adb -s <watch-ip>:<port> install -r wearos/build/outputs/apk/dev/debug/ONEFLIXWear-dev-debug.apk
 ```
 
-The phone needs a MUZO build that includes `WearBridge` (anything from this
+The phone needs a ONEFLIX build that includes `WearBridge` (anything from this
 change on), from the same flavor and signed with the same key.
 
 Debug builds are shrunk and non-debuggable, because an un-R8'd, debuggable
 Compose app is noticeably slower on a watch CPU. To get a debugger back, pass
-`-PMUZO.wearDebuggable=true`.
+`-PONEFLIX.wearDebuggable=true`.

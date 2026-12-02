@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.haptics
+package com.music.ONEFLIX.ui.haptics
 
 import android.content.Context
 import android.database.ContentObserver

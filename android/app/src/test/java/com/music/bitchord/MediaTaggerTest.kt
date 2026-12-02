@@ -1,8 +1,8 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.download.FlacTagger
-import com.music.MUZO.download.Mp4Tagger
-import com.music.MUZO.download.WebmTagger
+import com.music.ONEFLIX.download.FlacTagger
+import com.music.ONEFLIX.download.Mp4Tagger
+import com.music.ONEFLIX.download.WebmTagger
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -307,7 +307,7 @@ class MediaTaggerTest {
         // bit isn't, and both are silent when written the other way.
         val comment = blocks[2].second
         val vendorLength = readU32Le(comment, 0)
-        assertEquals("MUZO", String(comment, 4, vendorLength, Charsets.UTF_8))
+        assertEquals("ONEFLIX", String(comment, 4, vendorLength, Charsets.UTF_8))
         var at = 4 + vendorLength
         val count = readU32Le(comment, at)
         at += 4

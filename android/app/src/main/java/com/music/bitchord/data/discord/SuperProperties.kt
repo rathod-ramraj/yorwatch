@@ -1,4 +1,4 @@
-package com.music.MUZO.data.discord
+package com.music.ONEFLIX.data.discord
 
 import android.os.Build
 import android.util.Base64

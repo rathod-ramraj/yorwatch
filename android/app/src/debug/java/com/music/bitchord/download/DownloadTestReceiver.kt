@@ -1,4 +1,4 @@
-package com.music.MUZO.download
+package com.music.ONEFLIX.download
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -7,8 +7,8 @@ import android.net.Uri
 import android.os.Process
 import android.provider.MediaStore
 import androidx.work.WorkManager
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -204,13 +204,13 @@ class DownloadTestReceiver : BroadcastReceiver() {
     private fun testSong() = Song(
         videoId = VIDEO_ID,
         title = "Process Death Fixture",
-        artist = "MUZO Test",
+        artist = "ONEFLIX Test",
         thumbnailUrl = null,
         durationText = "0:01",
     )
 
     private fun clearJournal(context: Context) {
-        val prefs = context.getSharedPreferences("MUZO_settings", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences("ONEFLIX_settings", Context.MODE_PRIVATE)
         val current = DownloadJobCodec.decode(prefs.getString(KEY_PENDING, null))
         prefs.edit()
             .putString(KEY_PENDING, DownloadJobCodec.encode(current.filterNot { it.videoId == VIDEO_ID }))
@@ -218,7 +218,7 @@ class DownloadTestReceiver : BroadcastReceiver() {
     }
 
     private fun pendingJournal(context: Context) = DownloadJobCodec.decode(
-        context.getSharedPreferences("MUZO_settings", Context.MODE_PRIVATE)
+        context.getSharedPreferences("ONEFLIX_settings", Context.MODE_PRIVATE)
             .getString(KEY_PENDING, null),
     )
 
@@ -299,9 +299,9 @@ class DownloadTestReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        const val ACTION_SEED = "com.music.MUZO.debug.SEED_DOWNLOAD_DEATH_TEST"
-        const val ACTION_VERIFY = "com.music.MUZO.debug.VERIFY_DOWNLOAD_DEATH_TEST"
-        const val ACTION_CLEAN = "com.music.MUZO.debug.CLEAN_DOWNLOAD_DEATH_TEST"
+        const val ACTION_SEED = "com.music.ONEFLIX.debug.SEED_DOWNLOAD_DEATH_TEST"
+        const val ACTION_VERIFY = "com.music.ONEFLIX.debug.VERIFY_DOWNLOAD_DEATH_TEST"
+        const val ACTION_CLEAN = "com.music.ONEFLIX.debug.CLEAN_DOWNLOAD_DEATH_TEST"
 
         private const val VIDEO_ID = "bc-process-death-fixture"
         private const val EXTENSION = "wav"

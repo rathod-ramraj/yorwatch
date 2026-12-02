@@ -1,10 +1,10 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.lyrics.BiniLyrics
-import com.music.MUZO.data.lyrics.Unison
-import com.music.MUZO.data.lyrics.artistForLyricsSearch
-import com.music.MUZO.data.lyrics.forLyricsSearch
-import com.music.MUZO.data.lyrics.lyricsJson
+import com.music.ONEFLIX.data.lyrics.BiniLyrics
+import com.music.ONEFLIX.data.lyrics.Unison
+import com.music.ONEFLIX.data.lyrics.artistForLyricsSearch
+import com.music.ONEFLIX.data.lyrics.forLyricsSearch
+import com.music.ONEFLIX.data.lyrics.lyricsJson
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

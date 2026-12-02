@@ -1,8 +1,8 @@
-package com.music.MUZO.data.remote
+package com.music.ONEFLIX.data.remote
 
-import com.music.MUZO.data.Http
-import com.music.MUZO.data.smb.SmbClient
-import com.music.MUZO.data.smb.SmbConfig
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.data.smb.SmbClient
+import com.music.ONEFLIX.data.smb.SmbConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.Request
@@ -68,7 +68,7 @@ object RemoteArtReader {
 
         private fun handle(): com.hierynomus.smbj.share.File {
             file?.let { return it }
-            val share = com.music.MUZO.data.smb.SmbAuth.share
+            val share = com.music.ONEFLIX.data.smb.SmbAuth.share
             val resolved = SmbConfig.relativePath(streamUrl, share)
                 ?: throw java.io.IOException("Not an SMB file: $streamUrl")
             path = resolved

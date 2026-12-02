@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MUZO Project
+ * Copyright (C) 2026 ONEFLIX Project
  *
  * Adapted from Mornye (https://github.com/mornyeapp/Mornye),
  * android/app/src/main/kotlin/com/zarz/mornye/HiResPlayback.kt and NativeAudio.kt,
@@ -7,7 +7,7 @@
  *
  * SPDX-License-Identifier: LGPL-3.0-only
  */
-package com.music.MUZO.playback.audio.bitperfect
+package com.music.ONEFLIX.playback.audio.bitperfect
 
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
@@ -19,7 +19,7 @@ import java.nio.ByteBuffer
 /** JNI over `exclusive_output.cpp`. Handles are opaque ids, never pointers. */
 internal object ExclusiveNative {
     init {
-        System.loadLibrary("MUZO_exclusive")
+        System.loadLibrary("ONEFLIX_exclusive")
     }
 
     external fun open(rate: Int, channels: Int, bits: Int, device: Int): Long

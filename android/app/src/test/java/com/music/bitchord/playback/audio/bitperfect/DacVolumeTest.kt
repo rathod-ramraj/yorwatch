@@ -1,6 +1,6 @@
-package com.music.MUZO.playback.audio.bitperfect
+package com.music.ONEFLIX.playback.audio.bitperfect
 
-import com.music.MUZO.playback.audio.bitperfect.usb.UsbVolume
+import com.music.ONEFLIX.playback.audio.bitperfect.usb.UsbVolume
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

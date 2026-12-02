@@ -1,24 +1,24 @@
-package com.music.MUZO.data.settings
+package com.music.ONEFLIX.data.settings
 
-import com.music.MUZO.data.webdav.update
-import com.music.MUZO.ui.components.VideoThumbnails
+import com.music.ONEFLIX.data.webdav.update
+import com.music.ONEFLIX.ui.components.VideoThumbnails
 import android.content.Context
 import android.content.SharedPreferences
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import androidx.media3.common.Player
-import com.music.MUZO.BuildConfig
-import com.music.MUZO.auth.AuthStore
-import com.music.MUZO.data.scrobbling.ScrobbleRetry
-import com.music.MUZO.data.canvas.SpotifyToken
-import com.music.MUZO.data.innertube.StreamResolver
-import com.music.MUZO.data.lyrics.LyricsSource
-import com.music.MUZO.data.sources.SourceKind
-import com.music.MUZO.playback.AutoMixVisualFeed
-import com.music.MUZO.playback.EqLayout
-import com.music.MUZO.playback.EqualizerPreset
-import com.music.MUZO.ui.player.AutoMixArtworkPreferences
+import com.music.ONEFLIX.BuildConfig
+import com.music.ONEFLIX.auth.AuthStore
+import com.music.ONEFLIX.data.scrobbling.ScrobbleRetry
+import com.music.ONEFLIX.data.canvas.SpotifyToken
+import com.music.ONEFLIX.data.innertube.StreamResolver
+import com.music.ONEFLIX.data.lyrics.LyricsSource
+import com.music.ONEFLIX.data.sources.SourceKind
+import com.music.ONEFLIX.playback.AutoMixVisualFeed
+import com.music.ONEFLIX.playback.EqLayout
+import com.music.ONEFLIX.playback.EqualizerPreset
+import com.music.ONEFLIX.ui.player.AutoMixArtworkPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
@@ -27,7 +27,7 @@ import kotlinx.coroutines.flow.asStateFlow
  * Whether a stream started under this ceiling may be served by [kind].
  *
  * Asked per stream rather than written into
- * [SourceConfig.enabled][com.music.MUZO.data.sources.SourceConfig.enabled],
+ * [SourceConfig.enabled][com.music.ONEFLIX.data.sources.SourceConfig.enabled],
  * which is what this used to do — an `applyQualityPreset` call flipped the
  * module and JioSaavn switches the moment a rung was picked. Two things
  * were wrong with that and both were reported together: picking a rung for
@@ -73,13 +73,13 @@ enum class OutputPcmMode(val label: String) {
  * crossfade, Automix, playback speed and software volume: any of them would
  * change the samples. Volume belongs to the DAC.
  *
- * See [com.music.MUZO.playback.audio.bitperfect.BitPerfectOutput].
+ * See [com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectOutput].
  */
 enum class BitPerfectMode {
     OFF,
 
     /**
-     * MUZO's own USB Audio Class driver on libusb: any Android version,
+     * ONEFLIX's own USB Audio Class driver on libusb: any Android version,
      * volume set on the DAC itself. Requires USB permission.
      */
     USB_DIRECT,
@@ -102,7 +102,7 @@ enum class BitPerfectMode {
  *
  * The rungs themselves differ too. On the YouTube fallback path a download is
  * Opus-in-WebM (see
- * [StreamResolver.resolveForDownload][com.music.MUZO.data.innertube.StreamResolver.resolveForDownload]),
+ * [StreamResolver.resolveForDownload][com.music.ONEFLIX.data.innertube.StreamResolver.resolveForDownload]),
  * while configured sources can supply their own AAC or lossless copy. And
  * [LOSSLESS] has no streaming counterpart at all: it is the only rung that lets
  * a configured source's bit-exact file end up as a file on disk.
@@ -248,7 +248,7 @@ object AppSettings {
     val wifiOnlyDownloads = MutableStateFlow(true)
 
     /**
-     * Keep ordinary downloads in Music/MUZO where other music apps can see
+     * Keep ordinary downloads in Music/ONEFLIX where other music apps can see
      * them. Off (the default) keeps downloads in this app's private storage.
      * HLS downloads always stay private because they are a playlist package,
      * not one portable audio file.
@@ -258,7 +258,7 @@ object AppSettings {
     /**
      * Check the playlists downloaded whole for newly added songs and download
      * them, in the background. Off by default: it spends data and storage
-     * without being asked each time. See [com.music.MUZO.download.PlaylistSync].
+     * without being asked each time. See [com.music.ONEFLIX.download.PlaylistSync].
      */
     val syncDownloadedPlaylists = MutableStateFlow(false)
 
@@ -266,7 +266,7 @@ object AppSettings {
      * Keep every liked song downloaded: the account's Liked Music is fetched
      * whole once, then each new like follows it. Off by default for the same
      * reason as [syncDownloadedPlaylists], which does the work for it — see
-     * [com.music.MUZO.download.PlaylistSync].
+     * [com.music.ONEFLIX.download.PlaylistSync].
      */
     val downloadLikedSongs = MutableStateFlow(false)
 
@@ -277,7 +277,7 @@ object AppSettings {
     // the Sources screen. It is gone: sources are asked for their best and each
     // degrades on its own terms, so the switch's only real effect was to ask a
     // module for a worse file than it was holding. See
-    // [SourceResolver.requestForNow][com.music.MUZO.data.sources.SourceResolver.requestForNow],
+    // [SourceResolver.requestForNow][com.music.ONEFLIX.data.sources.SourceResolver.requestForNow],
     // which now reads [effectiveAudioQuality] and nothing else.
 
     val crossfadeSeconds = MutableStateFlow(0)
@@ -290,7 +290,7 @@ object AppSettings {
      * still being analysed. Off by default: analysis costs a background
      * decode per track.
      *
-     * See [com.music.MUZO.playback.smart.TransitionPlanner].
+     * See [com.music.ONEFLIX.playback.smart.TransitionPlanner].
      */
     val smartFadeEnabled = MutableStateFlow(false)
     private val _autoMixArtwork = MutableStateFlow(AutoMixArtworkPreferences())
@@ -311,7 +311,7 @@ object AppSettings {
     val bitPerfectMode = MutableStateFlow(BitPerfectMode.OFF)
 
     /**
-     * Lets direct USB play to a DAC with no volume control MUZO can set:
+     * Lets direct USB play to a DAC with no volume control ONEFLIX can set:
      * full scale, with the DAC's own knob (if any) the only volume. Off unless
      * the listener accepts a second warning.
      */
@@ -327,7 +327,7 @@ object AppSettings {
     /**
      * Level every track to the same loudness, using YouTube's own
      * normalization figure for it — see
-     * [com.music.MUZO.playback.PlaybackService.setupLoudnessEnhancer].
+     * [com.music.ONEFLIX.playback.PlaybackService.setupLoudnessEnhancer].
      *
      * On by default, which is the one genuinely contentious thing about it.
      * The case for it: a queue drawn from several sources is a queue of
@@ -338,7 +338,7 @@ object AppSettings {
      * normalizes by default for the same reason.
      *
      * The case against it is that a constant gain is still a multiplication,
-     * so this is the first thing in MUZO that is *on* out of the box and
+     * so this is the first thing in ONEFLIX that is *on* out of the box and
      * alters samples. Rather than hide that, the Audio Pipeline readout names
      * it: its Bit-exact row reports the first stage in the chain that is
      * altering samples, and switching this off is the first thing a listener
@@ -361,11 +361,11 @@ object AppSettings {
      * as a FLAC, and someone listening on wired headphones may well prefer the
      * bit-exact stereo copy to a spatial mix their output can't render. Turning
      * this off is how they say so; see
-     * [ModuleSource.unplayable][com.music.MUZO.data.sources.ModuleSource],
+     * [ModuleSource.unplayable][com.music.ONEFLIX.data.sources.ModuleSource],
      * which is where the refusal is applied.
      *
      * Independent of whether the device *can* decode it — that question is
-     * [DeviceCodecs.playsDolbyAtmos][com.music.MUZO.data.sources.DeviceCodecs],
+     * [DeviceCodecs.playsDolbyAtmos][com.music.ONEFLIX.data.sources.DeviceCodecs],
      * and the two are deliberately not folded together: this one is the
      * listener's answer, is persisted, and must survive being read on a phone
      * that cannot honour it (a restored backup, a swapped device) without
@@ -378,8 +378,8 @@ object AppSettings {
      * rather than starting it on YouTube and swapping up mid-song.
      *
      * Also narrows read-ahead to the next track only, and only once the
-     * playing one is within [DirectSourceGate.WINDOW_MS][com.music.MUZO.playback.DirectSourceGate.WINDOW_MS]
-     * of its transition — see [DirectSourceGate][com.music.MUZO.playback.DirectSourceGate].
+     * playing one is within [DirectSourceGate.WINDOW_MS][com.music.ONEFLIX.playback.DirectSourceGate.WINDOW_MS]
+     * of its transition — see [DirectSourceGate][com.music.ONEFLIX.playback.DirectSourceGate].
      * Automix analysis is untouched: it keeps reading its own YouTube Opus copy.
      */
     val directSourceStream = MutableStateFlow(false)
@@ -389,7 +389,7 @@ object AppSettings {
      * YouTube playback should take the signed-in route that reaches Premium's
      * ~256kbps Opus (itag 774) instead of the anonymous 251 — the route
      * age-restricted tracks already take. See
-     * [InnerTubeXResolver.extract][com.music.MUZO.data.innertube.InnerTubeXResolver.extract].
+     * [InnerTubeXResolver.extract][com.music.ONEFLIX.data.innertube.InnerTubeXResolver.extract].
      *
      * Off by default and asked rather than detected: nothing InnerTubeX
      * exposes confirms the entitlement, and claiming it for an account
@@ -398,7 +398,7 @@ object AppSettings {
     val youtubePremiumAudio = MutableStateFlow(false)
 
     /**
-     * Widens stereo output via [com.music.MUZO.playback.SpatialAudioProcessor],
+     * Widens stereo output via [com.music.ONEFLIX.playback.SpatialAudioProcessor],
      * a stereo widening + cross-feed effect running inside ExoPlayer's own
      * pipeline. Not true object-based spatial audio — YouTube only ever hands
      * us a stereo stream, so there's no Atmos-style source to render.
@@ -499,7 +499,7 @@ object AppSettings {
     /** Hides the lyrics preview strip on the main and mini player screens. */
     val hideLyricsPreview = MutableStateFlow(false)
 
-    /** Draws the MUZO mark at the top of a shared lyrics card. */
+    /** Draws the ONEFLIX mark at the top of a shared lyrics card. */
     val lyricsCardLogo = MutableStateFlow(true)
 
     val showQueueHistory = MutableStateFlow(false)
@@ -510,7 +510,7 @@ object AppSettings {
     /** Once a song has been suggested or played this session, AutoPlay won't offer it again. */
     val dontRepeatSuggestions = MutableStateFlow(false)
 
-    /** Music videos play as their audio version — see [com.music.MUZO.playback.MusicOnlyPlayback]. */
+    /** Music videos play as their audio version — see [com.music.ONEFLIX.playback.MusicOnlyPlayback]. */
     val preferMusicOnly = MutableStateFlow(false)
 
     /** Home's Recents shelf. */
@@ -525,7 +525,7 @@ object AppSettings {
     /** Home's Find Your Mood shelf. Explore's moods are a page the listener opened, so they stay. */
     val hideHomeMoods = MutableStateFlow(false)
 
-    /** Music videos are square wherever they show — see [com.music.MUZO.ui.components.VideoThumbnails]. */
+    /** Music videos are square wherever they show — see [com.music.ONEFLIX.ui.components.VideoThumbnails]. */
     val squareVideoThumbnails = MutableStateFlow(false)
 
     /** Analyzes audio waveform/envelope to align matching playback moment between versions. */
@@ -582,7 +582,7 @@ object AppSettings {
      * Costs a video stream on top of the audio one and reaches three
      * services that have nothing to do with playback, so it stays a switch —
      * but it is the better default, and most tracks resolve to no canvas at
-     * all. See [CanvasRepository][com.music.MUZO.data.canvas.CanvasRepository].
+     * all. See [CanvasRepository][com.music.ONEFLIX.data.canvas.CanvasRepository].
      */
     val animatedCanvas = MutableStateFlow(true)
 
@@ -593,7 +593,7 @@ object AppSettings {
      *
      * Off by default. A canvas clip loops for as long as its track plays,
      * and every loop past the first re-fetches the same few seconds of video
-     * — see [CanvasCache][com.music.MUZO.data.canvas.CanvasCache] for why
+     * — see [CanvasCache][com.music.ONEFLIX.data.canvas.CanvasCache] for why
      * that costs network at all rather than being answered from a buffer —
      * so a few-second clip behind a four-minute track on cellular is not a
      * flat video cost, it is that cost repeated dozens of times per song.
@@ -633,7 +633,7 @@ object AppSettings {
      * Off restores the card: the sleeve keeps its corners, its shadow and its
      * shrink-while-paused, and only a clip goes full-bleed. Phones only either
      * way — see the hero notes in
-     * [NowPlayingScreen][com.music.MUZO.ui.player.NowPlayingScreen].
+     * [NowPlayingScreen][com.music.ONEFLIX.ui.player.NowPlayingScreen].
      */
     val fullBleedArtwork = MutableStateFlow(true)
 
@@ -654,10 +654,10 @@ object AppSettings {
      *
      * [PlayerTheme.DEFAULT] because that is the look people asked to have back,
      * and because the alternatives each give something up: see
-     * [ArtworkMesh][com.music.MUZO.ui.player.ArtworkMesh] for what
+     * [ArtworkMesh][com.music.ONEFLIX.ui.player.ArtworkMesh] for what
      * [PlayerTheme.LEGACY]'s quantiser does to a cover that is nine-tenths black
      * with a red stripe (a red screen), and
-     * [ArtworkMeshBackdrop][com.music.MUZO.ui.player.ArtworkMeshBackdrop] for
+     * [ArtworkMeshBackdrop][com.music.ONEFLIX.ui.player.ArtworkMeshBackdrop] for
      * its cost (blobs that drift are a full-screen blur redrawn while they move,
      * where a mesh is drawn once per track and then composited).
      */
@@ -679,7 +679,7 @@ object AppSettings {
     val lyricsSources = MutableStateFlow(LyricsSource.offered.toSet())
 
     /**
-     * The order [lyricsSources] are asked in — see [LyricsRepository][com.music.MUZO.data.lyrics.LyricsRepository]:
+     * The order [lyricsSources] are asked in — see [LyricsRepository][com.music.ONEFLIX.data.lyrics.LyricsRepository]:
      * every enabled source is asked at once, but a higher-priority one still
      * pending is never preempted by a lower one that happened to answer first.
      * Reordered from Settings, so this is a full permutation of
@@ -699,7 +699,7 @@ object AppSettings {
     val prioritizeSyllableSync = MutableStateFlow(false)
 
     /**
-     * Disk budget for cached audio. [AudioCache][com.music.MUZO.playback.AudioCache] evicts past it.
+     * Disk budget for cached audio. [AudioCache][com.music.ONEFLIX.playback.AudioCache] evicts past it.
      * [UNLIMITED_CACHE_LIMIT_BYTES] means no ceiling of the app's own.
      */
     val audioCacheLimitBytes = MutableStateFlow(DEFAULT_CACHE_LIMIT_BYTES)
@@ -720,7 +720,7 @@ object AppSettings {
      * Its own switch because it is the one part of Replay that isn't purely
      * local: everything else on that page is counted on this device and never
      * leaves it, while a genre has to be looked up by artist name — see
-     * [ArtistFacts][com.music.MUZO.data.stats.ArtistFacts]. On by default,
+     * [ArtistFacts][com.music.ONEFLIX.data.stats.ArtistFacts]. On by default,
      * since it sends a name and nothing else and the answer is what makes a
      * quarter of the page exist; off, the genre chart simply isn't drawn.
      */
@@ -818,7 +818,7 @@ object AppSettings {
 
     /**
      * The connected Discord account's token, mirrored out of [AuthStore] so
-     * [PlaybackService][com.music.MUZO.playback.PlaybackService] can pick
+     * [PlaybackService][com.music.ONEFLIX.playback.PlaybackService] can pick
      * up a login without polling for one. Empty means not connected.
      *
      * Only the mirror is here — the persisted copy is encrypted, because unlike
@@ -938,7 +938,7 @@ object AppSettings {
 
     /**
      * A temporary cap on [effectiveAudioQuality], for as long as something other
-     * than this phone's own speaker is playing — the MUZO watch app, whose
+     * than this phone's own speaker is playing — the ONEFLIX watch app, whose
      * audio goes over a Bluetooth link that cannot keep up with lossless. Never
      * persisted, never shown: the listener's own settings are untouched, and
      * apply again the moment the phone takes the music back.
@@ -986,13 +986,13 @@ object AppSettings {
      * one here was a measurable slice of cold start.
      */
     fun init(context: Context, authStore: AuthStore) {
-        prefs = context.getSharedPreferences("MUZO_settings", Context.MODE_PRIVATE)
+        prefs = context.getSharedPreferences("ONEFLIX_settings", Context.MODE_PRIVATE)
         this.authStore = authStore
         moveSecretsOutOfSettings()
-        com.music.MUZO.data.spotify.LocalPlaylistStore.init(context)
-        com.music.MUZO.data.OfflinePlaylists.init(
+        com.music.ONEFLIX.data.spotify.LocalPlaylistStore.init(context)
+        com.music.ONEFLIX.data.OfflinePlaylists.init(
             context,
-            likedTitle = context.getString(com.music.MUZO.R.string.auto_liked),
+            likedTitle = context.getString(com.music.ONEFLIX.R.string.auto_liked),
         )
         readAll()
         watchConnection(context)
@@ -1001,7 +1001,7 @@ object AppSettings {
     /**
      * Re-reads every setting off disk.
      *
-     * The one caller is an import ([Backup][com.music.MUZO.data.stats.Backup]),
+     * The one caller is an import ([Backup][com.music.ONEFLIX.data.stats.Backup]),
      * which writes the whole preference file underneath these flows. Nothing
      * else in the app changes a preference without going through the setter
      * beside it, so nothing else has a reason to ask.
@@ -1207,14 +1207,14 @@ object AppSettings {
         smbBasePath.value = prefs.getString(KEY_SMB_BASE_PATH, "").orEmpty()
         smbUsername.value = prefs.getString(KEY_SMB_USERNAME, "").orEmpty()
         smbPassword.value = authStore.smbPassword.orEmpty()
-        com.music.MUZO.data.smb.SmbAuth.update(
+        com.music.ONEFLIX.data.smb.SmbAuth.update(
             smbHost.value,
             smbShare.value,
             smbBasePath.value,
             smbUsername.value,
             smbPassword.value,
         )
-        com.music.MUZO.data.webdav.WebDavAuth.update(
+        com.music.ONEFLIX.data.webdav.WebDavAuth.update(
             webdavUrl.value,
             webdavUsername.value,
             webdavPassword.value,
@@ -1245,7 +1245,7 @@ object AppSettings {
      * the very first call seeds the stored value from [currentVersionCode]
      * rather than reporting an update.
      *
-     * MUZO ships sideloaded (see [com.music.MUZO.data.AppUpdateChecker]),
+     * ONEFLIX ships sideloaded (see [com.music.ONEFLIX.data.AppUpdateChecker]),
      * so installing a new APK over the old one is the only "update" there is —
      * app data, this pref included, survives it exactly like a Play Store
      * update. Call once per process start, before anything reads a cache that
@@ -2228,7 +2228,7 @@ object AppSettings {
 
     private fun publishSmbAuth() {
         if (!this::prefs.isInitialized || !this::authStore.isInitialized) return
-        com.music.MUZO.data.smb.SmbAuth.update(
+        com.music.ONEFLIX.data.smb.SmbAuth.update(
             smbHost.value,
             smbShare.value,
             smbBasePath.value,
@@ -2239,7 +2239,7 @@ object AppSettings {
 
     private fun publishWebDavAuth() {
         if (!this::prefs.isInitialized || !this::authStore.isInitialized) return
-        com.music.MUZO.data.webdav.WebDavAuth.update(
+        com.music.ONEFLIX.data.webdav.WebDavAuth.update(
             webdavUrl.value,
             webdavUsername.value,
             webdavPassword.value,
@@ -2368,7 +2368,7 @@ object AppSettings {
      * Preferences that describe *this device* rather than this configuration,
      * and so are neither exported nor overwritten by an import.
      *
-     * [Downloads][com.music.MUZO.download.Downloads] keeps its record of
+     * [Downloads][com.music.ONEFLIX.download.Downloads] keeps its record of
      * what is saved in this same preference file, and that record is a list of
      * files on this phone's storage. Carrying it into a backup would restore a
      * folder full of tracks that are not here; clearing it on import would leave

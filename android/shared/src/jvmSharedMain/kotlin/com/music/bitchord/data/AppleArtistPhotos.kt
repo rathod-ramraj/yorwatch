@@ -1,6 +1,6 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
-import com.music.MUZO.data.DebugLog as Log
+import com.music.ONEFLIX.data.DebugLog as Log
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json

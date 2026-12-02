@@ -11,9 +11,9 @@
             android:exported="true"
             android:permission="android.permission.DUMP">
             <intent-filter>
-                <action android:name="com.music.MUZO.debug.SEED_DOWNLOAD_DEATH_TEST" />
-                <action android:name="com.music.MUZO.debug.VERIFY_DOWNLOAD_DEATH_TEST" />
-                <action android:name="com.music.MUZO.debug.CLEAN_DOWNLOAD_DEATH_TEST" />
+                <action android:name="com.music.ONEFLIX.debug.SEED_DOWNLOAD_DEATH_TEST" />
+                <action android:name="com.music.ONEFLIX.debug.VERIFY_DOWNLOAD_DEATH_TEST" />
+                <action android:name="com.music.ONEFLIX.debug.CLEAN_DOWNLOAD_DEATH_TEST" />
             </intent-filter>
         </receiver>
     </application>

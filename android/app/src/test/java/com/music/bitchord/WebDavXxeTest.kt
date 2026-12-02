@@ -1,6 +1,6 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.webdav.WebDavClient
+import com.music.ONEFLIX.data.webdav.WebDavClient
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -22,7 +22,7 @@ class WebDavXxeTest {
 
     @Test
     fun `external entity is never resolved into a listing`() {
-        val secret = temp.newFile("secret.txt").apply { writeText("MUZO-LOCAL-FILE-LEAK") }
+        val secret = temp.newFile("secret.txt").apply { writeText("ONEFLIX-LOCAL-FILE-LEAK") }
 
         val xml = """
             <?xml version="1.0" encoding="utf-8"?>

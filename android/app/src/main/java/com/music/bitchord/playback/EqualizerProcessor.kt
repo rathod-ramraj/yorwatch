@@ -1,13 +1,13 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.util.Log
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.BaseAudioProcessor
 import androidx.media3.common.util.UnstableApi
-import com.music.MUZO.playback.audio.AudioBlock
-import com.music.MUZO.playback.audio.FloatAudioProcessor
-import com.music.MUZO.playback.audio.PcmBoundary
+import com.music.ONEFLIX.playback.audio.AudioBlock
+import com.music.ONEFLIX.playback.audio.FloatAudioProcessor
+import com.music.ONEFLIX.playback.audio.PcmBoundary
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.abs
@@ -408,7 +408,7 @@ class EqualizerProcessor : BaseAudioProcessor() {
     }
 
     companion object {
-        private const val TAG = "MUZOEqualizer"
+        private const val TAG = "ONEFLIXEqualizer"
 
         private const val BYTES_PER_SAMPLE = 2
 

@@ -1,4 +1,4 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
 import android.content.Context
 import android.content.Intent
@@ -6,7 +6,7 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
-import com.music.MUZO.BuildConfig
+import com.music.ONEFLIX.BuildConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,7 +21,7 @@ import java.io.File
 import java.security.MessageDigest
 
 /**
- * MUZO ships as a sideloaded APK off GitHub Releases rather than through
+ * ONEFLIX ships as a sideloaded APK off GitHub Releases rather than through
  * a store, so there's nothing to push an update notice on its own — this
  * polls the repo's "latest release" once per launch and compares its tag
  * against the running build.
@@ -115,11 +115,11 @@ object AppUpdateChecker {
      * One release carries the phone app and the TV app, each as a universal
      * APK plus per-ABI splits:
      *
-     *     MUZO-v1.8.apk     MUZO-v1.8_arm64-v8a.apk     ...
-     *     MUZOTV-v1.8.apk   MUZOTV-v1.8_arm64-v8a.apk   ...
+     *     ONEFLIX-v1.8.apk     ONEFLIX-v1.8_arm64-v8a.apk     ...
+     *     ONEFLIXTV-v1.8.apk   ONEFLIXTV-v1.8_arm64-v8a.apk   ...
      *
      * so this app's APKs are the ones named with its own
-     * [BuildConfig.UPDATE_APK_PREFIX] — "MUZO-" never matches a TV file,
+     * [BuildConfig.UPDATE_APK_PREFIX] — "ONEFLIX-" never matches a TV file,
      * since the prefix ends at the hyphen. The universal build (no `_ABI`
      * suffix) is taken first, as it installs anywhere; failing that, the split
      * for this device's ABI. A release with neither leaves
@@ -178,7 +178,7 @@ object AppUpdateChecker {
             val dir = File(context.cacheDir, CACHE_SUBDIR).apply { mkdirs() }
             // Drop anything left over from an earlier attempt.
             dir.listFiles()?.forEach { it.delete() }
-            val target = File(dir, "MUZO-${info.version}.apk")
+            val target = File(dir, "ONEFLIX-${info.version}.apk")
 
             val request = Request.Builder().url(url).build()
             val digest = MessageDigest.getInstance("SHA-256")

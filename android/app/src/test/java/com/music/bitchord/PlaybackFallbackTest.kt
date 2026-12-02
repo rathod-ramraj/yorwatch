@@ -1,6 +1,6 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.playback.PlaybackFallback
+import com.music.ONEFLIX.playback.PlaybackFallback
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -12,7 +12,7 @@ class PlaybackFallbackTest {
     fun `failed upgraded YouTube item is an alternative`() {
         assertTrue(
             PlaybackFallback.isAlternative(
-                "MUZO://watch?v=5IX-nUxDtJI&n=Bin%20Tere&q=hifi",
+                "ONEFLIX://watch?v=5IX-nUxDtJI&n=Bin%20Tere&q=hifi",
                 substitutedYouTube = false,
             ),
         )
@@ -22,7 +22,7 @@ class PlaybackFallbackTest {
     fun `failed substituted base item is an alternative`() {
         assertTrue(
             PlaybackFallback.isAlternative(
-                "MUZO://watch?v=5IX-nUxDtJI&n=Bin%20Tere",
+                "ONEFLIX://watch?v=5IX-nUxDtJI&n=Bin%20Tere",
                 substitutedYouTube = true,
             ),
         )
@@ -32,7 +32,7 @@ class PlaybackFallbackTest {
     fun `direct YouTube fallback never falls back recursively`() {
         assertFalse(
             PlaybackFallback.isAlternative(
-                "MUZO://watch?v=5IX-nUxDtJI&direct_youtube=1&q=original",
+                "ONEFLIX://watch?v=5IX-nUxDtJI&direct_youtube=1&q=original",
                 substitutedYouTube = true,
             ),
         )
@@ -42,7 +42,7 @@ class PlaybackFallbackTest {
     fun `ordinary YouTube audio is not treated as a failed alternative`() {
         assertFalse(
             PlaybackFallback.isAlternative(
-                "MUZO://watch?v=5IX-nUxDtJI&n=Bin%20Tere",
+                "ONEFLIX://watch?v=5IX-nUxDtJI&n=Bin%20Tere",
                 substitutedYouTube = false,
             ),
         )
@@ -52,7 +52,7 @@ class PlaybackFallbackTest {
     fun `source already forced to YouTube never falls back recursively`() {
         assertFalse(
             PlaybackFallback.isAlternative(
-                "MUZO://source?s=addon-1&t=3919244&n=Bin%20Tere&direct_youtube=1&q=original",
+                "ONEFLIX://source?s=addon-1&t=3919244&n=Bin%20Tere&direct_youtube=1&q=original",
                 substitutedYouTube = false,
             ),
         )
@@ -61,11 +61,11 @@ class PlaybackFallbackTest {
     @Test
     fun `source fallback removes manifest and upgrade markers and gets its own rendition`() {
         val failed =
-            "MUZO://source?s=addon-1&t=3919244&n=Bin%20Tere&a=Vishal%20%26%20Shekhar" +
+            "ONEFLIX://source?s=addon-1&t=3919244&n=Bin%20Tere&a=Vishal%20%26%20Shekhar" +
                 "&manifest_reopen=dash&q=hifi#part"
 
         assertEquals(
-            "MUZO://source?s=addon-1&t=3919244&n=Bin%20Tere&a=Vishal%20%26%20Shekhar" +
+            "ONEFLIX://source?s=addon-1&t=3919244&n=Bin%20Tere&a=Vishal%20%26%20Shekhar" +
                 "&direct_youtube=1&q=original#part",
             PlaybackFallback.directYouTubeSourceUri(failed),
         )

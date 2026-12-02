@@ -1,11 +1,11 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
-import com.music.MUZO.ui.icons.SfIcons
-import com.music.MUZO.auth.clearSpotifyWebSession
+import com.music.ONEFLIX.ui.icons.SfIcons
+import com.music.ONEFLIX.auth.clearSpotifyWebSession
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.HorizontalDivider
-import com.music.MUZO.sharedui.resources.Res
-import com.music.MUZO.sharedui.resources.spotify_logo
+import com.music.ONEFLIX.sharedui.resources.Res
+import com.music.ONEFLIX.sharedui.resources.spotify_logo
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -20,7 +20,7 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.SwitchAccount
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.MaterialTheme
-import com.music.MUZO.ui.components.IosSwitch
+import com.music.ONEFLIX.ui.components.IosSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,9 +30,9 @@ import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.R
-import com.music.MUZO.data.model.Account
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.model.Account
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlin.math.roundToInt
 
 @Composable

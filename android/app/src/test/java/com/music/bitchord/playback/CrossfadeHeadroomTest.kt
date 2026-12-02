@@ -1,4 +1,4 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

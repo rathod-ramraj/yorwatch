@@ -1,17 +1,17 @@
-package com.music.MUZO.data.innertube
+package com.music.ONEFLIX.data.innertube
 
 import android.content.Context
 import android.os.Build
 import android.os.SystemClock
 import android.util.Log
-import com.music.MUZO.BuildConfig
-import com.music.MUZO.data.MonotonicClock
-import com.music.MUZO.data.TrackLog
+import com.music.ONEFLIX.BuildConfig
+import com.music.ONEFLIX.data.MonotonicClock
+import com.music.ONEFLIX.data.TrackLog
 import android.webkit.CookieManager
-import com.music.MUZO.data.innertube.potoken.PoTokenGenerator
-import com.music.MUZO.data.innertube.potoken.PoTokenWebView
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.sources.SourceResolver
+import com.music.ONEFLIX.data.innertube.potoken.PoTokenGenerator
+import com.music.ONEFLIX.data.innertube.potoken.PoTokenWebView
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.sources.SourceResolver
 
 /**
  * The phone's answers to what the shared stream resolution asks of its

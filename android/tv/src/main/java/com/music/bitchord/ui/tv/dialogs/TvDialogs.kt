@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.dialogs
+package com.music.ONEFLIX.ui.tv.dialogs
 
 import android.app.Activity
 import android.content.Context
@@ -80,38 +80,38 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.music.MUZO.BuildConfig
-import com.music.MUZO.auth.GoogleAccountSession
-import com.music.MUZO.auth.WebSessionMode
-import com.music.MUZO.auth.YouTubeProfile
-import com.music.MUZO.data.lyrics.LyricsSource
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.TvPinThrottle
-import com.music.MUZO.data.settings.TvSettings
+import com.music.ONEFLIX.BuildConfig
+import com.music.ONEFLIX.auth.GoogleAccountSession
+import com.music.ONEFLIX.auth.WebSessionMode
+import com.music.ONEFLIX.auth.YouTubeProfile
+import com.music.ONEFLIX.data.lyrics.LyricsSource
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.TvPinThrottle
+import com.music.ONEFLIX.data.settings.TvSettings
 import kotlin.math.ceil
 import kotlinx.coroutines.delay
-import com.music.MUZO.ui.MainViewModel
-import com.music.MUZO.ui.configureTvSignInWebView
-import com.music.MUZO.ui.onSignedIn
-import com.music.MUZO.ui.tv.TvAppMark
-import com.music.MUZO.ui.tv.auth.TvAuthServer
-import com.music.MUZO.ui.tv.auth.TvQrCodeView
-import com.music.MUZO.ui.tv.components.TvActivityIndicator
-import com.music.MUZO.ui.tv.components.TvArtwork
-import com.music.MUZO.ui.tv.components.TvButton
-import com.music.MUZO.ui.tv.components.TvDialog
-import com.music.MUZO.ui.tv.components.TvDialogButton
-import com.music.MUZO.ui.tv.components.TvListRow
-import com.music.MUZO.ui.tv.components.TvTextField
-import com.music.MUZO.ui.tv.components.tvClick
-import com.music.MUZO.ui.tv.components.tvInitialFocus
-import com.music.MUZO.ui.tv.components.tvLift
-import com.music.MUZO.ui.tv.components.tvPlatter
-import com.music.MUZO.ui.tv.display.TvRefreshRateController
-import com.music.MUZO.ui.tv.display.TvRefreshRatePreference
-import com.music.MUZO.ui.tv.personalization.AppThemeOption
-import com.music.MUZO.ui.tv.theme.TvGlass
-import com.music.MUZO.ui.tv.theme.TvType
+import com.music.ONEFLIX.ui.MainViewModel
+import com.music.ONEFLIX.ui.configureTvSignInWebView
+import com.music.ONEFLIX.ui.onSignedIn
+import com.music.ONEFLIX.ui.tv.TvAppMark
+import com.music.ONEFLIX.ui.tv.auth.TvAuthServer
+import com.music.ONEFLIX.ui.tv.auth.TvQrCodeView
+import com.music.ONEFLIX.ui.tv.components.TvActivityIndicator
+import com.music.ONEFLIX.ui.tv.components.TvArtwork
+import com.music.ONEFLIX.ui.tv.components.TvButton
+import com.music.ONEFLIX.ui.tv.components.TvDialog
+import com.music.ONEFLIX.ui.tv.components.TvDialogButton
+import com.music.ONEFLIX.ui.tv.components.TvListRow
+import com.music.ONEFLIX.ui.tv.components.TvTextField
+import com.music.ONEFLIX.ui.tv.components.tvClick
+import com.music.ONEFLIX.ui.tv.components.tvInitialFocus
+import com.music.ONEFLIX.ui.tv.components.tvLift
+import com.music.ONEFLIX.ui.tv.components.tvPlatter
+import com.music.ONEFLIX.ui.tv.display.TvRefreshRateController
+import com.music.ONEFLIX.ui.tv.display.TvRefreshRatePreference
+import com.music.ONEFLIX.ui.tv.personalization.AppThemeOption
+import com.music.ONEFLIX.ui.tv.theme.TvGlass
+import com.music.ONEFLIX.ui.tv.theme.TvType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -1129,7 +1129,7 @@ private fun TvGoogleSignIn(viewModel: MainViewModel, onBack: () -> Unit, onSigne
                     .weight(1f)
                     .fillMaxWidth(),
             ) {
-                com.music.MUZO.auth.YtMusicLoginScreen(
+                com.music.ONEFLIX.auth.YtMusicLoginScreen(
                     mode = WebSessionMode.SIGN_IN,
                     configureWebView = ::configureTvSignInWebView,
                     captureRequest = capture,
@@ -1186,7 +1186,7 @@ fun TvScrobbleDialog(onDismiss: () -> Unit) {
 
     TvDialog(
         title = "Scrobbling",
-        message = "Connect these on the MUZO phone app; the TV uses the same accounts.",
+        message = "Connect these on the ONEFLIX phone app; the TV uses the same accounts.",
         onDismissRequest = onDismiss,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -1210,7 +1210,7 @@ fun TvScrobbleDialog(onDismiss: () -> Unit) {
 
 @Composable
 fun TvAboutDialog(onDismiss: () -> Unit) {
-    TvDialog(title = "MUZO", message = "Version ${BuildConfig.VERSION_NAME}", onDismissRequest = onDismiss) {
+    TvDialog(title = "ONEFLIX", message = "Version ${BuildConfig.VERSION_NAME}", onDismissRequest = onDismiss) {
         TvAppMark(size = 77.dp, modifier = Modifier.padding(bottom = 21.dp))
         Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
             TvListRow(title = "Kushagra Singh", value = "Creator", enabled = false, onClick = {})

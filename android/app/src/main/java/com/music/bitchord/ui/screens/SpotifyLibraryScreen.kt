@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,8 +17,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import org.jetbrains.compose.resources.painterResource
-import com.music.MUZO.sharedui.resources.spotify_logo
-import com.music.MUZO.sharedui.resources.Res
+import com.music.ONEFLIX.sharedui.resources.spotify_logo
+import com.music.ONEFLIX.sharedui.resources.Res
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.CircularProgressIndicator
@@ -41,11 +41,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import com.music.MUZO.R
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.spotify.SpotifyLibrary
-import com.music.MUZO.data.spotify.SpotifyPlaylist
-import com.music.MUZO.data.spotify.SpotifyTrack
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.spotify.SpotifyLibrary
+import com.music.ONEFLIX.data.spotify.SpotifyPlaylist
+import com.music.ONEFLIX.data.spotify.SpotifyTrack
 
 /**
  * The signed-in Spotify account's playlists. A tap opens one as an ordinary

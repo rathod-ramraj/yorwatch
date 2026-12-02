@@ -1,4 +1,4 @@
-package com.music.MUZO.auth
+package com.music.ONEFLIX.auth
 
 import android.annotation.SuppressLint
 import android.view.View
@@ -18,8 +18,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.data.web.QuietWebChromeClient
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.data.web.QuietWebChromeClient
 
 /**
  * Reads the token out of a completed login by dropping an iframe into the page

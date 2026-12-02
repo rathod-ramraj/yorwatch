@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -23,11 +23,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.music.MUZO.R
-import com.music.MUZO.data.SongInfo
-import com.music.MUZO.data.SongInfoRepository
-import com.music.MUZO.data.compactCount
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.SongInfo
+import com.music.ONEFLIX.data.SongInfoRepository
+import com.music.ONEFLIX.data.compactCount
+import com.music.ONEFLIX.data.model.Song
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 

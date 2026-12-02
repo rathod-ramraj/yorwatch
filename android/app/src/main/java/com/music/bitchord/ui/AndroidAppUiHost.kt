@@ -1,15 +1,15 @@
-package com.music.MUZO.ui
+package com.music.ONEFLIX.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.data.AppleCatalogue
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.canvas.AppleArtistArtRepository
-import com.music.MUZO.data.canvas.CanvasArtwork
-import com.music.MUZO.data.canvas.CanvasRepository
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.download.Downloads
+import com.music.ONEFLIX.data.AppleCatalogue
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.canvas.AppleArtistArtRepository
+import com.music.ONEFLIX.data.canvas.CanvasArtwork
+import com.music.ONEFLIX.data.canvas.CanvasRepository
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.download.Downloads
 
 /** The shared pages' settings and downloads, answered from the phone's own stores. */
 object AndroidAppUiHost : AppUiHost {

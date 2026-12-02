@@ -1,10 +1,10 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.remote.RemoteArtwork
-import com.music.MUZO.data.smb.SmbAuth
-import com.music.MUZO.data.smb.SmbConfig
-import com.music.MUZO.data.smb.SmbConnection
-import com.music.MUZO.playback.SmbDataSource
+import com.music.ONEFLIX.data.remote.RemoteArtwork
+import com.music.ONEFLIX.data.smb.SmbAuth
+import com.music.ONEFLIX.data.smb.SmbConfig
+import com.music.ONEFLIX.data.smb.SmbConnection
+import com.music.ONEFLIX.playback.SmbDataSource
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

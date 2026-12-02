@@ -1,6 +1,6 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.scrobbling.primaryArtist
+import com.music.ONEFLIX.data.scrobbling.primaryArtist
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

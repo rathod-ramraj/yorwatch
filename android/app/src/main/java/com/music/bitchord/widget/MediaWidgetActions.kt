@@ -1,4 +1,4 @@
-package com.music.MUZO.widget
+package com.music.ONEFLIX.widget
 
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -13,9 +13,9 @@ import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionCommand
 import androidx.media3.session.SessionToken
-import com.music.MUZO.playback.ACTION_TOGGLE_FAVORITE
-import com.music.MUZO.playback.ACTION_TOGGLE_SHUFFLE
-import com.music.MUZO.playback.PlaybackService
+import com.music.ONEFLIX.playback.ACTION_TOGGLE_FAVORITE
+import com.music.ONEFLIX.playback.ACTION_TOGGLE_SHUFFLE
+import com.music.ONEFLIX.playback.PlaybackService
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
@@ -26,7 +26,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * `startForegroundService` are refused from the background on API 26+ and 31+,
  * and a tap on a home-screen widget is the background — but `bindService` is not
  * restricted, and a `MediaController` binds. Same handshake the app itself uses,
- * from [rememberMediaController][com.music.MUZO.playback.rememberMediaController].
+ * from [rememberMediaController][com.music.ONEFLIX.playback.rememberMediaController].
  *
  * Binding also creates [PlaybackService] when needed; its bounded persisted
  * queue is restored before the controller connects, so widget playback works
@@ -119,11 +119,11 @@ class MediaWidgetActions : BroadcastReceiver() {
 
     companion object {
 
-        const val ACTION_TOGGLE = "com.music.MUZO.widget.TOGGLE"
-        const val ACTION_NEXT = "com.music.MUZO.widget.NEXT"
-        const val ACTION_PREVIOUS = "com.music.MUZO.widget.PREVIOUS"
-        const val ACTION_LIKE = "com.music.MUZO.widget.LIKE"
-        const val ACTION_SHUFFLE = "com.music.MUZO.widget.SHUFFLE"
+        const val ACTION_TOGGLE = "com.music.ONEFLIX.widget.TOGGLE"
+        const val ACTION_NEXT = "com.music.ONEFLIX.widget.NEXT"
+        const val ACTION_PREVIOUS = "com.music.ONEFLIX.widget.PREVIOUS"
+        const val ACTION_LIKE = "com.music.ONEFLIX.widget.LIKE"
+        const val ACTION_SHUFFLE = "com.music.ONEFLIX.widget.SHUFFLE"
 
         fun pendingIntent(context: Context, action: String): PendingIntent =
             PendingIntent.getBroadcast(

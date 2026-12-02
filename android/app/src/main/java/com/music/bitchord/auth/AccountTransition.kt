@@ -1,4 +1,4 @@
-package com.music.MUZO.auth
+package com.music.ONEFLIX.auth
 
 /**
  * A persisted, in-flight account switch.

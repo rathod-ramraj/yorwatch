@@ -1,4 +1,4 @@
-package com.music.MUZO.data.scrobbling
+package com.music.ONEFLIX.data.scrobbling
 
 /**
  * Returns the first credited artist for services that do not handle joint

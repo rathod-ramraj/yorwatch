@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.dsd
+package com.music.ONEFLIX.playback.dsd
 
 import java.nio.ByteBuffer
 import java.nio.ByteOrder

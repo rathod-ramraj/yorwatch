@@ -1,4 +1,4 @@
-package com.music.MUZO.data.model
+package com.music.ONEFLIX.data.model
 
 import kotlinx.serialization.Serializable
 

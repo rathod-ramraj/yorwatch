@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.discord.discordAudioQualityLine
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.discord.discordAudioQualityLine
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

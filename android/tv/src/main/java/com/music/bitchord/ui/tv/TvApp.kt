@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv
+package com.music.ONEFLIX.ui.tv
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -57,30 +57,30 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.media3.session.MediaController
-import com.music.MUZO.R
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.settings.TvSettings
-import com.music.MUZO.playback.PlayerState
-import com.music.MUZO.ui.MainViewModel
-import com.music.MUZO.ui.tv.components.LocalTvChrome
-import com.music.MUZO.ui.tv.components.TvArtwork
-import com.music.MUZO.ui.tv.components.TvChrome
-import com.music.MUZO.ui.tv.components.TvTabIcon
-import com.music.MUZO.ui.tv.components.TvTabPill
-import com.music.MUZO.ui.tv.components.rememberDominantCardColor
-import com.music.MUZO.ui.tv.components.tvClick
-import com.music.MUZO.ui.tv.components.tvLift
-import com.music.MUZO.ui.tv.dialogs.TvAccountDialog
-import com.music.MUZO.ui.tv.dialogs.TvUpdateDialog
-import com.music.MUZO.ui.tv.player.TvNowPlayingScreen
-import com.music.MUZO.ui.tv.screens.TvDetailScreen
-import com.music.MUZO.ui.tv.screens.TvExploreScreen
-import com.music.MUZO.ui.tv.screens.TvHomeScreen
-import com.music.MUZO.ui.tv.screens.TvLibraryScreen
-import com.music.MUZO.ui.tv.screens.TvSearchScreen
-import com.music.MUZO.ui.tv.screens.TvSettingsScreen
-import com.music.MUZO.ui.tv.theme.TvGlass
-import com.music.MUZO.ui.tv.theme.TvThemeColors
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.settings.TvSettings
+import com.music.ONEFLIX.playback.PlayerState
+import com.music.ONEFLIX.ui.MainViewModel
+import com.music.ONEFLIX.ui.tv.components.LocalTvChrome
+import com.music.ONEFLIX.ui.tv.components.TvArtwork
+import com.music.ONEFLIX.ui.tv.components.TvChrome
+import com.music.ONEFLIX.ui.tv.components.TvTabIcon
+import com.music.ONEFLIX.ui.tv.components.TvTabPill
+import com.music.ONEFLIX.ui.tv.components.rememberDominantCardColor
+import com.music.ONEFLIX.ui.tv.components.tvClick
+import com.music.ONEFLIX.ui.tv.components.tvLift
+import com.music.ONEFLIX.ui.tv.dialogs.TvAccountDialog
+import com.music.ONEFLIX.ui.tv.dialogs.TvUpdateDialog
+import com.music.ONEFLIX.ui.tv.player.TvNowPlayingScreen
+import com.music.ONEFLIX.ui.tv.screens.TvDetailScreen
+import com.music.ONEFLIX.ui.tv.screens.TvExploreScreen
+import com.music.ONEFLIX.ui.tv.screens.TvHomeScreen
+import com.music.ONEFLIX.ui.tv.screens.TvLibraryScreen
+import com.music.ONEFLIX.ui.tv.screens.TvSearchScreen
+import com.music.ONEFLIX.ui.tv.screens.TvSettingsScreen
+import com.music.ONEFLIX.ui.tv.theme.TvGlass
+import com.music.ONEFLIX.ui.tv.theme.TvThemeColors
 import kotlinx.coroutines.delay
 
 /** The tabs of the top bar. Now Playing is a tab too, but it opens the player rather than a page. */
@@ -175,7 +175,7 @@ fun TvApp(
 
     val spatialAudio by TvSettings.spatialAudioEnabled.collectAsState()
     LaunchedEffect(spatialAudio) {
-        com.music.MUZO.ui.tv.audio.TvSpatialAudioEngine.setEnabled(spatialAudio)
+        com.music.ONEFLIX.ui.tv.audio.TvSpatialAudioEngine.setEnabled(spatialAudio)
     }
 
     val signedIn by viewModel.signedIn.collectAsState()
@@ -198,7 +198,7 @@ fun TvApp(
             modifier = Modifier.fillMaxSize(),
         ) { setup ->
             if (setup) {
-                com.music.MUZO.ui.tv.onboarding.TvSetupScreen(
+                com.music.ONEFLIX.ui.tv.onboarding.TvSetupScreen(
                     viewModel = viewModel,
                     onComplete = { isRunningSetup = false },
                 )
@@ -561,7 +561,7 @@ private fun TvTopBar(
         // The mark only, as the phone's Home heading shows it.
         Icon(
             painter = painterResource(R.drawable.ic_logo),
-            contentDescription = "MUZO",
+            contentDescription = "ONEFLIX",
             tint = TvGlass.TextPrimary,
             modifier = Modifier
                 .align(Alignment.CenterStart)
@@ -654,7 +654,7 @@ private fun TvAvatarButton(
     }
 }
 
-/** The MUZO mark, for the few places that show the app itself. */
+/** The ONEFLIX mark, for the few places that show the app itself. */
 @Composable
 fun TvAppMark(modifier: Modifier = Modifier, size: androidx.compose.ui.unit.Dp = 96.dp) {
     Box(
@@ -668,7 +668,7 @@ fun TvAppMark(modifier: Modifier = Modifier, size: androidx.compose.ui.unit.Dp =
     ) {
         Icon(
             painter = painterResource(R.drawable.ic_logo),
-            contentDescription = "MUZO",
+            contentDescription = "ONEFLIX",
             tint = Color.White,
             modifier = Modifier.size(size * 0.52f),
         )

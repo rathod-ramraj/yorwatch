@@ -1,4 +1,4 @@
-package com.music.MUZO.data.lyrics
+package com.music.ONEFLIX.data.lyrics
 
 /**
  * Whether a plain lyric line is one of Genius's section markers — `[Chorus]`,

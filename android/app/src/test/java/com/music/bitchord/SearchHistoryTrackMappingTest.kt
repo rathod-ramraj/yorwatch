@@ -1,9 +1,9 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.EntityType
-import com.music.MUZO.data.model.SearchHistoryEntity
-import com.music.MUZO.data.model.toSong
-import com.music.MUZO.data.model.withCorrectedType
+import com.music.ONEFLIX.data.model.EntityType
+import com.music.ONEFLIX.data.model.SearchHistoryEntity
+import com.music.ONEFLIX.data.model.toSong
+import com.music.ONEFLIX.data.model.withCorrectedType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull

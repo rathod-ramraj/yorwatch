@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MUZO Project
+ * Copyright (C) 2026 ONEFLIX Project
  *
  * Adapted in part from Mornye (https://github.com/mornyeapp/Mornye),
  * android/app/src/main/kotlin/com/zarz/mornye/UsbDirectPlayback.kt,
@@ -7,7 +7,7 @@
  *
  * SPDX-License-Identifier: LGPL-3.0-only
  */
-package com.music.MUZO.playback.audio.bitperfect.usb
+package com.music.ONEFLIX.playback.audio.bitperfect.usb
 
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -78,7 +78,7 @@ internal object UsbDirectDevices {
         if (appContext != null) return
         val app = context.applicationContext
         appContext = app
-        volumePrefs = app.getSharedPreferences("MUZO_usb_volume", Context.MODE_PRIVATE)
+        volumePrefs = app.getSharedPreferences("ONEFLIX_usb_volume", Context.MODE_PRIVATE)
         permissionAction = "${app.packageName}.USB_AUDIO_PERMISSION"
         val filter = IntentFilter(permissionAction).apply {
             addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED)

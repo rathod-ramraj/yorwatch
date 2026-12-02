@@ -1,4 +1,4 @@
-package com.music.MUZO.data.settings
+package com.music.ONEFLIX.data.settings
 
 /*
  * Shared between the Android and desktop players: both run the same analyser

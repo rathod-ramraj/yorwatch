@@ -1,4 +1,4 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.content.Context
 import android.media.MediaDataSource
@@ -6,9 +6,9 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.SystemClock
-import com.music.MUZO.R
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.playback.smart.AutomixAnalysisSource
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.playback.smart.AutomixAnalysisSource
 import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.database.StandaloneDatabaseProvider
@@ -22,16 +22,16 @@ import androidx.media3.datasource.cache.ContentMetadata
 import androidx.media3.datasource.cache.ContentMetadataMutations
 import androidx.media3.datasource.cache.SimpleCache
 import java.io.IOException
-import com.music.MUZO.data.innertube.StreamResolver
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.sources.DeviceCodecs
-import com.music.MUZO.data.sources.SourceKind
-import com.music.MUZO.data.sources.SourceRegistry
-import com.music.MUZO.data.sources.SourceResolver
-import com.music.MUZO.data.sources.SourceStream
-import com.music.MUZO.data.sources.TrackMatcher
-import com.music.MUZO.download.Downloads
+import com.music.ONEFLIX.data.innertube.StreamResolver
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.sources.DeviceCodecs
+import com.music.ONEFLIX.data.sources.SourceKind
+import com.music.ONEFLIX.data.sources.SourceRegistry
+import com.music.ONEFLIX.data.sources.SourceResolver
+import com.music.ONEFLIX.data.sources.SourceStream
+import com.music.ONEFLIX.data.sources.TrackMatcher
+import com.music.ONEFLIX.download.Downloads
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -69,13 +69,13 @@ import kotlin.coroutines.coroutineContext
  * expire within hours, and differ between resolves of the same track, so
  * keying on them would cache every track afresh on every play. Because
  * [CacheDataSource] sits *outside* the resolving data source it sees the
- * original `MUZO://watch?v=<id>` request, and a cache hit never resolves a
+ * original `ONEFLIX://watch?v=<id>` request, and a cache hit never resolves a
  * URL at all.
  */
 @UnstableApi
 object AudioCache {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
 
     /**
      * The disk budget, straight from [AppSettings] — 512MB by default, roughly
@@ -186,7 +186,7 @@ object AudioCache {
      * flight. Warming three tracks ahead therefore did not cost three cheap
      * resolves in the background, it cost the track the listener was waiting on
      * a thirty-second start. See
-     * [StreamResolver][com.music.MUZO.data.innertube.StreamResolver]'s
+     * [StreamResolver][com.music.ONEFLIX.data.innertube.StreamResolver]'s
      * extraction gate, which serialises what is left of that.
      */
     private const val QUEUE_LOOKAHEAD = 1
@@ -425,7 +425,7 @@ object AudioCache {
      * read-ahead builds the same URI, so both land on one cache entry.
      */
     /**
-     * Marks a read made for the MUZO watch app. Its streams are capped below
+     * Marks a read made for the ONEFLIX watch app. Its streams are capped below
      * lossless — see [AppSettings.streamCeilingOverride] — and so are kept apart
      * from this phone's own: a lossless file cached by the phone must never be
      * what the watch is handed, and the other way round.
@@ -553,7 +553,7 @@ object AudioCache {
      * resolved at all.
      */
     fun originOf(uri: Uri): Origin? {
-        if (!::cache.isInitialized || uri.scheme != "MUZO") return null
+        if (!::cache.isInitialized || uri.scheme != "ONEFLIX") return null
         val key = keyFactory.buildCacheKey(DataSpec(uri))
         return runCatching { cache.getContentMetadata(key).get(META_ORIGIN, null as String?) }
             .getOrNull()
@@ -729,7 +729,7 @@ object AudioCache {
         if (playedIds.size > MAX_NOTED_SONGS) playedIds.clear()
         playedIds += song.videoId
         noteSongs(listOf(song))
-        if (!::cache.isInitialized || uri?.scheme != "MUZO") return
+        if (!::cache.isInitialized || uri?.scheme != "ONEFLIX") return
         scope.launch {
             val key = keyFactory.buildCacheKey(DataSpec(uri))
             runCatching {
@@ -748,7 +748,7 @@ object AudioCache {
      * Tags the cache entry [spec] is filling with who is serving it.
      *
      * Called from the player's resolving data source, the one place where the
-     * `MUZO://` request and the real stream URL it resolved to are both in
+     * `ONEFLIX://` request and the real stream URL it resolved to are both in
      * hand — see PlaybackService. [CacheDataSource] has already put the cache
      * key it is writing under into [DataSpec.key], so the tag lands on exactly
      * the entry being filled, whichever rendition that is.
@@ -759,7 +759,7 @@ object AudioCache {
      */
     fun recordServed(spec: DataSpec, servedUrl: String) {
         if (!::cache.isInitialized) return
-        if (spec.uri.scheme != "MUZO") return
+        if (spec.uri.scheme != "ONEFLIX") return
         val mediaId = mediaIdIn(spec.uri) ?: return
         val key = spec.key ?: keyFactory.buildCacheKey(spec)
         val origin = originOf(spec.uri, mediaId, servedUrl)
@@ -1036,7 +1036,7 @@ object AudioCache {
         // No upstream factory, so anything not on disk fails rather than streams.
         val source = CacheDataSource.Factory().setCache(cache).createDataSource()
         val spec = DataSpec.Builder()
-            .setUri(Uri.parse("MUZO://cache"))
+            .setUri(Uri.parse("ONEFLIX://cache"))
             .setKey(copy.key)
             .setPosition(0)
             .setLength(copy.length)
@@ -1240,7 +1240,7 @@ object AudioCache {
      * way on a direct-mode miss.
      */
     private fun settleDirectEntry(uri: Uri) {
-        if (uri.scheme != "MUZO" || uri.authority != "watch") return
+        if (uri.scheme != "ONEFLIX" || uri.authority != "watch") return
         val videoId = uri.getQueryParameter("v") ?: return
         // A rendition of its own (an upgrade, a revert), the watch's capped
         // copy and Automix's Opus are none of this: each has its own entry.
@@ -1466,7 +1466,7 @@ object AudioCache {
                 // earlier play: the player reads that head straight off disk,
                 // and the pin would then stream the substitute after it. That
                 // track's way up is the second look — see [heldByYouTube].
-                val youTubeFilled = heldByYouTube(cacheKeyOf(Uri.parse("MUZO://watch?v=$next")))
+                val youTubeFilled = heldByYouTube(cacheKeyOf(Uri.parse("ONEFLIX://watch?v=$next")))
                 val warmed = if (substitutable && target != null && !pinnedToYouTube && !youTubeFilled) {
                     runCatching { SourceResolver.prefetchSubstitute(target) }
                         .onFailure { TrackLog.d(TAG, "warm-up substitute failed for $next: ${it.message}", about = next) }
@@ -1551,7 +1551,7 @@ object AudioCache {
                     // rest streamed after it — see [settleDirectEntry]. The
                     // Opus goes first, or the addon is not pinned at all and
                     // playback's own open settles it.
-                    val key = cacheKeyOf(Uri.parse("MUZO://watch?v=$id"))
+                    val key = cacheKeyOf(Uri.parse("ONEFLIX://watch?v=$id"))
                     if (addon != null && heldByYouTube(key)) dropYouTubeEntry(key, id)
                     if (addon != null && heldByYouTube(key)) return@launch
                     StreamChoice.remember(id, stream, substituted = addon != null)
@@ -1574,9 +1574,9 @@ object AudioCache {
      * [target] is what a cross-source match is made on, and read-ahead cannot
      * reach it any other way: it runs for tracks that are not the current item,
      * so the session's metadata is the wrong track's, and the plain
-     * `MUZO://watch?v=…` URI it builds for itself carries an id and nothing
+     * `ONEFLIX://watch?v=…` URI it builds for itself carries an id and nothing
      * else. It rides along from the queue instead — see
-     * [PlaybackService.prefetchAround][com.music.MUZO.playback.PlaybackService].
+     * [PlaybackService.prefetchAround][com.music.ONEFLIX.playback.PlaybackService].
      */
     data class Upcoming(val mediaId: String, val target: TrackMatcher.Target)
 
@@ -1653,7 +1653,7 @@ object AudioCache {
      * own key rather than the plain videoId.
      *
      * For the opening of a rendition that is about to be swapped in — see
-     * [PlaybackService][com.music.MUZO.playback.PlaybackService]'s audition.
+     * [PlaybackService][com.music.ONEFLIX.playback.PlaybackService]'s audition.
      * A player preparing a progressive source has to parse the container from
      * byte zero before it can seek anywhere, and for a FLAC that is not a few
      * bytes: STREAMINFO, the seek table, the tags and an embedded cover can run
@@ -1768,7 +1768,7 @@ object AudioCache {
      */
     /**
      * Enough of a YouTube Opus head to decode the opening window
-     * [com.music.MUZO.playback.smart.VersionAudioAligner] measures.
+     * [com.music.ONEFLIX.playback.smart.VersionAudioAligner] measures.
      */
     const val MIN_ALIGNMENT_PREFIX_BYTES = 800L * 1024
 
@@ -1874,7 +1874,7 @@ object AudioCache {
      * "openable with exactly these bytes".
      */
     private fun alignmentPrefixBytes(videoId: String): Long {
-        val watch = Uri.parse("MUZO://watch?v=$videoId")
+        val watch = Uri.parse("ONEFLIX://watch?v=$videoId")
         val opus = Uri.parse(AutomixAnalysisSource.opusUri(videoId))
         val renditions = renditionsOf(watch)
         val sameSource = renditions
@@ -1951,7 +1951,7 @@ object AudioCache {
                     // regardless.
                     pull(
                         videoId,
-                        Uri.parse("MUZO://watch?v=$videoId"),
+                        Uri.parse("ONEFLIX://watch?v=$videoId"),
                         0,
                         want,
                         /* pinKey = */ false,
@@ -2351,7 +2351,7 @@ object AudioCache {
      * from a track played earlier, or skipped back to — costs only the rest.
      */
     private suspend fun fetch(videoId: String, position: Long, length: Long) =
-        fetch(videoId, Uri.parse("MUZO://watch?v=$videoId"), position, length)
+        fetch(videoId, Uri.parse("ONEFLIX://watch?v=$videoId"), position, length)
 
     /**
      * [pinKey] forces the write to land under [cacheKey] instead of wherever

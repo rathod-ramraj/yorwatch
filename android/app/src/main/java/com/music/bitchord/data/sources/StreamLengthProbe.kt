@@ -1,6 +1,6 @@
-package com.music.MUZO.data.sources
+package com.music.ONEFLIX.data.sources
 
-import com.music.MUZO.data.Http
+import com.music.ONEFLIX.data.Http
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient

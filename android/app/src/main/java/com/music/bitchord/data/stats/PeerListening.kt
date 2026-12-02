@@ -1,4 +1,4 @@
-package com.music.MUZO.data.stats
+package com.music.ONEFLIX.data.stats
 
 import android.content.Context
 import android.util.Log
@@ -38,7 +38,7 @@ object PeerListening {
 
     private const val DIRECTORY = "listening-peers"
     private const val INDEX = "index.json"
-    private const val TAG = "MUZOPeers"
+    private const val TAG = "ONEFLIXPeers"
 
     private val json = Json {
         ignoreUnknownKeys = true

@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
-import com.music.MUZO.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricLine
 
 /** Keep every unfinished vocal visible, including overlaps spanning more than two rows. */
 internal fun activeLyricRows(lines: List<LyricLine>, positionMs: Long): List<Int> {

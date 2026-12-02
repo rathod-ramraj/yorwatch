@@ -1,9 +1,9 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.AudioQuality
-import com.music.MUZO.data.settings.permits
-import com.music.MUZO.data.sources.SourceKind
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.AudioQuality
+import com.music.ONEFLIX.data.settings.permits
+import com.music.ONEFLIX.data.sources.SourceKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

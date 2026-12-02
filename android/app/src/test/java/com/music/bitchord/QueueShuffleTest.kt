@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.playback.QueueShuffle
-import com.music.MUZO.playback.queueStartIndex
+import com.music.ONEFLIX.playback.QueueShuffle
+import com.music.ONEFLIX.playback.queueStartIndex
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

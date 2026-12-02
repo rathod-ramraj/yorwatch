@@ -1,4 +1,4 @@
-package com.music.MUZO.download
+package com.music.ONEFLIX.download
 
 import android.os.SystemClock
 import android.content.Context
@@ -6,7 +6,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.media.MediaMetadataRetriever
 import android.net.Uri
-import com.music.MUZO.data.DebugLog as Log
+import com.music.ONEFLIX.data.DebugLog as Log
 import androidx.core.content.ContextCompat
 import androidx.work.BackoffPolicy
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -15,16 +15,16 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.OutOfQuotaPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
-import com.music.MUZO.data.innertube.StreamResolver
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.DownloadQuality
-import com.music.MUZO.data.sources.SourceRegistry
-import com.music.MUZO.data.sources.SourceResolver
-import com.music.MUZO.data.sources.SourceStream
-import com.music.MUZO.data.sources.StreamFormat
-import com.music.MUZO.data.sources.TrackMatcher
-import com.music.MUZO.playback.AudioCache
+import com.music.ONEFLIX.data.innertube.StreamResolver
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.DownloadQuality
+import com.music.ONEFLIX.data.sources.SourceRegistry
+import com.music.ONEFLIX.data.sources.SourceResolver
+import com.music.ONEFLIX.data.sources.SourceStream
+import com.music.ONEFLIX.data.sources.StreamFormat
+import com.music.ONEFLIX.data.sources.TrackMatcher
+import com.music.ONEFLIX.playback.AudioCache
 import kotlin.coroutines.ContinuationInterceptor
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
@@ -86,7 +86,7 @@ sealed interface DownloadState {
  */
 object Downloads {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
     private const val KEY_SAVED_METADATA = "downloaded_tracks_metadata"
     private const val KEY_SAVED_COLLECTIONS = "downloaded_collections"
     private const val KEY_PENDING_JOBS = "pending_download_jobs_v1"
@@ -183,7 +183,7 @@ object Downloads {
 
     fun init(context: Context) {
         appContext = context.applicationContext
-        prefs = context.getSharedPreferences("MUZO_settings", Context.MODE_PRIVATE)
+        prefs = context.getSharedPreferences("ONEFLIX_settings", Context.MODE_PRIVATE)
         _saved.value = runCatching {
             json.decodeFromString(serializer, prefs.getString(KEY_SAVED, null) ?: "{}")
         }.getOrDefault(emptyMap())
@@ -664,7 +664,7 @@ object Downloads {
         // Deleting the liked songs while they are kept downloaded would have
         // the next check fetch every one of them again. Taking them off the
         // device says the listener no longer wants that, so it ends here.
-        if (id == com.music.MUZO.data.YtMusicRepository.LIKED_MUSIC) AppSettings.setDownloadLikedSongs(false)
+        if (id == com.music.ONEFLIX.data.YtMusicRepository.LIKED_MUSIC) AppSettings.setDownloadLikedSongs(false)
         var any = false
         tracksOnlyIn(id, _collections.value, _saved.value)
             .forEach { videoId -> if (delete(context, videoId)) any = true }
@@ -1462,7 +1462,7 @@ object Downloads {
         val mimeType: String,
         /** For the log line, so a download's provenance is on the record. */
         val describe: String,
-        /** Short premium-rendition badge shown only in MUZO's Downloads list. */
+        /** Short premium-rendition badge shown only in ONEFLIX's Downloads list. */
         val downloadFormat: String? = null,
         val taggable: Boolean = true,
         val offlineHls: Manifest? = null,
@@ -1940,7 +1940,7 @@ internal fun resolvedDownloadDates(
     return (persistedAddedSeconds ?: modifiedSeconds) to modifiedSeconds
 }
 
-/** Premium source labels used in MUZO's Downloads list. */
+/** Premium source labels used in ONEFLIX's Downloads list. */
 private fun StreamFormat.downloadBadge(): String? = when {
     isDolbyAtmos -> "DOLBY"
     codec.equals("flac", ignoreCase = true) || codec.equals("x-flac", ignoreCase = true) -> "FLAC"

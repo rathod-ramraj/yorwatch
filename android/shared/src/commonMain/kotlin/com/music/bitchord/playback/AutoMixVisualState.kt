@@ -1,6 +1,6 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
-import com.music.MUZO.data.model.QueueEntryIdentity
+import com.music.ONEFLIX.data.model.QueueEntryIdentity
 
 object AutoMixArtworkTuning {
     const val START_LAG_AFTER_SWAP = 0.6

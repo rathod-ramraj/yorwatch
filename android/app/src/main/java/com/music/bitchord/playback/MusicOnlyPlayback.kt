@@ -1,4 +1,4 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.net.Uri
 import androidx.annotation.OptIn
@@ -7,10 +7,10 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.TransferListener
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
@@ -39,7 +39,7 @@ import kotlinx.coroutines.withTimeoutOrNull
  */
 object MusicOnlyPlayback {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
 
     /** How long a row waits for its audio version before playing the video's own audio. */
     const val ANSWER_TIMEOUT_MS = 15_000L
@@ -62,7 +62,7 @@ object MusicOnlyPlayback {
 
     /** Whether this playback URI is a music video still owed its answer. */
     fun holds(uri: Uri): Boolean {
-        if (uri.scheme != "MUZO" || uri.authority != "watch") return false
+        if (uri.scheme != "ONEFLIX" || uri.authority != "watch") return false
         // `m` marks a video row, and a row reverted by hand is that exact upload.
         if (uri.getQueryParameter("m") != "1") return false
         if (uri.getQueryParameter(DIRECT_YOUTUBE_PARAMETER) == "1") return false
@@ -70,7 +70,7 @@ object MusicOnlyPlayback {
         return isActive() && videoId !in kept.value && videoId !in settled.value
     }
 
-    /** A download has no `MUZO` URI, so it is never converted: it is what's on the device. */
+    /** A download has no `ONEFLIX` URI, so it is never converted: it is what's on the device. */
     fun wants(item: MediaItem): Boolean = item.localConfiguration?.uri?.let(::holds) == true
 
     /** [videoId] plays as itself: no audio version, or none in time. */

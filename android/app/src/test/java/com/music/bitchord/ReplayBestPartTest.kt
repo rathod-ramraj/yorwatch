@@ -1,9 +1,9 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.ui.replay.year.BestPart
-import com.music.MUZO.ui.replay.year.BestPartStart
-import com.music.MUZO.ui.replay.year.Heatmap
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.ui.replay.year.BestPart
+import com.music.ONEFLIX.ui.replay.year.BestPartStart
+import com.music.ONEFLIX.ui.replay.year.Heatmap
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.addJsonObject
 import kotlinx.serialization.json.buildJsonObject

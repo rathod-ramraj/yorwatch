@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -7,11 +7,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import com.music.MUZO.R
-import com.music.MUZO.data.backup.DriveBackup
-import com.music.MUZO.data.backup.RemoteDevice
-import com.music.MUZO.ui.components.ConfirmationAlert
-import com.music.MUZO.ui.components.TextValueAlert
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.backup.DriveBackup
+import com.music.ONEFLIX.data.backup.RemoteDevice
+import com.music.ONEFLIX.ui.components.ConfirmationAlert
+import com.music.ONEFLIX.ui.components.TextValueAlert
 import dev.chrisbanes.haze.HazeState
 
 /**

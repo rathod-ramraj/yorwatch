@@ -15,7 +15,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MUZO"
+rootProject.name = "ONEFLIX"
 include(":shared")
 include(":sharedUi")
 

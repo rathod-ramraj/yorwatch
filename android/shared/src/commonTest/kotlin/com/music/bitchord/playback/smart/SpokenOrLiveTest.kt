@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.smart
+package com.music.ONEFLIX.playback.smart
 
 import kotlin.test.Test
 import kotlin.test.assertFalse

@@ -1,14 +1,14 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.model.SearchFilter
-import com.music.MUZO.data.model.SearchResult
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.sources.SourceRegistry
-import com.music.MUZO.data.sources.TrackMatcher
-import com.music.MUZO.playback.QueueCoordinator.asQueueEntry
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.model.SearchFilter
+import com.music.ONEFLIX.data.model.SearchResult
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.sources.SourceRegistry
+import com.music.ONEFLIX.data.sources.TrackMatcher
+import com.music.ONEFLIX.playback.QueueCoordinator.asQueueEntry
 import kotlinx.coroutines.CancellationException
 
 /** Most AutoPlay-suggested tracks kept queued ahead of the current one at once. */

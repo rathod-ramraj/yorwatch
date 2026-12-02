@@ -6,12 +6,12 @@
 #include <cstddef>
 #include <iostream>
 
-using MUZO::usb::IsoPacketView;
-using MUZO::usb::packetCompleted;
-using MUZO::usb::packetMusicBytes;
-using MUZO::usb::packetShort;
-using MUZO::usb::packetUnsentLength;
-using MUZO::usb::packetUnsentOffset;
+using ONEFLIX::usb::IsoPacketView;
+using ONEFLIX::usb::packetCompleted;
+using ONEFLIX::usb::packetMusicBytes;
+using ONEFLIX::usb::packetShort;
+using ONEFLIX::usb::packetUnsentLength;
+using ONEFLIX::usb::packetUnsentOffset;
 
 // Sums packetMusicBytes over one transfer, the way the transport does.
 static std::size_t transferMusicBytes(const IsoPacketView *packets, int count, std::size_t musicBytes) {

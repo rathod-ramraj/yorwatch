@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
-import com.music.MUZO.sharedui.resources.*
+import com.music.ONEFLIX.sharedui.resources.*
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.ui.graphics.Color
@@ -25,7 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import com.music.MUZO.ui.components.ShelfRow
+import com.music.ONEFLIX.ui.components.ShelfRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -46,21 +46,21 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.LibraryPage
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.data.settings.LibrarySort
-import com.music.MUZO.ui.AppUi
-import com.music.MUZO.ui.icons.MUZOIcons
-import com.music.MUZO.ui.components.LIBRARY_GRID_SPACING
-import com.music.MUZO.ui.components.MessageState
-import com.music.MUZO.ui.components.PAGE_GUTTER
-import com.music.MUZO.ui.components.PullToRefresh
-import com.music.MUZO.ui.components.SHELF_CARD_WIDTH
-import com.music.MUZO.ui.components.libraryGrid
-import com.music.MUZO.ui.components.librarySkeleton
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.LibraryPage
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.data.settings.LibrarySort
+import com.music.ONEFLIX.ui.AppUi
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
+import com.music.ONEFLIX.ui.components.LIBRARY_GRID_SPACING
+import com.music.ONEFLIX.ui.components.MessageState
+import com.music.ONEFLIX.ui.components.PAGE_GUTTER
+import com.music.ONEFLIX.ui.components.PullToRefresh
+import com.music.ONEFLIX.ui.components.SHELF_CARD_WIDTH
+import com.music.ONEFLIX.ui.components.libraryGrid
+import com.music.ONEFLIX.ui.components.librarySkeleton
 
 /**
  * The signed-in library: the saved collections, as shelves of cards.
@@ -279,7 +279,7 @@ private fun LibraryLinkList(links: List<LibraryLink>, onClick: (ShelfItem) -> Un
                     modifier = Modifier.weight(1f),
                 )
                 Icon(
-                    imageVector = MUZOIcons.ChevronRight,
+                    imageVector = ONEFLIXIcons.ChevronRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = .6f),
                     modifier = Modifier.size(20.dp),
@@ -317,14 +317,14 @@ private fun PlaylistShelf(
     val creationCards: @Composable () -> Unit = {
         Row(horizontalArrangement = Arrangement.spacedBy(LIBRARY_GRID_SPACING)) {
             NewShelfCard(
-                icon = MUZOIcons.Plus,
+                icon = ONEFLIXIcons.Plus,
                 label = stringResource(Res.string.new_playlist),
                 subtitle = stringResource(Res.string.saved_to_youtube_music),
                 onClick = onNewPlaylist,
             )
             if (onImportSpotifyPlaylist != null) {
                 NewShelfCard(
-                    icon = MUZOIcons.Download,
+                    icon = ONEFLIXIcons.Download,
                     label = stringResource(Res.string.import_spotify),
                     subtitle = stringResource(Res.string.import_spotify_subtitle),
                     onClick = onImportSpotifyPlaylist,
@@ -452,7 +452,7 @@ fun LibraryGridPage(
             if (onNewPlaylist != null) {
                 item(key = "leading") {
                     NewShelfCard(
-                        icon = MUZOIcons.Plus,
+                        icon = ONEFLIXIcons.Plus,
                         label = stringResource(Res.string.new_playlist),
                         subtitle = stringResource(Res.string.saved_to_youtube_music),
                         onClick = onNewPlaylist,

@@ -1,4 +1,4 @@
-package com.music.MUZO.data.lyrics
+package com.music.ONEFLIX.data.lyrics
 
 /**
  * Pulls the answering vocal out of a line and hangs it underneath, as

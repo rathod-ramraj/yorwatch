@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.data.model.Song
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString

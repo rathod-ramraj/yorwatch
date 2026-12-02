@@ -1,4 +1,4 @@
-package com.music.MUZO.auth
+package com.music.ONEFLIX.auth
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -21,7 +21,7 @@ import android.content.SharedPreferences
 class AuthStore(context: Context) {
 
     private val prefs: SharedPreferences =
-        EncryptedPrefs.open(context, "MUZO_auth", "MUZO_auth_plain")
+        EncryptedPrefs.open(context, "ONEFLIX_auth", "ONEFLIX_auth_plain")
 
     private val transitionJournal = AccountTransitionJournal(
         fromKey = KEY_PENDING_TRANSITION_FROM,

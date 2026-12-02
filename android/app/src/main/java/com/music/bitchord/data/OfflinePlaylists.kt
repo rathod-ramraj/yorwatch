@@ -1,8 +1,8 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.Song
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -52,7 +52,7 @@ object OfflinePlaylists {
     const val PREFIX = "local:offline:"
     const val LIKED_ID = "liked"
 
-    private const val PREF_NAME = "MUZO_offline_playlists"
+    private const val PREF_NAME = "ONEFLIX_offline_playlists"
     private const val KEY_PLAYLISTS = "playlists_json"
 
     private lateinit var prefs: SharedPreferences
@@ -215,7 +215,7 @@ object OfflinePlaylists {
                 )
             }
         }.getOrElse {
-            DebugLog.w("MUZO", "Offline playlists unreadable: ${it.message}")
+            DebugLog.w("ONEFLIX", "Offline playlists unreadable: ${it.message}")
             emptyList()
         }
     }
@@ -234,7 +234,7 @@ object OfflinePlaylists {
                 )
             }
             prefs.edit().putString(KEY_PLAYLISTS, array.toString()).apply()
-        }.onFailure { DebugLog.w("MUZO", "Offline playlists not saved: ${it.message}") }
+        }.onFailure { DebugLog.w("ONEFLIX", "Offline playlists not saved: ${it.message}") }
     }
 
     private fun Song.toJson(): JSONObject = JSONObject().apply {
@@ -284,6 +284,6 @@ fun OfflinePlaylist.toGroup(): LocalGroup = LocalGroup(
     title = title,
     subtitle = "",
     thumbnailUrl = if (isLiked) null else songs.firstNotNullOfOrNull { it.thumbnailUrl },
-    type = com.music.MUZO.data.model.BrowseType.PLAYLIST,
+    type = com.music.ONEFLIX.data.model.BrowseType.PLAYLIST,
     songs = songs,
 )

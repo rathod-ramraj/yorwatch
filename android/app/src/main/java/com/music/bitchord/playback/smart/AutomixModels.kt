@@ -1,10 +1,10 @@
-package com.music.MUZO.playback.smart
+package com.music.ONEFLIX.playback.smart
 
 import android.content.Context
 import android.os.SystemClock
 import android.util.Log
-import com.music.MUZO.data.Http
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

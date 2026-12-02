@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import android.media.AudioDeviceInfo
-import com.music.MUZO.playback.audio.LosslessOutput
+import com.music.ONEFLIX.playback.audio.LosslessOutput
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

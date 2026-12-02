@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -8,17 +8,17 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.R
-import com.music.MUZO.data.canvas.ArtistSignatureRepository
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.ui.components.AddonEditorAlert
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.canvas.ArtistSignatureRepository
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.ui.components.AddonEditorAlert
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.launch
 
 /**
  * The artist-signature API's address, on the card an addon is added with.
  *
- * **Mounted from [MainActivity][com.music.MUZO.MainActivity], not from the
+ * **Mounted from [MainActivity][com.music.ONEFLIX.MainActivity], not from the
  * settings sheet, and it has to stay that way** — see [PartyServerEditor] for why
  * a haze card cannot live inside a screen.
  *

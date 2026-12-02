@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.sources.module.ModuleSandboxPolicy
-import com.music.MUZO.data.sources.module.SandboxDns
+import com.music.ONEFLIX.data.sources.module.ModuleSandboxPolicy
+import com.music.ONEFLIX.data.sources.module.SandboxDns
 import okhttp3.Dns
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

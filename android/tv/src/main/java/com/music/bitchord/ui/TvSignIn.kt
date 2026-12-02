@@ -1,9 +1,9 @@
-package com.music.MUZO.ui
+package com.music.ONEFLIX.ui
 
 import android.annotation.SuppressLint
 import android.webkit.WebView
-import com.music.MUZO.auth.CapturedSession
-import com.music.MUZO.auth.WebSessionMode
+import com.music.ONEFLIX.auth.CapturedSession
+import com.music.ONEFLIX.auth.WebSessionMode
 
 /**
  * Sign in from a bare cookie — what TV pairing hands over, where there is no

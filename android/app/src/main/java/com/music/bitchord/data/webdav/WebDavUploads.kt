@@ -1,9 +1,9 @@
-package com.music.MUZO.data.webdav
+package com.music.ONEFLIX.data.webdav
 
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.Song
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -76,12 +76,12 @@ object WebDavUploads {
 
     suspend fun upload(context: Context, songs: List<Song>): Summary = withContext(Dispatchers.IO) {
         val appContext = context.applicationContext
-        val url = com.music.MUZO.data.settings.AppSettings.webdavUrl.value
-        val username = com.music.MUZO.data.settings.AppSettings.webdavUsername.value
-        val password = com.music.MUZO.data.settings.AppSettings.webdavPassword.value
+        val url = com.music.ONEFLIX.data.settings.AppSettings.webdavUrl.value
+        val username = com.music.ONEFLIX.data.settings.AppSettings.webdavUsername.value
+        val password = com.music.ONEFLIX.data.settings.AppSettings.webdavPassword.value
         val root = WebDavConfig.normalizeUrl(url)
         require(WebDavConfig.isConfigured(root)) { "WebDAV is not configured" }
-        WebDavConfig.cleartextRefusal(root, cleartextAllowed = com.music.MUZO.data.sources.cleartextPermitted(root))?.let { error(it) }
+        WebDavConfig.cleartextRefusal(root, cleartextAllowed = com.music.ONEFLIX.data.sources.cleartextPermitted(root))?.let { error(it) }
 
         val queue = songs.filter { isUploadable(it) }
         var uploaded = 0
@@ -181,18 +181,18 @@ object WebDavUploads {
     private suspend fun prepareUpload(context: Context, song: Song, ext: String): Sendable {
         val direct = { source: UploadSource -> Sendable(source) {} }
         val original = openSource(context, song) ?: throw WebDavException("Could not read this file")
-        if (!com.music.MUZO.download.MediaTagger.carriesTags(ext)) return direct(original)
+        if (!com.music.ONEFLIX.download.MediaTagger.carriesTags(ext)) return direct(original)
         if (hasEmbeddedPicture(context, song)) return direct(original)
-        if (com.music.MUZO.download.Downloads.verifiedSavedUri(song.videoId) == null) return direct(original)
+        if (com.music.ONEFLIX.download.Downloads.verifiedSavedUri(song.videoId) == null) return direct(original)
         val artwork = runCatching {
-            com.music.MUZO.download.MediaTagger.artworkFor(context, song)
+            com.music.ONEFLIX.download.MediaTagger.artworkFor(context, song)
         }.getOrNull() ?: return direct(original)
         // Staging consumes the original stream, so a failure here re-opens
         // rather than re-sending a spent one.
         val staged = runCatching {
             val tmp = File.createTempFile("webdav-upload", ".tmp", context.cacheDir)
             original.stream.use { input -> tmp.outputStream().use { input.copyTo(it) } }
-            com.music.MUZO.download.MediaTagger.embed(
+            com.music.ONEFLIX.download.MediaTagger.embed(
                 context,
                 Uri.fromFile(tmp),
                 song,

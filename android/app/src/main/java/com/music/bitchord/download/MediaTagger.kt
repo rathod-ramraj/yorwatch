@@ -1,13 +1,13 @@
-package com.music.MUZO.download
+package com.music.ONEFLIX.download
 
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.Http
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.artworkAt
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.artworkAt
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.ByteArrayOutputStream
@@ -37,7 +37,7 @@ import kotlin.math.max
  */
 object MediaTagger {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
 
     /** Long side of the embedded cover — plenty for a lock screen or a car head unit, without ballooning the file. */
     private const val COVER_MAX_SIDE = 1000

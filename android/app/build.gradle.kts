@@ -35,6 +35,23 @@ val lastfmSecret: String = (
         ?: ""
     ).trim()
 
+val webEnvProps = Properties().apply {
+    val envFile = rootProject.file("../web/.env.local")
+    if (envFile.exists()) envFile.inputStream().use { load(it) }
+}
+val tmdbApiKey: String = (
+    localProps.getProperty("TMDB_API_KEY")
+        ?: System.getenv("TMDB_API_KEY")
+        ?: webEnvProps.getProperty("TMDB_API_KEY")
+        ?: ""
+    ).trim()
+val tmdbBaseUrl: String = (
+    localProps.getProperty("TMDB_BASE_URL")?.trim()?.takeIf { it.isNotEmpty() }
+        ?: System.getenv("TMDB_BASE_URL")?.trim()?.takeIf { it.isNotEmpty() }
+        ?: webEnvProps.getProperty("TMDB_BASE_URL")?.trim()?.takeIf { it.isNotEmpty() }
+        ?: "https://api.tmdb.org/3"
+    ).trimEnd('/')
+
 /*
  * Where Listen Together's party server lives. Not a credential — it is a public
  * URL, and every device in a party has to be pointed at the same one — but it is
@@ -66,10 +83,10 @@ val addonAuthServer: String = (
     ).trim().trimEnd('/')
 
 // See the root build.gradle.kts: one version for the phone and its watch app.
-val betaSuffix = rootProject.extra["MUZOBetaSuffix"] as String
+val betaSuffix = rootProject.extra["ONEFLIXBetaSuffix"] as String
 
 android {
-    namespace = "com.music.MUZO"
+    namespace = "com.music.ONEFLIX"
     // InnerTubeX's AAR requires compiling against 37; targetSdk (runtime behaviour) stays 36.
     compileSdk = 37
 
@@ -82,13 +99,13 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.music.MUZO"
+        applicationId = "com.music.ONEFLIX"
         // 26 keeps reach wide; real-time blur (RenderEffect) kicks in on API 31+,
         // Haze falls back to a translucent scrim below that.
         minSdk = 26
         targetSdk = 36
-        versionCode = rootProject.extra["MUZOVersionCode"] as Int
-        versionName = rootProject.extra["MUZOVersionName"] as String
+        versionCode = rootProject.extra["ONEFLIXVersionCode"] as Int
+        versionName = rootProject.extra["ONEFLIXVersionName"] as String
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -108,7 +125,9 @@ android {
         // Which release assets are this app's: the phone and TV APKs ship in
         // the same GitHub release, told apart by file name. See
         // AppUpdateChecker.apkAssetUrl.
-        buildConfigField("String", "UPDATE_APK_PREFIX", "\"MUZO-\"")
+        buildConfigField("String", "UPDATE_APK_PREFIX", "\"ONEFLIX-\"")
+        buildConfigField("String", "TMDB_API_KEY", "\"${tmdbApiKey.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
+        buildConfigField("String", "TMDB_BASE_URL", "\"${tmdbBaseUrl.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
     }
 
     splits {
@@ -140,8 +159,8 @@ android {
     productFlavors {
         create("dev") {
             dimension = "env"
-            applicationId = "com.dev.MUZO"
-            resValue("string", "app_name", "MUZO Dev")
+            applicationId = "com.dev.ONEFLIX"
+            resValue("string", "app_name", "ONEFLIX")
         }
         create("prod") {
             dimension = "env"
@@ -248,6 +267,16 @@ android {
             // so a test of that layer fails on the logging rather than on the
             // logic it was written to check.
             isReturnDefaultValues = true
+        }
+    }
+
+    applicationVariants.all {
+        val ver = versionName
+        val build = buildType.name
+        outputs.all {
+            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
+            val abi = output.getFilter(com.android.build.OutputFile.ABI) ?: "universal"
+            output.outputFileName = "ONEFLIX-$ver-$abi-$build.apk"
         }
     }
 }
@@ -377,7 +406,7 @@ dependencies {
     // a camera scanner and an Activity with it, and nothing here reads a code —
     // a party is joined by tapping somebody else's link or typing six
     // characters. This produces the bit matrix; the drawing is ours, in
-    // [com.music.MUZO.ui.components.QrCode], so the result is styled like
+    // [com.music.ONEFLIX.ui.components.QrCode], so the result is styled like
     // the rest of the app rather than a stock black-and-white bitmap.
     implementation("com.google.zxing:core:3.5.3")
 
@@ -444,25 +473,25 @@ dependencies {
     // ---- Casting: Google Cast sender + the route discovery it sits on ----
     // The framework and the router only. media3-cast is left out on purpose:
     // its CastPlayer hands the receiver whatever URI a MediaItem carries, and
-    // ours are `MUZO://` addresses that only the service's resolver can
-    // turn into a real stream — see [com.music.MUZO.playback.cast.CastPlayback].
+    // ours are `ONEFLIX://` addresses that only the service's resolver can
+    // turn into a real stream — see [com.music.ONEFLIX.playback.cast.CastPlayback].
     implementation("com.google.android.gms:play-services-cast-framework:22.2.0")
     implementation("androidx.mediarouter:mediarouter:1.8.1")
 
     // ---- The watch app (wearos/): Data Layer state out, commands in ----
-    // See com.music.MUZO.wear.WearBridge. Rides on the Play services base
+    // See com.music.ONEFLIX.wear.WearBridge. Rides on the Play services base
     // the Cast framework already brings, so it adds very little.
     implementation("com.google.android.gms:play-services-wearable:20.0.1")
 
     // ---- Google Drive backup: the device's own Google sign-in ----
-    // See com.music.MUZO.data.backup.DriveAuth. Only the authorization
+    // See com.music.ONEFLIX.data.backup.DriveAuth. Only the authorization
     // client: Drive itself is three REST calls over OkHttp, which is far
     // lighter than the google-api-services-drive client and its HTTP stack.
     implementation("com.google.android.gms:play-services-auth:21.3.0")
     // Opens the watch app after an update, so its install prompt is on screen.
     implementation("androidx.wear:wear-remote-interactions:1.1.0")
 
-    // ---- "MUZO for Wear OS": the first install onto a watch ----
+    // ---- "ONEFLIX for Wear OS": the first install onto a watch ----
     // Without the Play Store only ADB can install on a watch, so this phone is
     // the ADB client, over the watch's Wireless debugging — see WatchInstaller.
     // GPL-3.0/Apache-2.0 dual-licensed. Its own BouncyCastle (jdk15to18) is the
@@ -509,10 +538,10 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
             .drop(1)
             .mapNotNull { line -> line.split('\t').takeIf { it.size == 2 && it[1] == "device" }?.get(0) }
         serials.forEach { serial ->
-            logger.lifecycle("verifyDevInstall: compiling com.dev.MUZO on $serial")
+            logger.lifecycle("verifyDevInstall: compiling com.dev.ONEFLIX on $serial")
             ProcessBuilder(
                 adbPath, "-s", serial, "shell", "cmd", "package", "compile",
-                "-m", "verify", "-f", "com.dev.MUZO",
+                "-m", "verify", "-f", "com.dev.ONEFLIX",
             ).inheritIO().start().waitFor()
         }
     }
@@ -520,7 +549,7 @@ val verifyDevInstall = tasks.register("verifyDevInstall") {
 tasks.matching { it.name == "installDevDebug" }.configureEach { finalizedBy(verifyDevInstall) }
 
 /*
- * The watch app rides inside the phone app, so "MUZO for Wear OS" in
+ * The watch app rides inside the phone app, so "ONEFLIX for Wear OS" in
  * Settings can put it on a watch — or update it — with no computer involved.
  *
  * Each phone variant carries the watch build of the same flavor *and* build
@@ -529,7 +558,7 @@ tasks.matching { it.name == "installDevDebug" }.configureEach { finalizedBy(veri
  * all. A SHA-256 travels with it, so the phone can tell the watch's build from
  * the one it carries even when the version numbers match.
  *
- * Costs a watch build per phone build; -PMUZO.bundleWear=false skips it
+ * Costs a watch build per phone build; -PONEFLIX.bundleWear=false skips it
  * for a quick local iteration (Settings then offers no install).
  */
 abstract class BundleWearApk : DefaultTask() {
@@ -546,7 +575,7 @@ abstract class BundleWearApk : DefaultTask() {
         out.mkdirs()
         val apk = apks.asFileTree.matching { include("*.apk") }.files.singleOrNull()
             ?: throw GradleException("Expected exactly one watch APK in ${apks.files}")
-        val target = out.resolve("MUZOWear.apk")
+        val target = out.resolve("ONEFLIXWear.apk")
         apk.copyTo(target, overwrite = true)
         val digest = MessageDigest.getInstance("SHA-256")
         target.inputStream().use { input ->
@@ -557,11 +586,11 @@ abstract class BundleWearApk : DefaultTask() {
                 digest.update(buffer, 0, read)
             }
         }
-        out.resolve("MUZOWear.sha256").writeText(digest.digest().joinToString("") { "%02x".format(it) })
+        out.resolve("ONEFLIXWear.sha256").writeText(digest.digest().joinToString("") { "%02x".format(it) })
     }
 }
 
-if (providers.gradleProperty("MUZO.bundleWear").orNull != "false" && findProject(":wearos") != null) {
+if (providers.gradleProperty("ONEFLIX.bundleWear").orNull != "false" && findProject(":wearos") != null) {
     androidComponents.onVariants { variant ->
         val flavor = variant.productFlavors.firstOrNull { it.first == "env" }?.second ?: return@onVariants
         val type = variant.buildType ?: return@onVariants

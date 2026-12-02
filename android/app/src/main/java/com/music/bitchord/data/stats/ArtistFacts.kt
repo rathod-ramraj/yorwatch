@@ -1,14 +1,14 @@
-package com.music.MUZO.data.stats
+package com.music.ONEFLIX.data.stats
 
 import android.content.Context
 import android.net.Uri
 import android.util.Log
-import com.music.MUZO.BuildConfig
-import com.music.MUZO.data.Http
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.model.SearchFilter
-import com.music.MUZO.data.model.SearchResult
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.BuildConfig
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.model.SearchFilter
+import com.music.ONEFLIX.data.model.SearchResult
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -317,9 +317,9 @@ object ArtistFacts {
         val cardAt: Long = 0L,
     )
 
-    private const val TAG = "MUZOArtists"
+    private const val TAG = "ONEFLIXArtists"
     private const val FILE_NAME = "artist_facts.json"
-    private const val USER_AGENT = "MUZO/${BuildConfig.VERSION_NAME}"
+    private const val USER_AGENT = "ONEFLIX/${BuildConfig.VERSION_NAME}"
     private const val MAX_NAME_LENGTH = 120
     private const val MAX_GENRES_PER_ARTIST = 2
     private const val MAX_ARTISTS = 4_000

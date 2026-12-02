@@ -1,15 +1,15 @@
-package com.music.MUZO.wear
+package com.music.ONEFLIX.wear
 
 import android.content.Context
 import androidx.media3.common.Player
 import androidx.media3.datasource.DataSource
 import androidx.media3.exoplayer.ExoPlayer
-import com.music.MUZO.playback.cast.NoSpeaker
-import com.music.MUZO.playback.cast.RemoteSpeaker
+import com.music.ONEFLIX.playback.cast.NoSpeaker
+import com.music.ONEFLIX.playback.cast.RemoteSpeaker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import com.music.MUZO.widget.MediaWidgetSnapshot
+import com.music.ONEFLIX.widget.MediaWidgetSnapshot
 
 /**
  * The TV app's stand-in for the phone's watch bridge

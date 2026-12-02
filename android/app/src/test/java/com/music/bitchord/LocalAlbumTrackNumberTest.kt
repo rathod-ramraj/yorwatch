@@ -1,9 +1,9 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.LocalMediaRepository
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.sortedForAlbum
-import com.music.MUZO.data.useTrackTags
+import com.music.ONEFLIX.data.LocalMediaRepository
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.sortedForAlbum
+import com.music.ONEFLIX.data.useTrackTags
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

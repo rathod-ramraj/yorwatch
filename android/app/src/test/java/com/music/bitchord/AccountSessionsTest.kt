@@ -1,9 +1,9 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.auth.GoogleAccountSession
-import com.music.MUZO.auth.YouTubeProfile
-import com.music.MUZO.auth.adjacentProfile
-import com.music.MUZO.auth.flattenedProfiles
+import com.music.ONEFLIX.auth.GoogleAccountSession
+import com.music.ONEFLIX.auth.YouTubeProfile
+import com.music.ONEFLIX.auth.adjacentProfile
+import com.music.ONEFLIX.auth.flattenedProfiles
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

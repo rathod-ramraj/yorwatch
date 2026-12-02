@@ -2,11 +2,11 @@
  * Ported from Orchard (https://github.com/SFG5453/Orchard).
  *
  * Copyright (C) 2026 SFG545 (original Orchard implementation)
- * Copyright (C) 2026 Kushagra Singh (MUZO adaptation)
+ * Copyright (C) 2026 Kushagra Singh (ONEFLIX adaptation)
  *
  * Orchard's original source is licensed under the GNU Affero General Public
  * License, version 3 or later. Per AGPLv3 section 13, this file is combined
- * here into MUZO -- a work licensed under the GNU General Public
+ * here into ONEFLIX -- a work licensed under the GNU General Public
  * License, version 3 or later -- and remains itself governed by the AGPLv3
  * as part of that combination.
  *
@@ -19,7 +19,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.music.MUZO.playback.smart
+package com.music.ONEFLIX.playback.smart
 
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
@@ -228,7 +228,7 @@ class BeatTracker(
     }
 
     companion object {
-        private const val TAG = "MUZOBeatTracker"
+        private const val TAG = "ONEFLIXBeatTracker"
         /**
          * The weights this tracker needs, named once for every build that ships them.
          *

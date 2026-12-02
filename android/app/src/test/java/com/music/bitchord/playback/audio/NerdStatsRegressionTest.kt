@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MUZO Project
+ * Copyright (C) 2026 ONEFLIX Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -8,11 +8,11 @@
  *      http://www.apache.org/licenses/LICENSE-2.0
  */
 
-package com.music.MUZO.playback.audio
+package com.music.ONEFLIX.playback.audio
 
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.TelemetryProvenance
-import com.music.MUZO.data.sources.StreamFormat
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.TelemetryProvenance
+import com.music.ONEFLIX.data.sources.StreamFormat
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull

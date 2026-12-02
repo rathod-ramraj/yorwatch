@@ -1,4 +1,4 @@
-package com.music.MUZO.auth
+package com.music.ONEFLIX.auth
 
 /**
  * Value accepted by Innertube as `context.user.onBehalfOfUser`.

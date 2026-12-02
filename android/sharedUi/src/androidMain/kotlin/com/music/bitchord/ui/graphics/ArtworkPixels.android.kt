@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.graphics
+package com.music.ONEFLIX.ui.graphics
 
 import android.graphics.Bitmap
 import androidx.compose.ui.graphics.ImageBitmap

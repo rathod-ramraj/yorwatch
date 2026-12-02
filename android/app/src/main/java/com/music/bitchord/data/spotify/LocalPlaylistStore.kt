@@ -1,8 +1,8 @@
-package com.music.MUZO.data.spotify
+package com.music.ONEFLIX.data.spotify
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.Song
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
@@ -17,7 +17,7 @@ data class LocalPlaylist(
 }
 
 object LocalPlaylistStore {
-    private const val PREF_NAME = "MUZO_local_playlists"
+    private const val PREF_NAME = "ONEFLIX_local_playlists"
     private const val KEY_PLAYLISTS = "playlists_json"
 
     private lateinit var prefs: SharedPreferences

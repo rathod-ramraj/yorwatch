@@ -1,10 +1,10 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import androidx.media3.exoplayer.ExoPlayer
-import com.music.MUZO.playback.AutoMixVisualFeed
+import com.music.ONEFLIX.playback.AutoMixVisualFeed
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 

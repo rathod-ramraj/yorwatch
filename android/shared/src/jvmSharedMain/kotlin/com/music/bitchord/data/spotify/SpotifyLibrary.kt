@@ -1,6 +1,6 @@
-package com.music.MUZO.data.spotify
+package com.music.ONEFLIX.data.spotify
 
-import com.music.MUZO.data.Http
+import com.music.ONEFLIX.data.Http
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json

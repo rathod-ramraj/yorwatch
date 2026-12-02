@@ -1,13 +1,13 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.listentogether.PartyTrack
-import com.music.MUZO.data.model.PlaybackSourceType
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.playback.QueueCoordinator
-import com.music.MUZO.playback.QueueCoordinator.asQueueEntry
-import com.music.MUZO.playback.QueueSource
-import com.music.MUZO.ui.screens.matching
+import com.music.ONEFLIX.data.listentogether.PartyTrack
+import com.music.ONEFLIX.data.model.PlaybackSourceType
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.playback.QueueCoordinator
+import com.music.ONEFLIX.playback.QueueCoordinator.asQueueEntry
+import com.music.ONEFLIX.playback.QueueSource
+import com.music.ONEFLIX.ui.screens.matching
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

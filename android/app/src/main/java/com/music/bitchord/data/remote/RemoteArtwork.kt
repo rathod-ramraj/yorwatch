@@ -1,4 +1,4 @@
-package com.music.MUZO.data.remote
+package com.music.ONEFLIX.data.remote
 
 import java.net.URLDecoder
 import java.util.Locale

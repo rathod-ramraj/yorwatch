@@ -1,19 +1,19 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
-import com.music.MUZO.data.model.PlaybackSourceType
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.playback.QueueCoordinator
-import com.music.MUZO.playback.QueueCoordinator.asQueueEntry
-import com.music.MUZO.playback.QueueShuffle
-import com.music.MUZO.playback.QueueSource
-import com.music.MUZO.playback.QueueTimeline
-import com.music.MUZO.playback.queueEntryId
-import com.music.MUZO.playback.queueTier
-import com.music.MUZO.playback.toMediaItem
-import com.music.MUZO.playback.canonicalIndex
+import com.music.ONEFLIX.data.model.PlaybackSourceType
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.playback.QueueCoordinator
+import com.music.ONEFLIX.playback.QueueCoordinator.asQueueEntry
+import com.music.ONEFLIX.playback.QueueShuffle
+import com.music.ONEFLIX.playback.QueueSource
+import com.music.ONEFLIX.playback.QueueTimeline
+import com.music.ONEFLIX.playback.queueEntryId
+import com.music.ONEFLIX.playback.queueTier
+import com.music.ONEFLIX.playback.toMediaItem
+import com.music.ONEFLIX.playback.canonicalIndex
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -730,9 +730,9 @@ class QueueCoordinatorTest {
         ) { _, method, _ ->
             if (method.name == "edit") editor else null
         } as android.content.SharedPreferences
-        val field = com.music.MUZO.data.settings.AppSettings::class.java.getDeclaredField("prefs")
+        val field = com.music.ONEFLIX.data.settings.AppSettings::class.java.getDeclaredField("prefs")
         field.isAccessible = true
-        field.set(com.music.MUZO.data.settings.AppSettings, prefs)
+        field.set(com.music.ONEFLIX.data.settings.AppSettings, prefs)
 
         QueueShuffle.setEnabled(false)
         QueueShuffle.canonicalContext = emptyList()

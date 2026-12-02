@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
-import com.music.MUZO.ui.icons.SfIcons
+import com.music.ONEFLIX.ui.icons.SfIcons
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -11,7 +11,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import com.music.MUZO.playback.audio.LosslessOutput
+import com.music.ONEFLIX.playback.audio.LosslessOutput
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Column
@@ -41,7 +41,7 @@ import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import com.music.MUZO.ui.components.IosSwitch
+import com.music.ONEFLIX.ui.components.IosSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -67,18 +67,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.R
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.permits
-import com.music.MUZO.data.smb.SmbRepository
-import com.music.MUZO.data.webdav.WebDavRepository
-import com.music.MUZO.data.settings.AudioQuality
-import com.music.MUZO.data.sources.AddonSource
-import com.music.MUZO.data.sources.SourceConfig
-import com.music.MUZO.data.sources.SourceHealth
-import com.music.MUZO.data.sources.SourceKind
-import com.music.MUZO.data.sources.SourceRegistry
-import com.music.MUZO.ui.components.AddonEditorAlert
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.permits
+import com.music.ONEFLIX.data.smb.SmbRepository
+import com.music.ONEFLIX.data.webdav.WebDavRepository
+import com.music.ONEFLIX.data.settings.AudioQuality
+import com.music.ONEFLIX.data.sources.AddonSource
+import com.music.ONEFLIX.data.sources.SourceConfig
+import com.music.ONEFLIX.data.sources.SourceHealth
+import com.music.ONEFLIX.data.sources.SourceKind
+import com.music.ONEFLIX.data.sources.SourceRegistry
+import com.music.ONEFLIX.ui.components.AddonEditorAlert
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -452,7 +452,7 @@ private fun RemoteLibrarySection(
 /**
  * The addon rows, draggable by their handles to set which is asked first.
  *
- * The mechanics are [LyricsSourcesDialog][com.music.MUZO.ui.components.LyricsSourcesDialog]'s,
+ * The mechanics are [LyricsSourcesDialog][com.music.ONEFLIX.ui.components.LyricsSourcesDialog]'s,
  * because that list solved the same problem first and its notes are worth
  * reading: the gesture keeps only how far the finger has travelled and which
  * slot it started on, and both where the row is drawn and which slot it
@@ -626,7 +626,7 @@ private fun ReorderableAddons(
  * places, as a share of the height of the row being passed.
  *
  * Deliberately more than half, for the reason spelled out in
- * [LyricsSourcesDialog][com.music.MUZO.ui.components.LyricsSourcesDialog]:
+ * [LyricsSourcesDialog][com.music.ONEFLIX.ui.components.LyricsSourcesDialog]:
  * at exactly half, a row that has just swapped lands precisely on the boundary
  * of swapping back, so the shake in any real finger flips it back and forth for
  * as long as it is held near a crossing.

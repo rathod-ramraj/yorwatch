@@ -1,8 +1,8 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.Song
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -151,10 +151,10 @@ object LastPlayed {
     ) {
         fun toSong(): Song {
             val resolvedTier = when (tier) {
-                "USER_QUEUE" -> com.music.MUZO.data.model.QueueTier.USER_QUEUE
-                "CONTEXT" -> com.music.MUZO.data.model.QueueTier.CONTEXT
-                "AUTOPLAY" -> com.music.MUZO.data.model.QueueTier.AUTOPLAY
-                else -> if (auto) com.music.MUZO.data.model.QueueTier.AUTOPLAY else com.music.MUZO.data.model.QueueTier.CONTEXT
+                "USER_QUEUE" -> com.music.ONEFLIX.data.model.QueueTier.USER_QUEUE
+                "CONTEXT" -> com.music.ONEFLIX.data.model.QueueTier.CONTEXT
+                "AUTOPLAY" -> com.music.ONEFLIX.data.model.QueueTier.AUTOPLAY
+                else -> if (auto) com.music.ONEFLIX.data.model.QueueTier.AUTOPLAY else com.music.ONEFLIX.data.model.QueueTier.CONTEXT
             }
             return Song(
                 videoId = id,
@@ -170,7 +170,7 @@ object LastPlayed {
                 radioName = radio,
                 playbackSource = source,
                 playbackSourceType = sourceType?.let {
-                    runCatching { com.music.MUZO.data.model.PlaybackSourceType.valueOf(it) }.getOrNull()
+                    runCatching { com.music.ONEFLIX.data.model.PlaybackSourceType.valueOf(it) }.getOrNull()
                 },
                 playbackSourceId = sourceId,
                 localUri = local,
@@ -202,7 +202,7 @@ object LastPlayed {
     }
 
     private const val KEEP_AHEAD = 50
-    private const val PREFS_NAME = "MUZO_last_played"
+    private const val PREFS_NAME = "ONEFLIX_last_played"
     private const val KEY_QUEUE = "queue"
     private const val KEY_INDEX = "index"
     private const val KEY_POSITION = "position"

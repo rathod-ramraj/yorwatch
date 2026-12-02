@@ -1,10 +1,10 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.innertube.InnertubeParser
-import com.music.MUZO.data.model.ArtistNameIndex
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.SearchResult
-import com.music.MUZO.data.model.ShelfItem
+import com.music.ONEFLIX.data.innertube.InnertubeParser
+import com.music.ONEFLIX.data.model.ArtistNameIndex
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.SearchResult
+import com.music.ONEFLIX.data.model.ShelfItem
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals

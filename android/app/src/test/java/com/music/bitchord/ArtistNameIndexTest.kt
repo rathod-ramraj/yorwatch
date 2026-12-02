@@ -1,8 +1,8 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.ArtistNameIndex
-import com.music.MUZO.data.model.ArtistRef
-import com.music.MUZO.data.model.completeArtistCredits
+import com.music.ONEFLIX.data.model.ArtistNameIndex
+import com.music.ONEFLIX.data.model.ArtistRef
+import com.music.ONEFLIX.data.model.completeArtistCredits
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

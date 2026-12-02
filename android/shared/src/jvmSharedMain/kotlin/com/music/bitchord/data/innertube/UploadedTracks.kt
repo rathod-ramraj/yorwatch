@@ -1,4 +1,4 @@
-package com.music.MUZO.data.innertube
+package com.music.ONEFLIX.data.innertube
 
 import java.util.concurrent.ConcurrentHashMap
 

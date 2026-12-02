@@ -1,11 +1,11 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import androidx.compose.runtime.mutableStateOf
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.lyrics.LyricWord
-import com.music.MUZO.playback.PlaybackPosition
-import com.music.MUZO.ui.player.LyricClock
-import com.music.MUZO.ui.player.LyricPlayhead
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricWord
+import com.music.ONEFLIX.playback.PlaybackPosition
+import com.music.ONEFLIX.ui.player.LyricClock
+import com.music.ONEFLIX.ui.player.LyricPlayhead
 import kotlin.math.abs
 import kotlin.random.Random
 import org.junit.Assert.assertEquals

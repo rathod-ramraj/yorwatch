@@ -1,4 +1,4 @@
-package com.music.MUZO.wear.ui
+package com.music.ONEFLIX.wear.ui
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
@@ -40,14 +40,14 @@ import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
-import com.music.MUZO.wear.R
-import com.music.MUZO.wear.data.NowPlaying
-import com.music.MUZO.wear.data.PhoneOutput
+import com.music.ONEFLIX.wear.R
+import com.music.ONEFLIX.wear.data.NowPlaying
+import com.music.ONEFLIX.wear.data.PhoneOutput
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.platform.LocalContext
-import com.music.MUZO.wear.data.PhoneLink
-import com.music.MUZO.wear.data.Queue
-import com.music.MUZO.wear.data.QueueRow
+import com.music.ONEFLIX.wear.data.PhoneLink
+import com.music.ONEFLIX.wear.data.Queue
+import com.music.ONEFLIX.wear.data.QueueRow
 
 /**
  * Up Next. Text first, thumbnails a beat later — see PhoneLink.applyQueue —

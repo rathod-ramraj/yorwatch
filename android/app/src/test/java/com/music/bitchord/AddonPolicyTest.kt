@@ -1,10 +1,10 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import android.media.AudioDeviceInfo
-import com.music.MUZO.data.sources.SourceConfig
-import com.music.MUZO.data.sources.addon.AddonManifest
-import com.music.MUZO.data.sources.addon.AddonQualityOption
-import com.music.MUZO.playback.audio.LosslessOutput
+import com.music.ONEFLIX.data.sources.SourceConfig
+import com.music.ONEFLIX.data.sources.addon.AddonManifest
+import com.music.ONEFLIX.data.sources.addon.AddonQualityOption
+import com.music.ONEFLIX.playback.audio.LosslessOutput
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

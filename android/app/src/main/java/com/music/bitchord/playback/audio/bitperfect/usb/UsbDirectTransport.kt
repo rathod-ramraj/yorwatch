@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MUZO Project
+ * Copyright (C) 2026 ONEFLIX Project
  *
  * Adapted from Mornye (https://github.com/mornyeapp/Mornye),
  * android/app/src/main/kotlin/com/zarz/mornye/UsbDirectPlayback.kt,
@@ -7,20 +7,20 @@
  *
  * SPDX-License-Identifier: LGPL-3.0-only
  */
-package com.music.MUZO.playback.audio.bitperfect.usb
+package com.music.ONEFLIX.playback.audio.bitperfect.usb
 
 import android.hardware.usb.UsbDevice
 import android.hardware.usb.UsbDeviceConnection
 import android.hardware.usb.UsbManager
-import com.music.MUZO.playback.audio.bitperfect.BitPerfectDriver
-import com.music.MUZO.playback.audio.bitperfect.BitPerfectTransport
-import com.music.MUZO.playback.audio.bitperfect.BitPerfectTransportException
+import com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectDriver
+import com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectTransport
+import com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectTransportException
 import java.nio.ByteBuffer
 
 /** JNI over `usb_transport.cpp`. Handles are opaque ids, never pointers. */
 internal object UsbDirectNative {
     init {
-        System.loadLibrary("MUZO_usb")
+        System.loadLibrary("ONEFLIX_usb")
     }
 
     /** [candidates] holds [CANDIDATE_INTS] values per candidate, in preference order. */

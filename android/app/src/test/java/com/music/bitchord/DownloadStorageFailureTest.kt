@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.download.isOutOfSpace
-import com.music.MUZO.download.storageFailureMessage
+import com.music.ONEFLIX.download.isOutOfSpace
+import com.music.ONEFLIX.download.storageFailureMessage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

@@ -1,4 +1,4 @@
-package com.music.MUZO.data.listentogether
+package com.music.ONEFLIX.data.listentogether
 
 import android.content.Intent
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,12 +13,12 @@ data class ParsedJamInvite(
     val serverUrl: String? = null,
 )
 
-/** Relays a MUZO web or scheme invite from [com.music.MUZO.MainActivity] to Compose. */
+/** Relays a ONEFLIX web or scheme invite from [com.music.ONEFLIX.MainActivity] to Compose. */
 object JamInviteLink {
 
     const val ORIGIN = "https://muzoo.pages.dev"
 
-    private const val EXTRA_CONSUMED = "MUZO.jamInviteConsumed"
+    private const val EXTRA_CONSUMED = "ONEFLIX.jamInviteConsumed"
     private const val HOST = "muzoo.pages.dev"
     private const val CUSTOM_SCHEME = "muzo"
     private const val CUSTOM_HOST = "party"
@@ -49,7 +49,7 @@ object JamInviteLink {
 
     /**
      * Parses an incoming invite:
-     * 1. MUZO://party/<CODE>?server=<SERVER>
+     * 1. ONEFLIX://party/<CODE>?server=<SERVER>
      * 2. https://muzoo.pages.dev/invite/<CODE>?server=<SERVER>
      */
     fun parseInvite(value: String?): ParsedJamInvite? {
@@ -59,7 +59,7 @@ object JamInviteLink {
         val query = uri.rawQuery
         val server = extractQueryParam(query, "server")?.let { sanitizeServerUrl(it) }
 
-        // 1. Custom scheme: MUZO://party/<CODE> or MUZO://party?code=<CODE>
+        // 1. Custom scheme: ONEFLIX://party/<CODE> or ONEFLIX://party?code=<CODE>
         if (scheme.equals(CUSTOM_SCHEME, ignoreCase = true) && host.equals(CUSTOM_HOST, ignoreCase = true)) {
             val pathPart = uri.path.orEmpty().trim('/').takeIf { it.isNotBlank() }
             val candidate = pathPart ?: extractQueryParam(query, "code") ?: return null
@@ -91,9 +91,9 @@ object JamInviteLink {
         val base = customServer?.trim()?.trimEnd('/')
         return if (!base.isNullOrBlank()) {
             val encoded = runCatching { URLEncoder.encode(base, "UTF-8") }.getOrDefault(base)
-            "MUZO://party/$normalizedCode?server=$encoded"
+            "ONEFLIX://party/$normalizedCode?server=$encoded"
         } else {
-            "MUZO://party/$normalizedCode"
+            "ONEFLIX://party/$normalizedCode"
         }
     }
 

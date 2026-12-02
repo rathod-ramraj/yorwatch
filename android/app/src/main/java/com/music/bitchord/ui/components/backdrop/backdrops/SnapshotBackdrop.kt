@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components.backdrop.backdrops
+package com.music.ONEFLIX.ui.components.backdrop.backdrops
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -23,8 +23,8 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalGraphicsContext
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntSize
-import com.music.MUZO.ui.components.backdrop.Backdrop
-import com.music.MUZO.ui.components.backdrop.internal.InverseLayerScope
+import com.music.ONEFLIX.ui.components.backdrop.Backdrop
+import com.music.ONEFLIX.ui.components.backdrop.internal.InverseLayerScope
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 

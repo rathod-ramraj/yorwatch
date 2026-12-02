@@ -1,9 +1,9 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import android.media.AudioFormat
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.sources.StreamFormat
-import com.music.MUZO.playback.AudioOutputStatus
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.sources.StreamFormat
+import com.music.ONEFLIX.playback.AudioOutputStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

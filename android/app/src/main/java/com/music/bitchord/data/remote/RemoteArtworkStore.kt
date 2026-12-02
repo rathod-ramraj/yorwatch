@@ -1,8 +1,8 @@
-package com.music.MUZO.data.remote
+package com.music.ONEFLIX.data.remote
 
 import android.content.Context
 import android.net.Uri
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.Song
 import java.io.File
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap

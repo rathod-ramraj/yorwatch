@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -52,13 +52,13 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.sharedui.resources.*
-import com.music.MUZO.ui.utils.containSheetGestures
-import com.music.MUZO.ui.components.MENU_FROST_ALPHA
-import com.music.MUZO.ui.components.MenuFrostDark
-import com.music.MUZO.ui.components.liveMenuFrost
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.sharedui.resources.*
+import com.music.ONEFLIX.ui.utils.containSheetGestures
+import com.music.ONEFLIX.ui.components.MENU_FROST_ALPHA
+import com.music.ONEFLIX.ui.components.MenuFrostDark
+import com.music.ONEFLIX.ui.components.liveMenuFrost
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
 import java.util.Locale
 import kotlin.math.roundToInt

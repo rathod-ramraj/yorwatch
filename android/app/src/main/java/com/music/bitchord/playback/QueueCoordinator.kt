@@ -1,9 +1,9 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import androidx.media3.common.Player
-import com.music.MUZO.data.listentogether.PartyTrack
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.listentogether.PartyTrack
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.data.model.Song
 
 /**
  * The tier of the queue row at [index]. The functions below take this as a

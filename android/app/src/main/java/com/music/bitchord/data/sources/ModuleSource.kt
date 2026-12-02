@@ -1,12 +1,12 @@
-package com.music.MUZO.data.sources
+package com.music.ONEFLIX.data.sources
 
 import android.util.Log
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.sources.module.ModuleManager
-import com.music.MUZO.data.sources.module.ModuleSearchResult
-import com.music.MUZO.data.sources.module.SpineModule
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.sources.module.ModuleManager
+import com.music.ONEFLIX.data.sources.module.ModuleSearchResult
+import com.music.ONEFLIX.data.sources.module.SpineModule
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
@@ -90,7 +90,7 @@ class ModuleSource(
      *    whoever hasn't spoken by then sits this track out.
      *
      * What comes back is a candidate list, not a ranking:
-     * [TrackMatcher][com.music.MUZO.data.sources.TrackMatcher] decides
+     * [TrackMatcher][com.music.ONEFLIX.data.sources.TrackMatcher] decides
      * which rows are the recording and [SourceResolver] decides which of those
      * to open. This only has to be complete enough to contain the right one.
      *
@@ -377,7 +377,7 @@ class ModuleSource(
         }
 
     internal companion object {
-        const val TAG = "MUZO"
+        const val TAG = "ONEFLIX"
 
         /**
          * Whether a module's stream URL is one no server could answer, decided
@@ -519,7 +519,7 @@ class ModuleSource(
          * files its immersive rows under `audioQuality: LOW`, which read as a
          * bitrate would rank the mix a listener switched Atmos on for below
          * every stereo row in the list. Tagging it as what it is lets the one
-         * place that decides — [SourceResolver.preferred][com.music.MUZO.data.sources.SourceResolver]
+         * place that decides — [SourceResolver.preferred][com.music.ONEFLIX.data.sources.SourceResolver]
          * — ask the listener's preference instead of a number.
          */
         const val DOLBY = "DOLBY"

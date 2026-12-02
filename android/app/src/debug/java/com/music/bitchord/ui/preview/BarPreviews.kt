@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.preview
+package com.music.ONEFLIX.ui.preview
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
@@ -24,16 +24,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.ui.components.BottomFadeScrim
-import com.music.MUZO.ui.components.BottomTab
-import com.music.MUZO.ui.components.FloatingBottomBar
-import com.music.MUZO.ui.components.FrostedTopBar
-import com.music.MUZO.ui.components.MiniPlayer
-import com.music.MUZO.ui.components.TopFadeBlur
-import com.music.MUZO.ui.components.TopBarBlur
-import com.music.MUZO.ui.icons.MUZOIcons
-import com.music.MUZO.ui.theme.MUZOTheme
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.ui.components.BottomFadeScrim
+import com.music.ONEFLIX.ui.components.BottomTab
+import com.music.ONEFLIX.ui.components.FloatingBottomBar
+import com.music.ONEFLIX.ui.components.FrostedTopBar
+import com.music.ONEFLIX.ui.components.MiniPlayer
+import com.music.ONEFLIX.ui.components.TopFadeBlur
+import com.music.ONEFLIX.ui.components.TopBarBlur
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
+import com.music.ONEFLIX.ui.theme.ONEFLIXTheme
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 
@@ -109,15 +109,15 @@ private val PreviewSong = Song(
 )
 
 private val PreviewTabs = listOf(
-    BottomTab("Play", MUZOIcons.Play),
-    BottomTab("Explore", MUZOIcons.TabExplore),
-    BottomTab("Radio", MUZOIcons.TabRadio),
-    BottomTab("Library", MUZOIcons.TabLibrary),
-    BottomTab("Search", MUZOIcons.TabSearch),
+    BottomTab("Play", ONEFLIXIcons.Play),
+    BottomTab("Explore", ONEFLIXIcons.TabExplore),
+    BottomTab("Radio", ONEFLIXIcons.TabRadio),
+    BottomTab("Library", ONEFLIXIcons.TabLibrary),
+    BottomTab("Search", ONEFLIXIcons.TabSearch),
 )
 
 /**
- * The whole chrome stack in the order [com.music.MUZO.MainActivity] draws
+ * The whole chrome stack in the order [com.music.ONEFLIX.MainActivity] draws
  * it: feed, bounded top blur, bar, bottom scrim, pill.
  */
 @Composable
@@ -180,20 +180,20 @@ private fun ChromeStack(scrolled: Boolean, withMiniPlayer: Boolean) {
 @Preview(name = "Chrome · dark", device = "id:pixel_8", showBackground = true)
 @Composable
 private fun ChromeDarkPreview() {
-    MUZOTheme(darkTheme = true) { ChromeStack(scrolled = true, withMiniPlayer = false) }
+    ONEFLIXTheme(darkTheme = true) { ChromeStack(scrolled = true, withMiniPlayer = false) }
 }
 
 @Preview(name = "Chrome · light", device = "id:pixel_8", showBackground = true)
 @Composable
 private fun ChromeLightPreview() {
-    MUZOTheme(darkTheme = false) { ChromeStack(scrolled = true, withMiniPlayer = false) }
+    ONEFLIXTheme(darkTheme = false) { ChromeStack(scrolled = true, withMiniPlayer = false) }
 }
 
 /** The taller scrim, which the mini player's arrival grows it into. */
 @Preview(name = "Chrome · mini player", device = "id:pixel_8", showBackground = true)
 @Composable
 private fun ChromeMiniPlayerPreview() {
-    MUZOTheme(darkTheme = true) { ChromeStack(scrolled = true, withMiniPlayer = true) }
+    ONEFLIXTheme(darkTheme = true) { ChromeStack(scrolled = true, withMiniPlayer = true) }
 }
 
 /**
@@ -214,7 +214,7 @@ private fun ChromeMiniPlayerPreview() {
 )
 @Composable
 private fun MiniPlayerPreview() {
-    MUZOTheme {
+    ONEFLIXTheme {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -266,7 +266,7 @@ private fun MiniPlayerPreview() {
 )
 @Composable
 private fun ScrimRampPreview() {
-    MUZOTheme {
+    ONEFLIXTheme {
         Box(Modifier.fillMaxSize()) {
             // A mid grey under it: the ramp reads as a ramp against this,
             // whereas over the theme's own background it is invisible by
@@ -291,7 +291,7 @@ private fun ScrimRampPreview() {
 @Preview(name = "Top bar · backdrops", device = "id:pixel_8", showBackground = true)
 @Composable
 private fun TopBarBackdropPreview() {
-    MUZOTheme(darkTheme = true) {
+    ONEFLIXTheme(darkTheme = true) {
         Column(
             Modifier
                 .fillMaxSize()

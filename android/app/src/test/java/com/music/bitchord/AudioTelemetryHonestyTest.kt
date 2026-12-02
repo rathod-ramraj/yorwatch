@@ -1,10 +1,10 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import android.media.AudioFormat
-import com.music.MUZO.playback.AudioOutputStatus
-import com.music.MUZO.playback.AudioRouting
-import com.music.MUZO.playback.audio.DirectAudioProbe
-import com.music.MUZO.playback.audio.TransportType
+import com.music.ONEFLIX.playback.AudioOutputStatus
+import com.music.ONEFLIX.playback.AudioRouting
+import com.music.ONEFLIX.playback.audio.DirectAudioProbe
+import com.music.ONEFLIX.playback.audio.TransportType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

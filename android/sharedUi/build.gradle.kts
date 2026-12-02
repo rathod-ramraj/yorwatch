@@ -103,7 +103,7 @@ kotlin {
 }
 
 android {
-    namespace = "com.music.MUZO.sharedui"
+    namespace = "com.music.ONEFLIX.sharedui"
     compileSdk = 36
     defaultConfig {
         minSdk = 26
@@ -112,6 +112,6 @@ android {
 
 compose.resources {
     publicResClass = true
-    packageOfResClass = "com.music.MUZO.sharedui.resources"
+    packageOfResClass = "com.music.ONEFLIX.sharedui.resources"
     generateResClass = always
 }

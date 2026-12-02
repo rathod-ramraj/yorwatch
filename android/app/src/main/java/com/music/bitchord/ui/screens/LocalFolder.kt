@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -64,34 +64,34 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import com.music.MUZO.R
-import com.music.MUZO.data.LocalGroup
-import com.music.MUZO.data.LocalGroups
-import com.music.MUZO.data.OfflinePlaylists
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.CARD_ART_PX
-import com.music.MUZO.data.model.ROW_ART_PX
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.artworkAt
-import com.music.MUZO.data.model.playingRowMatcher
-import com.music.MUZO.data.settings.LibraryViewType
-import com.music.MUZO.data.settings.LocalMusicSort
-import com.music.MUZO.download.DownloadState
-import com.music.MUZO.download.DownloadedCollection
-import com.music.MUZO.download.Downloads
-import com.music.MUZO.ui.components.CoverPlaceholder
-import com.music.MUZO.ui.components.ExplicitSongTitle
-import com.music.MUZO.ui.components.LIBRARY_GRID_SPACING
-import com.music.MUZO.ui.components.MessageState
-import com.music.MUZO.ui.components.PAGE_GUTTER
-import com.music.MUZO.ui.components.ROW_DIVIDER_INSET
-import com.music.MUZO.ui.components.SearchPlayingBars
-import com.music.MUZO.ui.components.SongRow
-import com.music.MUZO.ui.components.longPressMenuClickable
-import com.music.MUZO.ui.components.rememberRemoteArtworkUrl
-import com.music.MUZO.ui.components.thumbnailBorder
-import com.music.MUZO.ui.icons.MUZOIcons
-import com.music.MUZO.ui.theme.ArtworkPalette
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.LocalGroup
+import com.music.ONEFLIX.data.LocalGroups
+import com.music.ONEFLIX.data.OfflinePlaylists
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.CARD_ART_PX
+import com.music.ONEFLIX.data.model.ROW_ART_PX
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.artworkAt
+import com.music.ONEFLIX.data.model.playingRowMatcher
+import com.music.ONEFLIX.data.settings.LibraryViewType
+import com.music.ONEFLIX.data.settings.LocalMusicSort
+import com.music.ONEFLIX.download.DownloadState
+import com.music.ONEFLIX.download.DownloadedCollection
+import com.music.ONEFLIX.download.Downloads
+import com.music.ONEFLIX.ui.components.CoverPlaceholder
+import com.music.ONEFLIX.ui.components.ExplicitSongTitle
+import com.music.ONEFLIX.ui.components.LIBRARY_GRID_SPACING
+import com.music.ONEFLIX.ui.components.MessageState
+import com.music.ONEFLIX.ui.components.PAGE_GUTTER
+import com.music.ONEFLIX.ui.components.ROW_DIVIDER_INSET
+import com.music.ONEFLIX.ui.components.SearchPlayingBars
+import com.music.ONEFLIX.ui.components.SongRow
+import com.music.ONEFLIX.ui.components.longPressMenuClickable
+import com.music.ONEFLIX.ui.components.rememberRemoteArtworkUrl
+import com.music.ONEFLIX.ui.components.thumbnailBorder
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
+import com.music.ONEFLIX.ui.theme.ArtworkPalette
 
 /**
  * What a device folder — Downloads, Local Music, the song cache, a file
@@ -142,7 +142,7 @@ class LocalFolder(
     val tabs: List<LocalFolderTab> = LocalFolderTab.BASIC,
     /**
      * Local Music only: the offline player's own playlists, Liked first, as
-     * the Playlists tab lists them — see [com.music.MUZO.data.OfflinePlaylists].
+     * the Playlists tab lists them — see [com.music.ONEFLIX.data.OfflinePlaylists].
      */
     val playlists: List<LocalGroup> = emptyList(),
     /** Puts "New playlist" at the head of the Playlists tab. */
@@ -432,7 +432,7 @@ private fun NewPlaylistRow(palette: ArtworkPalette, onClick: () -> Unit) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                MUZOIcons.Plus,
+                ONEFLIXIcons.Plus,
                 contentDescription = null,
                 tint = palette.accent,
                 modifier = Modifier.size(22.dp),
@@ -794,7 +794,7 @@ private fun GroupLabels(title: String, subtitle: String, palette: ArtworkPalette
 @Composable
 private fun TrailingGlyph(selected: Boolean, palette: ArtworkPalette) {
     Icon(
-        imageVector = if (selected) Icons.Rounded.CheckCircle else MUZOIcons.ChevronRight,
+        imageVector = if (selected) Icons.Rounded.CheckCircle else ONEFLIXIcons.ChevronRight,
         contentDescription = if (selected) stringResource(R.string.selected) else null,
         tint = if (selected) MaterialTheme.colorScheme.primary else palette.onBackgroundVariant,
         modifier = Modifier.size(if (selected) 22.dp else 16.dp),

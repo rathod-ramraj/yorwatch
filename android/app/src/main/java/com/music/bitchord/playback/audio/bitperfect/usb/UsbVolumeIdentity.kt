@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MUZO Project
+ * Copyright (C) 2026 ONEFLIX Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -7,7 +7,7 @@
  *
  *      http://www.apache.org/licenses/LICENSE-2.0
  */
-package com.music.MUZO.playback.audio.bitperfect.usb
+package com.music.ONEFLIX.playback.audio.bitperfect.usb
 
 /**
  * A DAC's stable persisted-volume identity. Only a non-blank serial number is

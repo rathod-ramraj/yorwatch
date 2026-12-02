@@ -1,7 +1,7 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.os.SystemClock
-import com.music.MUZO.data.sources.SourceStream
+import com.music.ONEFLIX.data.sources.SourceStream
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -31,7 +31,7 @@ import java.util.concurrent.ConcurrentHashMap
  *
  * Two sources cannot share one cache entry, and [AudioCache]'s key factory
  * cannot tell them apart: it runs *before* the resolve, off the
- * `MUZO://watch?v=…` URI, and at that point which server will answer is
+ * `ONEFLIX://watch?v=…` URI, and at that point which server will answer is
  * not yet known. So the fix goes the other way round — the entry does not
  * learn who is filling it, the resolver is held to whoever filled it first.
  *
@@ -149,7 +149,7 @@ object StreamChoice {
      * same margin it won it the first time, and resolves straight back to the
      * URL that just failed. Three attempts of that is a track that never plays
      * at all, while a working YouTube URL sits in
-     * [StreamResolver][com.music.MUZO.data.innertube.StreamResolver]'s cache
+     * [StreamResolver][com.music.ONEFLIX.data.innertube.StreamResolver]'s cache
      * unused.
      *
      * ### Why this expires

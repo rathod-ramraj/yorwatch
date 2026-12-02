@@ -1,6 +1,6 @@
-package com.music.MUZO.download
+package com.music.ONEFLIX.download
 
-import com.music.MUZO.data.lyrics.WORD_LYRICS_FIELD
+import com.music.ONEFLIX.data.lyrics.WORD_LYRICS_FIELD
 
 /**
  * Appends Matroska `Tags` and `Attachments` elements — title, artist, album,

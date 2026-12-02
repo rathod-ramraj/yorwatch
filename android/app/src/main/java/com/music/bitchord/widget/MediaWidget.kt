@@ -1,4 +1,4 @@
-package com.music.MUZO.widget
+package com.music.ONEFLIX.widget
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -12,9 +12,9 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
-import com.music.MUZO.MainActivity
-import com.music.MUZO.R
-import com.music.MUZO.playback.PlayerDeepLink
+import com.music.ONEFLIX.MainActivity
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.playback.PlayerDeepLink
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -121,7 +121,7 @@ abstract class MediaWidget : AppWidgetProvider() {
          * Redraws every placed widget of any kind, the 4×1 included.
          *
          * Called by
-         * [PlaybackService][com.music.MUZO.playback.PlaybackService] whenever
+         * [PlaybackService][com.music.ONEFLIX.playback.PlaybackService] whenever
          * what the widget shows has changed — which is on every play, pause and
          * track change, so it does nothing on the calling thread beyond handing
          * off. Even asking the system which widgets exist is a binder round trip,

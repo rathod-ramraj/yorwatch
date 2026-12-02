@@ -1,4 +1,4 @@
-package com.music.MUZO.data.canvas
+package com.music.ONEFLIX.data.canvas
 
 import android.graphics.Bitmap
 import coil3.size.Size

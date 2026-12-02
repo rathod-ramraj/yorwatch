@@ -1,4 +1,4 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
 import android.Manifest
 import android.content.ContentUris
@@ -11,12 +11,12 @@ import android.os.Build
 import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.provider.OpenableColumns
-import com.music.MUZO.data.DebugLog as Log
+import com.music.ONEFLIX.data.DebugLog as Log
 import androidx.core.content.ContextCompat
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.download.DownloadStore
-import com.music.MUZO.download.Downloads
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.download.DownloadStore
+import com.music.ONEFLIX.download.Downloads
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -24,7 +24,7 @@ import java.util.Locale
 
 object LocalMediaRepository {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
     private const val MIN_LOCAL_MUSIC_DURATION_MS = 30_000L
 
     // `mp4` only ever reaches this list as an audio row — MediaStore files a
@@ -64,7 +64,7 @@ object LocalMediaRepository {
     }
 
     /**
-     * Retrieves all songs in the `Music/MUZO` directory, combining app downloads
+     * Retrieves all songs in the `Music/ONEFLIX` directory, combining app downloads
      * with any local audio files present in that folder.
      *
      * The download record is the better source for a title and a credit — it
@@ -151,7 +151,7 @@ object LocalMediaRepository {
                     }
                 }
             }
-        }.onFailure { Log.w(TAG, "Failed scanning Music/MUZO directory: ${it.message}") }
+        }.onFailure { Log.w(TAG, "Failed scanning Music/ONEFLIX directory: ${it.message}") }
 
         val filled = appDownloads.map { song ->
             val uri = song.localUri ?: return@map song
@@ -200,7 +200,7 @@ object LocalMediaRepository {
 
         val songs = mutableListOf<Song>()
         // This scan runs over every audio file on the device, which includes
-        // whatever this app has downloaded into Music/MUZO alongside
+        // whatever this app has downloaded into Music/ONEFLIX alongside
         // everything else — but by content URI, the only thing MediaStore
         // offers here, that download is indistinguishable from a file the
         // user copied on by hand. Reversing [Downloads.saved] hands a

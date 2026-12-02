@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,15 +34,15 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.sharedui.resources.Res
-import com.music.MUZO.sharedui.resources.cancel
-import com.music.MUZO.sharedui.resources.lyrics_share_pick_limit
-import com.music.MUZO.sharedui.resources.share
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.Haptics
-import com.music.MUZO.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.sharedui.resources.Res
+import com.music.ONEFLIX.sharedui.resources.cancel
+import com.music.ONEFLIX.sharedui.resources.lyrics_share_pick_limit
+import com.music.ONEFLIX.sharedui.resources.share
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.Haptics
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import org.jetbrains.compose.resources.stringResource
 
 /**

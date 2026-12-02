@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 MUZO Project
+ * Copyright (C) 2026 ONEFLIX Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -7,17 +7,17 @@
  *
  *      http://www.apache.org/licenses/LICENSE-2.0
  */
-package com.music.MUZO.playback.audio.bitperfect
+package com.music.ONEFLIX.playback.audio.bitperfect
 
 import android.content.Context
 import android.media.AudioManager
 import android.os.Build
 import android.util.Log
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.BitPerfectMode
-import com.music.MUZO.playback.audio.bitperfect.usb.UsbDirectDevices
-import com.music.MUZO.playback.audio.bitperfect.usb.UsbDirectTransport
-import com.music.MUZO.playback.audio.bitperfect.usb.UsbVolume
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.BitPerfectMode
+import com.music.ONEFLIX.playback.audio.bitperfect.usb.UsbDirectDevices
+import com.music.ONEFLIX.playback.audio.bitperfect.usb.UsbDirectTransport
+import com.music.ONEFLIX.playback.audio.bitperfect.usb.UsbVolume
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -174,7 +174,7 @@ internal object BitPerfectOutput {
     private val _hardwareVolume = MutableStateFlow<UsbVolume.Snapshot?>(null)
     val hardwareVolume: StateFlow<UsbVolume.Snapshot?> = _hardwareVolume.asStateFlow()
     private val pendingVolume = AtomicReference<Double?>(null)
-    private val volumeExecutor = Executors.newSingleThreadExecutor { Thread(it, "MUZO-USB-volume") }
+    private val volumeExecutor = Executors.newSingleThreadExecutor { Thread(it, "ONEFLIX-USB-volume") }
 
     init {
         // A detached DAC stops its stream at once rather than at the next write.

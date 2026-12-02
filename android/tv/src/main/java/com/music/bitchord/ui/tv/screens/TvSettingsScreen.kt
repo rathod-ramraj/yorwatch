@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.screens
+package com.music.ONEFLIX.ui.tv.screens
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -26,34 +26,34 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.music.MUZO.BuildConfig
-import com.music.MUZO.data.AppUpdateChecker
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.TvSettings
-import com.music.MUZO.ui.MainViewModel
-import com.music.MUZO.ui.tv.TvAppMark
-import com.music.MUZO.ui.tv.audio.TvSpatialAudioEngine
-import com.music.MUZO.ui.tv.components.TvChromePinned
-import com.music.MUZO.ui.tv.components.TvListHeader
-import com.music.MUZO.ui.tv.components.TvListRow
-import com.music.MUZO.ui.tv.dialogs.TvAboutDialog
-import com.music.MUZO.ui.tv.dialogs.TvEqualizerDialog
-import com.music.MUZO.ui.tv.dialogs.TvLyricsSourcesDialog
-import com.music.MUZO.ui.tv.dialogs.TvRefreshRateDialog
-import com.music.MUZO.ui.tv.dialogs.TvScrobbleDialog
-import com.music.MUZO.data.settings.TvPlayerStyle
-import com.music.MUZO.ui.tv.dialogs.TvThemeDialog
-import com.music.MUZO.ui.tv.dialogs.TvUpdateDialog
-import com.music.MUZO.ui.tv.display.TvRefreshRateController
-import com.music.MUZO.ui.tv.personalization.AppThemeOption
-import com.music.MUZO.ui.tv.theme.TvDimensions
-import com.music.MUZO.ui.tv.theme.TvGlass
-import com.music.MUZO.ui.tv.theme.TvType
+import com.music.ONEFLIX.BuildConfig
+import com.music.ONEFLIX.data.AppUpdateChecker
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.TvSettings
+import com.music.ONEFLIX.ui.MainViewModel
+import com.music.ONEFLIX.ui.tv.TvAppMark
+import com.music.ONEFLIX.ui.tv.audio.TvSpatialAudioEngine
+import com.music.ONEFLIX.ui.tv.components.TvChromePinned
+import com.music.ONEFLIX.ui.tv.components.TvListHeader
+import com.music.ONEFLIX.ui.tv.components.TvListRow
+import com.music.ONEFLIX.ui.tv.dialogs.TvAboutDialog
+import com.music.ONEFLIX.ui.tv.dialogs.TvEqualizerDialog
+import com.music.ONEFLIX.ui.tv.dialogs.TvLyricsSourcesDialog
+import com.music.ONEFLIX.ui.tv.dialogs.TvRefreshRateDialog
+import com.music.ONEFLIX.ui.tv.dialogs.TvScrobbleDialog
+import com.music.ONEFLIX.data.settings.TvPlayerStyle
+import com.music.ONEFLIX.ui.tv.dialogs.TvThemeDialog
+import com.music.ONEFLIX.ui.tv.dialogs.TvUpdateDialog
+import com.music.ONEFLIX.ui.tv.display.TvRefreshRateController
+import com.music.ONEFLIX.ui.tv.personalization.AppThemeOption
+import com.music.ONEFLIX.ui.tv.theme.TvDimensions
+import com.music.ONEFLIX.ui.tv.theme.TvGlass
+import com.music.ONEFLIX.ui.tv.theme.TvType
 
 // Discord Rich Presence is hidden on TV for now; TvDiscordDialog is kept for when it returns.
 private enum class SettingsSheet { Theme, RefreshRate, Equalizer, Scrobbling, LyricsSources, Update, About }
 
-private const val DefaultBlurb = "Playback, sound and display preferences for MUZO on this TV."
+private const val DefaultBlurb = "Playback, sound and display preferences for ONEFLIX on this TV."
 
 /**
  * Settings, as tvOS lays it out: the app on the left with a plain description of
@@ -72,7 +72,7 @@ fun TvSettingsScreen(
     val account by viewModel.account.collectAsState()
 
     val automix by AppSettings.smartFadeEnabled.collectAsState()
-    val automixModels by com.music.MUZO.playback.smart.AutomixModels.state.collectAsState()
+    val automixModels by com.music.ONEFLIX.playback.smart.AutomixModels.state.collectAsState()
     val crossfade by AppSettings.crossfadeSeconds.collectAsState()
     val autoplay by AppSettings.autoplay.collectAsState()
     val skipSilence by AppSettings.skipSilence.collectAsState()
@@ -149,9 +149,9 @@ fun TvSettingsScreen(
                     title = "Automix",
                     // Its models are fetched on first use; until then songs crossfade normally.
                     value = when (val models = automixModels) {
-                        is com.music.MUZO.playback.smart.AutomixModels.State.Downloading ->
+                        is com.music.ONEFLIX.playback.smart.AutomixModels.State.Downloading ->
                             if (automix) "Downloading ${(models.fraction * 100).toInt()}%" else onOff(false)
-                        com.music.MUZO.playback.smart.AutomixModels.State.Failed ->
+                        com.music.ONEFLIX.playback.smart.AutomixModels.State.Failed ->
                             if (automix) "Download failed" else onOff(false)
                         else -> onOff(automix)
                     },
@@ -277,7 +277,7 @@ fun TvSettingsScreen(
                 TvListRow(
                     title = "Appearance",
                     value = AppThemeOption.fromId(themeId).title,
-                    onFocused = { blurb = "The background behind MUZO's pages." },
+                    onFocused = { blurb = "The background behind ONEFLIX's pages." },
                     onClick = { sheet = SettingsSheet.Theme },
                 )
             }
@@ -344,7 +344,7 @@ fun TvSettingsScreen(
                     TvListRow(
                         title = "Software Update",
                         value = "${update?.version.orEmpty()} Available",
-                        onFocused = { blurb = "Download and install the new version of MUZO for TV." },
+                        onFocused = { blurb = "Download and install the new version of ONEFLIX for TV." },
                         onClick = { sheet = SettingsSheet.Update },
                     )
                 }

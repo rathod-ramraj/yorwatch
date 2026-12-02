@@ -1,4 +1,4 @@
-package com.music.MUZO.data.settings
+package com.music.ONEFLIX.data.settings
 
 /**
  * Stable persisted ordering for a Library "Show all" grid — playlists or

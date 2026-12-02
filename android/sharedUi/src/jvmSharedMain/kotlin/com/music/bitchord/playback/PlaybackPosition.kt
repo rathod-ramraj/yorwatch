@@ -1,4 +1,4 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue

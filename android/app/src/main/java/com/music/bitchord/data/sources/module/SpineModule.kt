@@ -1,4 +1,4 @@
-package com.music.MUZO.data.sources.module
+package com.music.ONEFLIX.data.sources.module
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

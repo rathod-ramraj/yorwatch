@@ -1,6 +1,6 @@
-package com.music.MUZO.data.webdav
+package com.music.ONEFLIX.data.webdav
 
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.Song
 import java.util.Locale
 
 /**
@@ -93,7 +93,7 @@ object WebDavConfig {
         val decoded = runCatching {
             java.net.URLDecoder.decode(fileUrl.substringAfterLast('/'), "UTF-8")
         }.getOrDefault(fileUrl.substringAfterLast('/'))
-        return com.music.MUZO.data.remote.RemoteSong.build(
+        return com.music.ONEFLIX.data.remote.RemoteSong.build(
             videoId = idFor(fileUrl),
             streamUrl = fileUrl,
             fileName = decoded,

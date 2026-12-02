@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.background
@@ -41,9 +41,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.R
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.sources.addon.AddonAuth
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.sources.addon.AddonAuth
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
@@ -81,9 +81,9 @@ val SUPPORTED_LANGUAGES = listOf(
 )
 
 fun languageDisplayNameRes(languageTag: String): Int {
-    val norm = com.music.MUZO.data.LocaleTags.normalizeAppTag(languageTag)
+    val norm = com.music.ONEFLIX.data.LocaleTags.normalizeAppTag(languageTag)
     return SUPPORTED_LANGUAGES.firstOrNull {
-        com.music.MUZO.data.LocaleTags.normalizeAppTag(it.tag) == norm
+        com.music.ONEFLIX.data.LocaleTags.normalizeAppTag(it.tag) == norm
     }?.nameRes ?: R.string.english
 }
 
@@ -124,7 +124,7 @@ fun AppLanguageDialog(
 
     val shape = RoundedCornerShape(ALERT_CORNER)
     // Full script tag (zh-Hant / zh-Hans preserved); legacy bare "zh" reads as Simplified.
-    val currentLanguage = com.music.MUZO.data.LocaleTags.normalizeAppTag(
+    val currentLanguage = com.music.ONEFLIX.data.LocaleTags.normalizeAppTag(
         AppCompatDelegate.getApplicationLocales().get(0)?.toLanguageTag()
             ?: Locale.getDefault().toLanguageTag(),
     )
@@ -207,7 +207,7 @@ fun AppLanguageDialog(
                     AlertRule()
                     LanguageRow(
                         language = language,
-                        selected = com.music.MUZO.data.LocaleTags.normalizeAppTag(language.tag) == currentLanguage,
+                        selected = com.music.ONEFLIX.data.LocaleTags.normalizeAppTag(language.tag) == currentLanguage,
                         onClick = {
                             AppCompatDelegate.setApplicationLocales(
                                 LocaleListCompat.forLanguageTags(language.tag),

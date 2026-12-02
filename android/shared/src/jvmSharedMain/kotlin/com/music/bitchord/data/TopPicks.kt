@@ -1,21 +1,21 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.model.ArtistPage
-import com.music.MUZO.data.model.ArtistRef
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.TopPick
-import com.music.MUZO.data.model.TopPickKind
-import com.music.MUZO.data.model.TopPickMood
-import com.music.MUZO.data.model.WatchTarget
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.model.ArtistPage
+import com.music.ONEFLIX.data.model.ArtistRef
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.TopPick
+import com.music.ONEFLIX.data.model.TopPickKind
+import com.music.ONEFLIX.data.model.TopPickMood
+import com.music.ONEFLIX.data.model.WatchTarget
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import com.music.MUZO.data.model.normalizedArtistName
+import com.music.ONEFLIX.data.model.normalizedArtistName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.time.LocalDateTime
@@ -42,7 +42,7 @@ import kotlin.random.Random
  */
 object TopPicks {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
 
     /** How many artists get a page fetched — and so a card. */
     private const val ARTISTS = 3

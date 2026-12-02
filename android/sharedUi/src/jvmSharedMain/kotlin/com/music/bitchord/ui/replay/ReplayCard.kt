@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.replay
+package com.music.ONEFLIX.ui.replay
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -35,11 +35,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
-import com.music.MUZO.sharedui.resources.*
+import com.music.ONEFLIX.sharedui.resources.*
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
-import com.music.MUZO.ui.player.MeshGradientBackground
-import com.music.MUZO.ui.player.rememberArtworkColors
+import com.music.ONEFLIX.ui.player.MeshGradientBackground
+import com.music.ONEFLIX.ui.player.rememberArtworkColors
 import java.util.Locale
 
 /**

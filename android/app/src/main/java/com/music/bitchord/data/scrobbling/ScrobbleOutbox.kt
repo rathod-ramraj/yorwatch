@@ -1,4 +1,4 @@
-package com.music.MUZO.data.scrobbling
+package com.music.ONEFLIX.data.scrobbling
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.Serializable

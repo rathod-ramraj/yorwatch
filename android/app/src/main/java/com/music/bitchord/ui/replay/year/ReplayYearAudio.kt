@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.replay.year
+package com.music.ONEFLIX.ui.replay.year
 
 import android.content.Context
 import android.net.Uri
@@ -11,8 +11,8 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.source.MediaSource
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.playback.AudioCache
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.playback.AudioCache
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

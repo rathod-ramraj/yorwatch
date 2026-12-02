@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.audio.bitperfect
+package com.music.ONEFLIX.playback.audio.bitperfect
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

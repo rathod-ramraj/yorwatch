@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.replay.year
+package com.music.ONEFLIX.ui.replay.year
 
-import com.music.MUZO.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricLine
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject

@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.sources.addon.cleartextAddonRefusal
-import com.music.MUZO.data.webdav.WebDavConfig
+import com.music.ONEFLIX.data.sources.addon.cleartextAddonRefusal
+import com.music.ONEFLIX.data.webdav.WebDavConfig
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test

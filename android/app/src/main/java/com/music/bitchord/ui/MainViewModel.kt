@@ -1,26 +1,26 @@
-package com.music.MUZO.ui
+package com.music.ONEFLIX.ui
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.music.MUZO.R
-import com.music.MUZO.auth.AuthStore
-import com.music.MUZO.auth.SignedIn
-import com.music.MUZO.auth.GoogleAccountSession
-import com.music.MUZO.auth.YouTubeProfile
-import com.music.MUZO.auth.profileId
-import com.music.MUZO.auth.sessionId
-import com.music.MUZO.auth.adjacentProfile
-import com.music.MUZO.data.AppUpdateChecker
-import com.music.MUZO.data.LocalMediaRepository
-import com.music.MUZO.data.LikeState
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.TopPicks
-import com.music.MUZO.data.AppleArtistPhotos
-import com.music.MUZO.data.model.ArtistRef
-import com.music.MUZO.data.model.TopPick
-import com.music.MUZO.data.stats.ListeningStats
-import com.music.MUZO.data.stats.ReplayPeriod
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.auth.AuthStore
+import com.music.ONEFLIX.auth.SignedIn
+import com.music.ONEFLIX.auth.GoogleAccountSession
+import com.music.ONEFLIX.auth.YouTubeProfile
+import com.music.ONEFLIX.auth.profileId
+import com.music.ONEFLIX.auth.sessionId
+import com.music.ONEFLIX.auth.adjacentProfile
+import com.music.ONEFLIX.data.AppUpdateChecker
+import com.music.ONEFLIX.data.LocalMediaRepository
+import com.music.ONEFLIX.data.LikeState
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.TopPicks
+import com.music.ONEFLIX.data.AppleArtistPhotos
+import com.music.ONEFLIX.data.model.ArtistRef
+import com.music.ONEFLIX.data.model.TopPick
+import com.music.ONEFLIX.data.stats.ListeningStats
+import com.music.ONEFLIX.data.stats.ReplayPeriod
 import android.util.Log
 import java.io.File
 import java.time.LocalDate
@@ -28,49 +28,49 @@ import java.time.LocalDateTime
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.first
 import kotlin.coroutines.cancellation.CancellationException
-import com.music.MUZO.data.model.SPOTIFY_MISSING_PREFIX
-import com.music.MUZO.data.model.SPOTIFY_PENDING_PREFIX
-import com.music.MUZO.data.spotify.SPOTIFY_PAGE_PREFIX
-import com.music.MUZO.data.spotify.SpotifyImporter
-import com.music.MUZO.data.spotify.SpotifyLibrary
-import com.music.MUZO.data.spotify.SpotifyTrack
-import com.music.MUZO.data.lyrics.EmbeddedLyrics
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.lyrics.LyricsRepository
-import com.music.MUZO.data.lyrics.LyricsSource
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.ui.navigation.AppNavigator
-import com.music.MUZO.data.innertube.Innertube
-import com.music.MUZO.data.innertube.PlaybackTracker
-import com.music.MUZO.data.innertube.StreamResolver
-import com.music.MUZO.auth.CapturedSession
-import com.music.MUZO.auth.WebSessionMode
-import com.music.MUZO.auth.BrowserSession
-import com.music.MUZO.data.model.Account
-import com.music.MUZO.data.model.AccountChannel
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.DetailPage
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.withoutRepeatsOf
-import com.music.MUZO.data.model.LibraryPage
-import com.music.MUZO.data.model.LibraryState
-import com.music.MUZO.data.model.LikeStatus
-import com.music.MUZO.data.model.MoodGenre
-import com.music.MUZO.data.model.MoodGenreSection
-import com.music.MUZO.data.model.PlaylistPrivacy
-import com.music.MUZO.data.model.SearchFilter
-import com.music.MUZO.data.model.SearchResult
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.model.KeyedMix
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.SongMenu
-import com.music.MUZO.data.model.SubscriptionState
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.data.model.UserPlaylist
-import com.music.MUZO.data.model.SearchHistoryEntity
-import com.music.MUZO.data.model.EntityType
-import com.music.MUZO.data.settings.SearchHistory
-import com.music.MUZO.download.Downloads
+import com.music.ONEFLIX.data.model.SPOTIFY_MISSING_PREFIX
+import com.music.ONEFLIX.data.model.SPOTIFY_PENDING_PREFIX
+import com.music.ONEFLIX.data.spotify.SPOTIFY_PAGE_PREFIX
+import com.music.ONEFLIX.data.spotify.SpotifyImporter
+import com.music.ONEFLIX.data.spotify.SpotifyLibrary
+import com.music.ONEFLIX.data.spotify.SpotifyTrack
+import com.music.ONEFLIX.data.lyrics.EmbeddedLyrics
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricsRepository
+import com.music.ONEFLIX.data.lyrics.LyricsSource
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.ui.navigation.AppNavigator
+import com.music.ONEFLIX.data.innertube.Innertube
+import com.music.ONEFLIX.data.innertube.PlaybackTracker
+import com.music.ONEFLIX.data.innertube.StreamResolver
+import com.music.ONEFLIX.auth.CapturedSession
+import com.music.ONEFLIX.auth.WebSessionMode
+import com.music.ONEFLIX.auth.BrowserSession
+import com.music.ONEFLIX.data.model.Account
+import com.music.ONEFLIX.data.model.AccountChannel
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.DetailPage
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.withoutRepeatsOf
+import com.music.ONEFLIX.data.model.LibraryPage
+import com.music.ONEFLIX.data.model.LibraryState
+import com.music.ONEFLIX.data.model.LikeStatus
+import com.music.ONEFLIX.data.model.MoodGenre
+import com.music.ONEFLIX.data.model.MoodGenreSection
+import com.music.ONEFLIX.data.model.PlaylistPrivacy
+import com.music.ONEFLIX.data.model.SearchFilter
+import com.music.ONEFLIX.data.model.SearchResult
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.model.KeyedMix
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.SongMenu
+import com.music.ONEFLIX.data.model.SubscriptionState
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.data.model.UserPlaylist
+import com.music.ONEFLIX.data.model.SearchHistoryEntity
+import com.music.ONEFLIX.data.model.EntityType
+import com.music.ONEFLIX.data.settings.SearchHistory
+import com.music.ONEFLIX.download.Downloads
 import android.util.LruCache
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -98,21 +98,21 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import com.music.MUZO.data.sources.AddonSource
-import com.music.MUZO.data.sources.SourceKind
-import com.music.MUZO.data.sources.SourceRegistry
-import com.music.MUZO.data.sources.SourceResolver
-import com.music.MUZO.data.sources.TrackMatcher
-import com.music.MUZO.playback.AudioCache
-import com.music.MUZO.playback.BoundedContextRequests
-import com.music.MUZO.playback.DirectSourceGate
-import com.music.MUZO.playback.contextEntryKey
-import com.music.MUZO.playback.StreamChoice
-import com.music.MUZO.ui.screens.CACHE_FOLDER_BROWSE_ID
-import com.music.MUZO.data.LocalGroup
-import com.music.MUZO.data.LocalGroups
-import com.music.MUZO.data.OfflinePlaylists
-import com.music.MUZO.data.matchesSearch
+import com.music.ONEFLIX.data.sources.AddonSource
+import com.music.ONEFLIX.data.sources.SourceKind
+import com.music.ONEFLIX.data.sources.SourceRegistry
+import com.music.ONEFLIX.data.sources.SourceResolver
+import com.music.ONEFLIX.data.sources.TrackMatcher
+import com.music.ONEFLIX.playback.AudioCache
+import com.music.ONEFLIX.playback.BoundedContextRequests
+import com.music.ONEFLIX.playback.DirectSourceGate
+import com.music.ONEFLIX.playback.contextEntryKey
+import com.music.ONEFLIX.playback.StreamChoice
+import com.music.ONEFLIX.ui.screens.CACHE_FOLDER_BROWSE_ID
+import com.music.ONEFLIX.data.LocalGroup
+import com.music.ONEFLIX.data.LocalGroups
+import com.music.ONEFLIX.data.OfflinePlaylists
+import com.music.ONEFLIX.data.matchesSearch
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
@@ -1271,12 +1271,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         onResult?.invoke(created.browseId, created.title, false)
                     },
                     onFailure = {
-                        val local = com.music.MUZO.data.spotify.LocalPlaylistStore.savePlaylist(name, songs)
+                        val local = com.music.ONEFLIX.data.spotify.LocalPlaylistStore.savePlaylist(name, songs)
                         onResult?.invoke(local.browseId, local.title, true)
                     },
                 )
             } else {
-                val local = com.music.MUZO.data.spotify.LocalPlaylistStore.savePlaylist(name, songs)
+                val local = com.music.ONEFLIX.data.spotify.LocalPlaylistStore.savePlaylist(name, songs)
                 onResult?.invoke(local.browseId, local.title, true)
             }
         }
@@ -1510,7 +1510,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     /**
      * Which playlists in this account's library the account actually made, by
      * browse id — see
-     * [com.music.MUZO.data.innertube.InnertubeParser.parsePlaylistOwned].
+     * [com.music.ONEFLIX.data.innertube.InnertubeParser.parsePlaylistOwned].
      * An id absent from the map is one nothing has asked about yet, which is not
      * the same as a no.
      *
@@ -1622,7 +1622,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
         viewModelScope.launch {
             AppSettings.webdavUrl.drop(1).collect {
-                reloadRemoteDetail(com.music.MUZO.data.webdav.WebDavConfig.BROWSE_ID)
+                reloadRemoteDetail(com.music.ONEFLIX.data.webdav.WebDavConfig.BROWSE_ID)
             }
         }
         viewModelScope.launch {
@@ -1635,7 +1635,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             ) { fields -> fields.toList() }
                 .drop(1)
                 .debounce(300)
-                .collect { reloadRemoteDetail(com.music.MUZO.data.smb.SmbConfig.BROWSE_ID) }
+                .collect { reloadRemoteDetail(com.music.ONEFLIX.data.smb.SmbConfig.BROWSE_ID) }
         }
         viewModelScope.launch {
             // A leftover APK only means "Install Now" for the session that
@@ -1990,7 +1990,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            Log.w("MUZO", "topPicks failed: ${e.message}")
+            Log.w("ONEFLIX", "topPicks failed: ${e.message}")
             null
         }
     }
@@ -2168,7 +2168,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 onSuccess()
             }.onFailure {
                 // Keep the existing history list untouched — do NOT replace it with an error
-                Log.w("MUZO", "removeFromHistory failed: ${it.message}")
+                Log.w("ONEFLIX", "removeFromHistory failed: ${it.message}")
                 onFailure(it)
             }
         }
@@ -2846,21 +2846,21 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     )
 
     private fun remoteLibrary(browseId: String): RemoteLibrary? = when (browseId) {
-        com.music.MUZO.data.webdav.WebDavConfig.BROWSE_ID ->
+        com.music.ONEFLIX.data.webdav.WebDavConfig.BROWSE_ID ->
             RemoteLibrary(
                 R.string.webdav_empty,
-                com.music.MUZO.data.webdav.WebDavRepository::getSongs,
+                com.music.ONEFLIX.data.webdav.WebDavRepository::getSongs,
             )
-        com.music.MUZO.data.smb.SmbConfig.BROWSE_ID ->
+        com.music.ONEFLIX.data.smb.SmbConfig.BROWSE_ID ->
             RemoteLibrary(
                 R.string.smb_empty,
-                com.music.MUZO.data.smb.SmbRepository::getSongs,
+                com.music.ONEFLIX.data.smb.SmbRepository::getSongs,
             )
         else -> null
     }
 
     private suspend fun remoteSongsState(remote: RemoteLibrary): UiState<List<Song>> =
-        com.music.MUZO.data.remote.RemoteListing.state(runCatching { remote.songs() }, text(remote.emptyRes))
+        com.music.ONEFLIX.data.remote.RemoteListing.state(runCatching { remote.songs() }, text(remote.emptyRes))
 
     /**
      * Re-reads an open remote-library page after its server settings change.
@@ -2913,7 +2913,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
              * The credit line, when the page had to supply its own.
              *
              * Only a link tapped outside the app arrives with neither — see
-             * [com.music.MUZO.playback.MusicLink]. Every other caller was
+             * [com.music.ONEFLIX.playback.MusicLink]. Every other caller was
              * looking at a card that already said this.
              */
             var credit: String? = null
@@ -2930,7 +2930,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             var monthlyListenerCount: String? = null
             /** Whether this artist is subscribed to — see [DetailPage.subscription]. */
             var subscription: SubscriptionState? = null
-            val localPlaylist = com.music.MUZO.data.spotify.LocalPlaylistStore.getPlaylist(browseId)
+            val localPlaylist = com.music.ONEFLIX.data.spotify.LocalPlaylistStore.getPlaylist(browseId)
             val remote = remoteLibrary(browseId)
             // A release downloaded whole and opened by its YouTube id — the
             // Playlists shelf, a search hit — used to wait on the network for
@@ -3193,7 +3193,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 text(if (playlist.isLiked) R.string.offline_liked_empty else R.string.offline_playlist_empty)
             }
         }
-        com.music.MUZO.data.spotify.LocalPlaylistStore.getPlaylist(browseId)?.let { playlist ->
+        com.music.ONEFLIX.data.spotify.LocalPlaylistStore.getPlaylist(browseId)?.let { playlist ->
             return nonEmpty(playlist.songs) { text(R.string.spotify_import_empty_playlist) }
         }
         remoteLibrary(browseId)?.let { return remoteSongsState(it) }
@@ -3696,7 +3696,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 // Detach the account being left. Party membership is released
                 // first so a switch cannot carry A's party into B's session.
                 if (from != null) {
-                    runCatching { com.music.MUZO.data.listentogether.ListenTogether.leaveParty() }
+                    runCatching { com.music.ONEFLIX.data.listentogether.ListenTogether.leaveParty() }
                     // Preserve A's cache under A's key so it restores on return;
                     // B cannot read it (different key) and the screen is cleared below.
                     cacheCurrentListener()
@@ -3729,7 +3729,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 authStore.clearTransition()
             } catch (e: Throwable) {
                 // Transition stays recorded; recovery will resume or roll back.
-                android.util.Log.e("MUZO", "account switch to $targetAccountId failed: ${e.message}")
+                android.util.Log.e("ONEFLIX", "account switch to $targetAccountId failed: ${e.message}")
             } finally {
                 _accountSwitching.value = false
             }
@@ -3741,18 +3741,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         // Died after the target was activated but before the journal was
         // cleared: the switch is done. Without this, switchAccount(target)
         // returns early (already active) and the journal replays every launch.
-        if (com.music.MUZO.auth.AccountTransitionRules.shouldClear(transition, _activeAccountId.value)) {
+        if (com.music.ONEFLIX.auth.AccountTransitionRules.shouldClear(transition, _activeAccountId.value)) {
             authStore.clearTransition()
             return
         }
         val available = authStore.sessions.map { it.accountId }.toSet()
         viewModelScope.launch {
             when {
-                com.music.MUZO.auth.AccountTransitionRules.isRecoverable(transition, available) -> {
+                com.music.ONEFLIX.auth.AccountTransitionRules.isRecoverable(transition, available) -> {
                     // Resume activating the target; detach state was already cleared.
                     switchAccount(transition.to)
                 }
-                com.music.MUZO.auth.AccountTransitionRules.rollbackTarget(transition, available) != null -> {
+                com.music.ONEFLIX.auth.AccountTransitionRules.rollbackTarget(transition, available) != null -> {
                     val source = transition.from
                     authStore.clearTransition()
                     if (source != null && source in available) switchAccount(source)
@@ -3873,7 +3873,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             removeAccount(current)
             return
         }
-        viewModelScope.launch { runCatching { com.music.MUZO.data.listentogether.ListenTogether.leaveParty() } }
+        viewModelScope.launch { runCatching { com.music.ONEFLIX.data.listentogether.ListenTogether.leaveParty() } }
         authStore.signOut()
         listenerCache.clear()
         Innertube.cookie = null

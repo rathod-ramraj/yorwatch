@@ -1,4 +1,4 @@
-package com.music.MUZO.data.smb
+package com.music.ONEFLIX.data.smb
 
 import com.hierynomus.smbj.SMBClient
 import com.hierynomus.smbj.SmbConfig

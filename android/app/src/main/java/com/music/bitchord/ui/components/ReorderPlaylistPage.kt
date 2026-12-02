@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -53,13 +53,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import coil3.compose.AsyncImage
-import com.music.MUZO.R
-import com.music.MUZO.data.model.ROW_ART_PX
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.data.model.UserPlaylist
-import com.music.MUZO.data.model.artworkAt
-import com.music.MUZO.ui.theme.ArtworkPalette
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.model.ROW_ART_PX
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.data.model.UserPlaylist
+import com.music.ONEFLIX.data.model.artworkAt
+import com.music.ONEFLIX.ui.theme.ArtworkPalette
 
 /**
  * Rearranges one of the account's playlists: every entry with a handle to drag

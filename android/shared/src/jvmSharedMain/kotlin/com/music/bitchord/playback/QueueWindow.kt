@@ -1,4 +1,4 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import kotlin.random.Random
 
@@ -166,9 +166,9 @@ class QueueWindow(
 
     /** Convenience factory for callers that want a fully started window in one expression. */
     companion object {
-        const val WINDOW_AHEAD: Int = com.music.MUZO.playback.WINDOW_AHEAD
-        const val WINDOW_LOW_WATER: Int = com.music.MUZO.playback.WINDOW_LOW_WATER
-        const val LOW_WATER: Int = com.music.MUZO.playback.LOW_WATER
+        const val WINDOW_AHEAD: Int = com.music.ONEFLIX.playback.WINDOW_AHEAD
+        const val WINDOW_LOW_WATER: Int = com.music.ONEFLIX.playback.WINDOW_LOW_WATER
+        const val LOW_WATER: Int = com.music.ONEFLIX.playback.LOW_WATER
 
         fun startAt(
             canonicalSize: Int,

@@ -1,6 +1,6 @@
-package com.music.MUZO.data.sources
+package com.music.ONEFLIX.data.sources
 
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.Song
 import kotlin.math.abs
 import java.text.Normalizer
 import java.util.Locale

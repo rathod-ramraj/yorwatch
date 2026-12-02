@@ -1,4 +1,4 @@
-package com.music.MUZO.data.model
+package com.music.ONEFLIX.data.model
 
 /**
  * A Spotify playlist page lists Spotify's tracks first and finds each one's

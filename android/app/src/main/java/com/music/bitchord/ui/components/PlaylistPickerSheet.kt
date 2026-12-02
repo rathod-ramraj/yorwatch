@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -29,7 +29,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import com.music.MUZO.ui.icons.SfIcons
+import com.music.ONEFLIX.ui.icons.SfIcons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
@@ -70,14 +70,14 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.music.MUZO.R
-import com.music.MUZO.data.model.PlaylistPrivacy
-import com.music.MUZO.data.model.ROW_ART_PX
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.UserPlaylist
-import com.music.MUZO.data.model.artworkAt
-import com.music.MUZO.ui.components.thumbnailBorder
-import com.music.MUZO.ui.icons.MUZOIcons
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.model.PlaylistPrivacy
+import com.music.ONEFLIX.data.model.ROW_ART_PX
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.UserPlaylist
+import com.music.ONEFLIX.data.model.artworkAt
+import com.music.ONEFLIX.ui.components.thumbnailBorder
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
 import java.util.Locale
 import kotlinx.coroutines.launch
 
@@ -207,7 +207,7 @@ fun PlaylistPickerSheet(
                 )
 
                 ActionRow(
-                    icon = MUZOIcons.Plus,
+                    icon = ONEFLIXIcons.Plus,
                     label = stringResource(R.string.new_playlist),
                     onClick = { creating = true },
                 )

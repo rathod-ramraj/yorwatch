@@ -1,6 +1,6 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
-import com.music.MUZO.data.settings.OutputPcmMode
+import com.music.ONEFLIX.data.settings.OutputPcmMode
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

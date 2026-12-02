@@ -1,8 +1,8 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.ui.navigation.AppNavigator
-import com.music.MUZO.ui.navigation.AppRoute
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.ui.navigation.AppNavigator
+import com.music.ONEFLIX.ui.navigation.AppRoute
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

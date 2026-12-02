@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.download.DownloadStore
-import com.music.MUZO.download.isOwnedDownload
+import com.music.ONEFLIX.download.DownloadStore
+import com.music.ONEFLIX.download.isOwnedDownload
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -39,10 +39,10 @@ class DownloadFilenameTest {
 
     @Test
     fun `a file is adopted only when its record belongs to this id`() {
-        val own = "file:///Music/MUZO/Artist - Title.flac"
+        val own = "file:///Music/ONEFLIX/Artist - Title.flac"
         val saved = mapOf("song-a" to own)
         assertTrue(isOwnedDownload("song-a", own, saved))
         assertFalse(isOwnedDownload("song-b", own, saved))
-        assertFalse(isOwnedDownload("song-a", "file:///Music/MUZO/Other.flac", saved))
+        assertFalse(isOwnedDownload("song-a", "file:///Music/ONEFLIX/Other.flac", saved))
     }
 }

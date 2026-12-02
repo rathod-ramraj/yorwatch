@@ -1,11 +1,11 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.Http
-import com.music.MUZO.data.sources.SourceStream
-import com.music.MUZO.data.sources.StreamLengthProbe
-import com.music.MUZO.data.sources.addon.AddonClient
-import com.music.MUZO.data.sources.module.ModuleManager
-import com.music.MUZO.data.webdav.WebDavAuth
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.data.sources.SourceStream
+import com.music.ONEFLIX.data.sources.StreamLengthProbe
+import com.music.ONEFLIX.data.sources.addon.AddonClient
+import com.music.ONEFLIX.data.sources.module.ModuleManager
+import com.music.ONEFLIX.data.webdav.WebDavAuth
 import kotlinx.coroutines.runBlocking
 import okhttp3.Request
 import okhttp3.mockwebserver.MockResponse

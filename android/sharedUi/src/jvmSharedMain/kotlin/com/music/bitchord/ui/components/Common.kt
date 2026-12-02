@@ -1,10 +1,10 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.compose.ui.layout.ContentScale
-import com.music.MUZO.ui.LocalPullToRefreshEnabled
-import com.music.MUZO.ui.AppUiHost
-import com.music.MUZO.ui.AppUi
-import com.music.MUZO.sharedui.resources.*
+import com.music.ONEFLIX.ui.LocalPullToRefreshEnabled
+import com.music.ONEFLIX.ui.AppUiHost
+import com.music.ONEFLIX.ui.AppUi
+import com.music.ONEFLIX.sharedui.resources.*
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.Image
@@ -16,10 +16,10 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
-import com.music.MUZO.ui.player.MESH_CYCLE_MILLIS
-import com.music.MUZO.ui.player.MeshGradientBackground
-import com.music.MUZO.ui.player.WelcomeMeshPalettes
-import com.music.MUZO.ui.player.cyclingMeshPalette
+import com.music.ONEFLIX.ui.player.MESH_CYCLE_MILLIS
+import com.music.ONEFLIX.ui.player.MeshGradientBackground
+import com.music.ONEFLIX.ui.player.WelcomeMeshPalettes
+import com.music.ONEFLIX.ui.player.cyclingMeshPalette
 import androidx.compose.foundation.clickable
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
@@ -55,8 +55,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import kotlin.math.abs
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -97,13 +97,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import com.music.MUZO.data.model.ROW_ART_PX
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.isMatchPending
-import com.music.MUZO.data.model.isMatchMissing
+import com.music.ONEFLIX.data.model.ROW_ART_PX
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.isMatchPending
+import com.music.ONEFLIX.data.model.isMatchMissing
 import androidx.compose.ui.draw.alpha
 import androidx.compose.material3.CircularProgressIndicator
-import com.music.MUZO.data.model.artworkAt
+import com.music.ONEFLIX.data.model.artworkAt
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.Shape
@@ -174,7 +174,7 @@ fun Modifier.trackArtSize(height: Dp, isVideo: Boolean): Modifier =
 /**
  * The "Square video thumbnails" setting, as every surface that sizes a music
  * video reads it. Compose state rather than a flow so a plain read anywhere in
- * composition follows it, [trackArtSize] and [VIDEO_CARD_WIDTH][com.music.MUZO.ui.screens.VIDEO_CARD_WIDTH]
+ * composition follows it, [trackArtSize] and [VIDEO_CARD_WIDTH][com.music.ONEFLIX.ui.screens.VIDEO_CARD_WIDTH]
  * included, without each caller collecting it.
  */
 object VideoThumbnails {
@@ -552,7 +552,7 @@ private fun SongRowContent(
         } else {
             Box(Modifier.trackArtSize(52.dp, song.isVideo)) {
                 AsyncImage(
-                    model = com.music.MUZO.ui.player.rememberRemoteArtworkUrl(song)?.artworkAt(ROW_ART_PX),
+                    model = com.music.ONEFLIX.ui.player.rememberRemoteArtworkUrl(song)?.artworkAt(ROW_ART_PX),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier

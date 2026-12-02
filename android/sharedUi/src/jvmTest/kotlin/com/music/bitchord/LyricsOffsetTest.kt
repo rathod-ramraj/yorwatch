@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.ui.player.adjustedLyricsPosition
-import com.music.MUZO.ui.player.adjustedLyricsSeekTarget
+import com.music.ONEFLIX.ui.player.adjustedLyricsPosition
+import com.music.ONEFLIX.ui.player.adjustedLyricsSeekTarget
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

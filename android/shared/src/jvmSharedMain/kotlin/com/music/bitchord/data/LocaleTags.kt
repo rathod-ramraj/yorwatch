@@ -1,4 +1,4 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
 import java.util.Locale
 

@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
-import com.music.MUZO.ui.icons.SfIcons
+import com.music.ONEFLIX.ui.icons.SfIcons
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Column
@@ -15,20 +15,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.R
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.UserPlaylist
-import com.music.MUZO.download.DownloadState
-import com.music.MUZO.download.Downloads
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.UserPlaylist
+import com.music.ONEFLIX.download.DownloadState
+import com.music.ONEFLIX.download.Downloads
 
 /**
  * The album or playlist a long-press is acting on.
  *
  * Deliberately not one of the browse models: every surface in the app describes
- * a release with a different type — a [com.music.MUZO.data.model.ShelfItem]
- * on the home feed, a [com.music.MUZO.data.model.BrowseItem] in search, a
- * [com.music.MUZO.data.model.DetailPage] on the page itself, a plain album
+ * a release with a different type — a [com.music.ONEFLIX.data.model.ShelfItem]
+ * on the home feed, a [com.music.ONEFLIX.data.model.BrowseItem] in search, a
+ * [com.music.ONEFLIX.data.model.DetailPage] on the page itself, a plain album
  * name on the Local Music tab — and the menu needs the same five things from
  * all of them.
  */
@@ -67,7 +67,7 @@ data class BrowseTarget(
      */
     val fromCard: Boolean = true,
     /**
-     * The id this release is recorded under in [com.music.MUZO.download.Downloads.collections],
+     * The id this release is recorded under in [com.music.ONEFLIX.download.Downloads.collections],
      * when it was downloaded whole — set so [onDelete] in the caller can offer
      * "Delete download" alongside (or instead of) deleting the account's own
      * copy.

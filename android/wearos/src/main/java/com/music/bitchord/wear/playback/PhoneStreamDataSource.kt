@@ -1,4 +1,4 @@
-package com.music.MUZO.wear.playback
+package com.music.ONEFLIX.wear.playback
 
 import android.content.Context
 import android.net.Uri
@@ -18,7 +18,7 @@ import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.InputStream
 import java.util.concurrent.TimeUnit
-import com.music.MUZO.wear.WearProtocol as P
+import com.music.ONEFLIX.wear.WearProtocol as P
 
 /**
  * Reads a track through the phone.
@@ -112,7 +112,7 @@ class PhoneStreamDataSource(context: Context) : BaseDataSource(true) {
 
         @Volatile private var phoneNode: String? = null
 
-        /** The phone with this build of MUZO on it. Blocking: loader threads only. */
+        /** The phone with this build of ONEFLIX on it. Blocking: loader threads only. */
         fun phoneNode(context: Context): String? {
             phoneNode?.let { return it }
             val info = runCatching {

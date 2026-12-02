@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.auth
+package com.music.ONEFLIX.ui.tv.auth
 
 /**
  * Pure Kotlin QR Code Generator implementing ISO/IEC 18004.

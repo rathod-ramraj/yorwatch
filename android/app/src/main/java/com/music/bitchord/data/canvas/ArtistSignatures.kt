@@ -1,7 +1,7 @@
-package com.music.MUZO.data.canvas
+package com.music.ONEFLIX.data.canvas
 
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.Http
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.Http
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

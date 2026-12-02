@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.replay.year.HapticBeats
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.replay.year.HapticBeats
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

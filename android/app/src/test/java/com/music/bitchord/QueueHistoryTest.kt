@@ -1,12 +1,12 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import androidx.media3.common.Player
-import com.music.MUZO.playback.MAX_QUEUE_HISTORY
-import com.music.MUZO.playback.LastPlayed
-import com.music.MUZO.playback.queueHistoryTrimCount
-import com.music.MUZO.playback.queueStartingAt
-import com.music.MUZO.playback.rotateExpiredHistory
-import com.music.MUZO.playback.skippedByQueueJump
+import com.music.ONEFLIX.playback.MAX_QUEUE_HISTORY
+import com.music.ONEFLIX.playback.LastPlayed
+import com.music.ONEFLIX.playback.queueHistoryTrimCount
+import com.music.ONEFLIX.playback.queueStartingAt
+import com.music.ONEFLIX.playback.rotateExpiredHistory
+import com.music.ONEFLIX.playback.skippedByQueueJump
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

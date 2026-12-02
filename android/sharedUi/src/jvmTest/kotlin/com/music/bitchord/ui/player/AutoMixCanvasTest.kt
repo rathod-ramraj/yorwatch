@@ -1,13 +1,13 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
-import com.music.MUZO.data.canvas.CanvasArtwork
-import com.music.MUZO.data.canvas.CanvasSource
-import com.music.MUZO.data.model.QueueEntryIdentity
-import com.music.MUZO.playback.AutoMixArtworkTuning
-import com.music.MUZO.playback.AutoMixArtworkWindow
-import com.music.MUZO.playback.AutoMixVisualPhase
-import com.music.MUZO.playback.AutoMixVisualState
-import com.music.MUZO.playback.AutoMixVisualTrack
+import com.music.ONEFLIX.data.canvas.CanvasArtwork
+import com.music.ONEFLIX.data.canvas.CanvasSource
+import com.music.ONEFLIX.data.model.QueueEntryIdentity
+import com.music.ONEFLIX.playback.AutoMixArtworkTuning
+import com.music.ONEFLIX.playback.AutoMixArtworkWindow
+import com.music.ONEFLIX.playback.AutoMixVisualPhase
+import com.music.ONEFLIX.playback.AutoMixVisualState
+import com.music.ONEFLIX.playback.AutoMixVisualTrack
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

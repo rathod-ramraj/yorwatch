@@ -1,6 +1,6 @@
-package com.music.MUZO.download
+package com.music.ONEFLIX.download
 
-import com.music.MUZO.data.lyrics.WORD_LYRICS_FIELD
+import com.music.ONEFLIX.data.lyrics.WORD_LYRICS_FIELD
 
 import java.io.ByteArrayOutputStream
 
@@ -248,5 +248,5 @@ object FlacTagger {
     /** The `PICTURE` type for a front cover, which is the only one written here. */
     private const val PICTURE_FRONT_COVER = 3
 
-    private const val VENDOR = "MUZO"
+    private const val VENDOR = "ONEFLIX"
 }

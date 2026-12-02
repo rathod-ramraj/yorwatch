@@ -1,4 +1,4 @@
-package com.music.MUZO.download
+package com.music.ONEFLIX.download
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotSame

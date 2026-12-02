@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
-import com.music.MUZO.sharedui.resources.*
+import com.music.ONEFLIX.sharedui.resources.*
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -43,16 +43,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.MoodGenre
-import com.music.MUZO.data.model.MoodGenreSection
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.ui.components.MessageState
-import com.music.MUZO.ui.components.PAGE_GUTTER
-import com.music.MUZO.ui.components.PullToRefresh
-import com.music.MUZO.ui.components.ShimmerBox
-import com.music.MUZO.ui.components.feedSkeleton
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.MoodGenre
+import com.music.ONEFLIX.data.model.MoodGenreSection
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.ui.components.MessageState
+import com.music.ONEFLIX.ui.components.PAGE_GUTTER
+import com.music.ONEFLIX.ui.components.PullToRefresh
+import com.music.ONEFLIX.ui.components.ShimmerBox
+import com.music.ONEFLIX.ui.components.feedSkeleton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

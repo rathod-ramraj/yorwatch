@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.theme
+package com.music.ONEFLIX.ui.tv.theme
 
 import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.FastOutSlowInEasing

@@ -1,8 +1,8 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.stats.DayStats
-import com.music.MUZO.data.stats.ListeningStats
-import com.music.MUZO.data.stats.NameEntry
+import com.music.ONEFLIX.data.stats.DayStats
+import com.music.ONEFLIX.data.stats.ListeningStats
+import com.music.ONEFLIX.data.stats.NameEntry
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

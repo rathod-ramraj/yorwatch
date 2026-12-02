@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.audio
+package com.music.ONEFLIX.playback.audio
 
 /**
  * Common contract for high-precision, in-place Float32 audio DSP processors.
@@ -31,8 +31,8 @@ interface FloatAudioProcessor {
     fun reset()
 }
 
-/** Adapts [com.music.MUZO.playback.SpatialAudioProcessor] to [FloatAudioProcessor]. */
-fun com.music.MUZO.playback.SpatialAudioProcessor.asFloatAudioProcessor(): FloatAudioProcessor =
+/** Adapts [com.music.ONEFLIX.playback.SpatialAudioProcessor] to [FloatAudioProcessor]. */
+fun com.music.ONEFLIX.playback.SpatialAudioProcessor.asFloatAudioProcessor(): FloatAudioProcessor =
     object : FloatAudioProcessor {
         override fun configure(sampleRate: Int, channelCount: Int) =
             this@asFloatAudioProcessor.configure(sampleRate, channelCount)
@@ -43,8 +43,8 @@ fun com.music.MUZO.playback.SpatialAudioProcessor.asFloatAudioProcessor(): Float
         override fun reset() = this@asFloatAudioProcessor.reset()
     }
 
-/** Adapts [com.music.MUZO.playback.EqualizerProcessor] to [FloatAudioProcessor]. */
-fun com.music.MUZO.playback.EqualizerProcessor.asFloatAudioProcessor(): FloatAudioProcessor =
+/** Adapts [com.music.ONEFLIX.playback.EqualizerProcessor] to [FloatAudioProcessor]. */
+fun com.music.ONEFLIX.playback.EqualizerProcessor.asFloatAudioProcessor(): FloatAudioProcessor =
     object : FloatAudioProcessor {
         override fun configure(sampleRate: Int, channelCount: Int) =
             this@asFloatAudioProcessor.configure(sampleRate, channelCount)
@@ -55,8 +55,8 @@ fun com.music.MUZO.playback.EqualizerProcessor.asFloatAudioProcessor(): FloatAud
         override fun reset() = this@asFloatAudioProcessor.reset()
     }
 
-/** Adapts [com.music.MUZO.playback.TransitionFilterProcessor] to [FloatAudioProcessor]. */
-fun com.music.MUZO.playback.TransitionFilterProcessor.asFloatAudioProcessor(): FloatAudioProcessor =
+/** Adapts [com.music.ONEFLIX.playback.TransitionFilterProcessor] to [FloatAudioProcessor]. */
+fun com.music.ONEFLIX.playback.TransitionFilterProcessor.asFloatAudioProcessor(): FloatAudioProcessor =
     object : FloatAudioProcessor {
         override fun configure(sampleRate: Int, channelCount: Int) =
             this@asFloatAudioProcessor.configure(sampleRate, channelCount)

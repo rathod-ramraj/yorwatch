@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.innertube.InnertubeParser
-import com.music.MUZO.auth.normalizeDataSyncId
+import com.music.ONEFLIX.data.innertube.InnertubeParser
+import com.music.ONEFLIX.auth.normalizeDataSyncId
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

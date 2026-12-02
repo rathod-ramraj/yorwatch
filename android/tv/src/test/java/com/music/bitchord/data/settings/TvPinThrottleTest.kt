@@ -1,4 +1,4 @@
-package com.music.MUZO.data.settings
+package com.music.ONEFLIX.data.settings
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

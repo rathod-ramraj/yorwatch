@@ -1,11 +1,11 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.withFrameNanos
-import com.music.MUZO.playback.AutoMixVisualPhase
-import com.music.MUZO.playback.AutoMixVisualState
+import com.music.ONEFLIX.playback.AutoMixVisualPhase
+import com.music.ONEFLIX.playback.AutoMixVisualState
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map

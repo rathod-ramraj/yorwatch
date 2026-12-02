@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.ui.Modifier

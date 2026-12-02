@@ -1,4 +1,4 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import android.content.Intent
 import android.os.Bundle
@@ -7,16 +7,16 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.core.view.WindowCompat
-import com.music.MUZO.data.listentogether.JamInviteLink
-import com.music.MUZO.playback.MusicLink
-import com.music.MUZO.playback.PlayerDeepLink
-import com.music.MUZO.playback.rememberMediaController
-import com.music.MUZO.playback.rememberPlayerState
-import com.music.MUZO.ui.MainViewModel
-import com.music.MUZO.ui.theme.MUZOTheme
-import com.music.MUZO.ui.tv.TvApp
-import com.music.MUZO.ui.tv.display.TvRefreshRateController
-import com.music.MUZO.ui.tv.theme.MUZOTvTheme
+import com.music.ONEFLIX.data.listentogether.JamInviteLink
+import com.music.ONEFLIX.playback.MusicLink
+import com.music.ONEFLIX.playback.PlayerDeepLink
+import com.music.ONEFLIX.playback.rememberMediaController
+import com.music.ONEFLIX.playback.rememberPlayerState
+import com.music.ONEFLIX.ui.MainViewModel
+import com.music.ONEFLIX.ui.theme.ONEFLIXTheme
+import com.music.ONEFLIX.ui.tv.TvApp
+import com.music.ONEFLIX.ui.tv.display.TvRefreshRateController
+import com.music.ONEFLIX.ui.tv.theme.ONEFLIXTvTheme
 
 /**
  * Dedicated TV Activity for Android TV, Google TV, and Fire TV devices.
@@ -37,10 +37,10 @@ class TvActivity : ComponentActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
 
         setContent {
-            MUZOTvTheme {
+            ONEFLIXTvTheme {
                 // The phone's Material theme too, so the components shared with
                 // it (lyrics, mood sleeves) are set in SF Pro on its type scale.
-                MUZOTheme(darkTheme = true) {
+                ONEFLIXTheme(darkTheme = true) {
                     val mediaController = rememberMediaController()
                     val playerState = rememberPlayerState(mediaController)
 
@@ -77,7 +77,7 @@ class TvActivity : ComponentActivity() {
                         applicationContext,
                         android.content.ComponentName(
                             applicationContext,
-                            com.music.MUZO.playback.PlaybackService::class.java,
+                            com.music.ONEFLIX.playback.PlaybackService::class.java,
                         ),
                     ),
                 ).buildAsync()

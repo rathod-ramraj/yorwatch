@@ -1,13 +1,13 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import android.provider.Settings
-import com.music.MUZO.ui.player.PlayerBackHandler
-import com.music.MUZO.ui.player.additiveChrome
-import com.music.MUZO.ui.utils.containSheetGestures
-import com.music.MUZO.ui.components.backdrop.Backdrop
-import com.music.MUZO.ui.components.backdrop.drawBackdrop
-import com.music.MUZO.ui.components.backdrop.effects.blur
-import com.music.MUZO.ui.components.backdrop.effects.colorControls
+import com.music.ONEFLIX.ui.player.PlayerBackHandler
+import com.music.ONEFLIX.ui.player.additiveChrome
+import com.music.ONEFLIX.ui.utils.containSheetGestures
+import com.music.ONEFLIX.ui.components.backdrop.Backdrop
+import com.music.ONEFLIX.ui.components.backdrop.drawBackdrop
+import com.music.ONEFLIX.ui.components.backdrop.effects.blur
+import com.music.ONEFLIX.ui.components.backdrop.effects.colorControls
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -75,8 +75,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.ui.components.backdrop.backdrops.SnapshotBackdrop
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.ui.components.backdrop.backdrops.SnapshotBackdrop
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -210,7 +210,7 @@ fun Modifier.iosMenuShadow(shape: Shape = IosMenuShape): Modifier = shadow(
 /**
  * The menu panel's frost drawn from a recorded [backdrop], in [shape] under
  * [fill] — the panel's own, and the player's drawers' and popups', so the two
- * are one material (see [com.music.MUZO.ui.player.PlayerFrost]).
+ * are one material (see [com.music.ONEFLIX.ui.player.PlayerFrost]).
  */
 fun Modifier.menuBackdropFrost(backdrop: Backdrop, shape: Shape, fill: Color): Modifier = drawBackdrop(
     backdrop = backdrop,

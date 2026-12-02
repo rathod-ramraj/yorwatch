@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
-import com.music.MUZO.R
+import com.music.ONEFLIX.R
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,13 +13,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.data.model.playingRowMatcher
-import com.music.MUZO.ui.components.MessageState
-import com.music.MUZO.ui.components.ROW_DIVIDER_INSET
-import com.music.MUZO.ui.components.SongRow
-import com.music.MUZO.ui.components.songListSkeleton
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.data.model.playingRowMatcher
+import com.music.ONEFLIX.ui.components.MessageState
+import com.music.ONEFLIX.ui.components.ROW_DIVIDER_INSET
+import com.music.ONEFLIX.ui.components.SongRow
+import com.music.ONEFLIX.ui.components.songListSkeleton
 
 /**
  * What the account has been listening to, most recent first.

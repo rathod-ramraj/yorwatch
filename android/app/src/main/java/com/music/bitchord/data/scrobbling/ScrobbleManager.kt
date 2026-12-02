@@ -1,7 +1,7 @@
-package com.music.MUZO.data.scrobbling
+package com.music.ONEFLIX.data.scrobbling
 
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.model.Song
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job

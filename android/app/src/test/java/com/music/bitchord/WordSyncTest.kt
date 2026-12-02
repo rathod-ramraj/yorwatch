@@ -1,17 +1,17 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.lyrics.CharGrowth
-import com.music.MUZO.data.lyrics.EnhancedLrc
-import com.music.MUZO.data.lyrics.GrowingWord
-import com.music.MUZO.data.lyrics.LyricAlignment
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.lyrics.LyricSyllable
-import com.music.MUZO.data.lyrics.LyricWord
-import com.music.MUZO.data.lyrics.LyricsPlus
+import com.music.ONEFLIX.data.lyrics.CharGrowth
+import com.music.ONEFLIX.data.lyrics.EnhancedLrc
+import com.music.ONEFLIX.data.lyrics.GrowingWord
+import com.music.ONEFLIX.data.lyrics.LyricAlignment
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricSyllable
+import com.music.ONEFLIX.data.lyrics.LyricWord
+import com.music.ONEFLIX.data.lyrics.LyricsPlus
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
-import com.music.MUZO.data.lyrics.TtmlLyrics
+import com.music.ONEFLIX.data.lyrics.TtmlLyrics
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

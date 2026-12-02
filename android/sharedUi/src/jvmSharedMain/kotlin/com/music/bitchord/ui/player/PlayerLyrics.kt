@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
@@ -126,21 +126,21 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.playback.PlaybackPosition
-import com.music.MUZO.sharedui.resources.*
-import com.music.MUZO.data.LocaleTags
-import com.music.MUZO.data.lyrics.CharGrowth
-import com.music.MUZO.data.lyrics.isGeniusSectionHeader
-import com.music.MUZO.data.lyrics.GrowingWord
-import com.music.MUZO.data.lyrics.LyricAlignment
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.lyrics.LyricsSource
-import com.music.MUZO.data.lyrics.translationLanguageName
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.Haptics
-import com.music.MUZO.ui.haptics.rememberHaptics
-import com.music.MUZO.ui.icons.MUZOIcons
-import com.music.MUZO.ui.rememberIsForeground
+import com.music.ONEFLIX.playback.PlaybackPosition
+import com.music.ONEFLIX.sharedui.resources.*
+import com.music.ONEFLIX.data.LocaleTags
+import com.music.ONEFLIX.data.lyrics.CharGrowth
+import com.music.ONEFLIX.data.lyrics.isGeniusSectionHeader
+import com.music.ONEFLIX.data.lyrics.GrowingWord
+import com.music.ONEFLIX.data.lyrics.LyricAlignment
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricsSource
+import com.music.ONEFLIX.data.lyrics.translationLanguageName
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.Haptics
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
+import com.music.ONEFLIX.ui.rememberIsForeground
 import java.util.Locale
 import kotlin.math.PI
 import kotlin.math.abs
@@ -225,7 +225,7 @@ private const val UNSUNG_ALPHA_STRIP = 0.55f
  * every line, which is a lamp being dragged along under the words: a shape that
  * belongs to the highlight rather than to the singing, present on patter and
  * held notes alike. It is now attached to the letters of the held words
- * themselves — see [LyricLine.growingWords][com.music.MUZO.data.lyrics.LyricLine.growingWords]
+ * themselves — see [LyricLine.growingWords][com.music.ONEFLIX.data.lyrics.LyricLine.growingWords]
  * — so a line of quick syllables has no glow at all and a carried note lights
  * up letter by letter, which is where the light was always meant to come from.
  */
@@ -2847,7 +2847,7 @@ private fun CurrentLyricLine(
                 .padding(vertical = 4.dp),
         ) {
             Icon(
-                imageVector = MUZOIcons.Instrumental,
+                imageVector = ONEFLIXIcons.Instrumental,
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(16.dp),
@@ -2863,7 +2863,7 @@ private fun CurrentLyricLine(
             )
             Spacer(Modifier.width(6.dp))
             Icon(
-                imageVector = MUZOIcons.ChevronRight,
+                imageVector = ONEFLIXIcons.ChevronRight,
                 contentDescription = null,
                 tint = Color.White.copy(alpha = 0.5f),
                 modifier = Modifier.size(14.dp),
@@ -2929,7 +2929,7 @@ private fun CurrentLyricLine(
     ) {
         if (instrumental) {
             Icon(
-                imageVector = MUZOIcons.Instrumental,
+                imageVector = ONEFLIXIcons.Instrumental,
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(16.dp),
@@ -3020,7 +3020,7 @@ private fun CurrentLyricLine(
             Spacer(Modifier.width(6.dp))
             // Disclosure hint: this strip opens the full lyrics screen.
             Icon(
-                imageVector = MUZOIcons.ChevronRight,
+                imageVector = ONEFLIXIcons.ChevronRight,
                 contentDescription = null,
                 tint = Color.White.copy(alpha = 0.5f),
                 modifier = Modifier.size(14.dp),
@@ -3028,7 +3028,7 @@ private fun CurrentLyricLine(
         } else {
             Spacer(Modifier.width(6.dp))
             Icon(
-                imageVector = MUZOIcons.ChevronRight,
+                imageVector = ONEFLIXIcons.ChevronRight,
                 contentDescription = null,
                 tint = Color.White.copy(alpha = 0.5f),
                 modifier = Modifier

@@ -1,12 +1,12 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.settings.OutputPcmMode
-import com.music.MUZO.playback.audio.DirectAudioProbe
-import com.music.MUZO.playback.audio.FallbackReason
-import com.music.MUZO.playback.audio.OutputNegotiator
-import com.music.MUZO.playback.audio.PcmBoundary
-import com.music.MUZO.playback.audio.SourceDescriptor
-import com.music.MUZO.playback.audio.dspNeedsLimiter
+import com.music.ONEFLIX.data.settings.OutputPcmMode
+import com.music.ONEFLIX.playback.audio.DirectAudioProbe
+import com.music.ONEFLIX.playback.audio.FallbackReason
+import com.music.ONEFLIX.playback.audio.OutputNegotiator
+import com.music.ONEFLIX.playback.audio.PcmBoundary
+import com.music.ONEFLIX.playback.audio.SourceDescriptor
+import com.music.ONEFLIX.playback.audio.dspNeedsLimiter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -56,7 +56,7 @@ class AudioPrecisionTest {
             decoderName = "test",
             sampleRateHz = 96_000,
             channelCount = 2,
-            routeKind = com.music.MUZO.playback.AudioRouting.Kind.USB,
+            routeKind = com.music.ONEFLIX.playback.AudioRouting.Kind.USB,
             deviceName = "USB DAC",
             advertisedEncodings = listOf(android.media.AudioFormat.ENCODING_PCM_16BIT),
             advertisedSampleRates = listOf(96_000),
@@ -83,14 +83,14 @@ class AudioPrecisionTest {
             decoderName = "test",
             sampleRateHz = 96_000,
             channelCount = 2,
-            routeKind = com.music.MUZO.playback.AudioRouting.Kind.USB,
+            routeKind = com.music.ONEFLIX.playback.AudioRouting.Kind.USB,
             deviceName = "USB DAC",
             advertisedEncodings = listOf(android.media.AudioFormat.ENCODING_PCM_16BIT),
             advertisedSampleRates = listOf(96_000),
             requestedMode = OutputPcmMode.PCM_16,
             directSupport = support,
         )
-        assertEquals(com.music.MUZO.playback.audio.TransportType.AUDIO_TRACK_DIRECT, result.output.transport)
+        assertEquals(com.music.ONEFLIX.playback.audio.TransportType.AUDIO_TRACK_DIRECT, result.output.transport)
         assertEquals(FallbackReason.USER_PREFERENCE, result.output.fallbackReason)
     }
 

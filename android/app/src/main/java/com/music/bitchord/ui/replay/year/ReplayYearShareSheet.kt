@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.replay.year
+package com.music.ONEFLIX.ui.replay.year
 
 import android.content.Intent
 import android.graphics.Bitmap
@@ -46,11 +46,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.music.MUZO.R
-import com.music.MUZO.ui.replay.ShareAction
-import com.music.MUZO.ui.replay.cacheForSharing
-import com.music.MUZO.ui.replay.saveToGallery
-import com.music.MUZO.ui.replay.sendIntent
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.ui.replay.ShareAction
+import com.music.ONEFLIX.ui.replay.cacheForSharing
+import com.music.ONEFLIX.ui.replay.saveToGallery
+import com.music.ONEFLIX.ui.replay.sendIntent
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 

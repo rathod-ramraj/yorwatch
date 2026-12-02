@@ -1,9 +1,9 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
-import com.music.MUZO.ui.components.trackArtSize
+import com.music.ONEFLIX.ui.components.trackArtSize
 import androidx.compose.ui.layout.ContentScale
-import com.music.MUZO.sharedui.resources.*
-import com.music.MUZO.ui.components.ExplicitSongTitle
+import com.music.ONEFLIX.sharedui.resources.*
+import com.music.ONEFLIX.ui.components.ExplicitSongTitle
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
@@ -91,7 +91,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import com.music.MUZO.ui.components.longPressMenuClickable
+import com.music.ONEFLIX.ui.components.longPressMenuClickable
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -100,13 +100,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Velocity
 import coil3.compose.AsyncImage
-import com.music.MUZO.ui.components.thumbnailBorder
-import com.music.MUZO.ui.icons.MUZOIcons
-import com.music.MUZO.data.model.QueueEntryIdentity
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.playback.autoplaySectionStart
-import com.music.MUZO.ui.AppUi
+import com.music.ONEFLIX.ui.components.thumbnailBorder
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
+import com.music.ONEFLIX.data.model.QueueEntryIdentity
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.playback.autoplaySectionStart
+import com.music.ONEFLIX.ui.AppUi
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlin.math.abs
@@ -881,7 +881,7 @@ private fun AutoplayHeading(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            MUZOIcons.Infinity,
+            ONEFLIXIcons.Infinity,
             contentDescription = null,
             tint = Color.White.copy(alpha = 0.75f),
             modifier = Modifier.size(18.dp),

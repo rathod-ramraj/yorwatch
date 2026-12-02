@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.smart
+package com.music.ONEFLIX.playback.smart
 
 /**
  * Keeps Automix analysis on the canonical YouTube Opus rendition.
@@ -23,7 +23,7 @@ package com.music.MUZO.playback.smart
      * Automix: its independently cached copy must always be YouTube Opus,
      * even while playback is JioSaavn or a lossless upgrade.
      */
-    fun opusUri(videoId: String): String = "MUZO://watch?v=$videoId&$OPUS_QUERY_PARAMETER=1"
+    fun opusUri(videoId: String): String = "ONEFLIX://watch?v=$videoId&$OPUS_QUERY_PARAMETER=1"
 
     fun requestsYouTubeOpus(marker: String?): Boolean = marker == "1"
 }

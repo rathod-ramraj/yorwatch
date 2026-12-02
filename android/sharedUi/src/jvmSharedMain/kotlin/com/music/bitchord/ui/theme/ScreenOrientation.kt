@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.theme
+package com.music.ONEFLIX.ui.theme
 
 import androidx.compose.runtime.Composable
 

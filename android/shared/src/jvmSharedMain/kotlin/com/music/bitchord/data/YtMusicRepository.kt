@@ -1,32 +1,32 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.innertube.Innertube
-import com.music.MUZO.data.innertube.InnertubeParser
-import com.music.MUZO.data.model.Account
-import com.music.MUZO.data.model.AccountChannel
-import com.music.MUZO.data.model.isExactArtistMatch
-import com.music.MUZO.data.model.normalizedArtistName
-import com.music.MUZO.data.model.ArtistPage
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.HomeFeed
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.KeyedMix
-import com.music.MUZO.data.model.LibraryPage
-import com.music.MUZO.data.model.LibraryState
-import com.music.MUZO.data.model.LikeStatus
-import com.music.MUZO.data.model.MoodGenreSection
-import com.music.MUZO.data.model.playlistMoves
-import com.music.MUZO.data.model.PlaylistPrivacy
-import com.music.MUZO.data.model.SearchFilter
-import com.music.MUZO.data.model.SearchResult
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.SongMenu
-import com.music.MUZO.data.model.UserPlaylist
-import com.music.MUZO.data.model.VersionTimeMap
-import com.music.MUZO.data.model.WatchTarget
-import com.music.MUZO.data.sources.TrackMatcher
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.innertube.Innertube
+import com.music.ONEFLIX.data.innertube.InnertubeParser
+import com.music.ONEFLIX.data.model.Account
+import com.music.ONEFLIX.data.model.AccountChannel
+import com.music.ONEFLIX.data.model.isExactArtistMatch
+import com.music.ONEFLIX.data.model.normalizedArtistName
+import com.music.ONEFLIX.data.model.ArtistPage
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.HomeFeed
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.KeyedMix
+import com.music.ONEFLIX.data.model.LibraryPage
+import com.music.ONEFLIX.data.model.LibraryState
+import com.music.ONEFLIX.data.model.LikeStatus
+import com.music.ONEFLIX.data.model.MoodGenreSection
+import com.music.ONEFLIX.data.model.playlistMoves
+import com.music.ONEFLIX.data.model.PlaylistPrivacy
+import com.music.ONEFLIX.data.model.SearchFilter
+import com.music.ONEFLIX.data.model.SearchResult
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.SongMenu
+import com.music.ONEFLIX.data.model.UserPlaylist
+import com.music.ONEFLIX.data.model.VersionTimeMap
+import com.music.ONEFLIX.data.model.WatchTarget
+import com.music.ONEFLIX.data.sources.TrackMatcher
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -42,7 +42,7 @@ import java.util.concurrent.ConcurrentHashMap
 /** Suspend API over Innertube. Every call returns a Result so the UI can show a real error. */
 object YtMusicRepository {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
     private val moodGenreShelfCache = ConcurrentHashMap<String, List<HomeShelf>>()
     // Includes unchanged video fallbacks as well as successful matches. The
     // queue prefetcher asks before a track becomes current; remembering its
@@ -418,7 +418,7 @@ object YtMusicRepository {
      * see the audio track — never the video upload's title, art or id.
      *
      * Matched through [TrackMatcher] rather than a bare title compare, for
-     * the same reason [SourceResolver][com.music.MUZO.data.sources.SourceResolver]
+     * the same reason [SourceResolver][com.music.ONEFLIX.data.sources.SourceResolver]
      * does: a query for a niche title can come back with nothing that is
      * really the recording, and taking the first row regardless was landing
      * on a same-language, wrong-song hit — a Telugu folk video resolving to
@@ -1023,7 +1023,7 @@ object YtMusicRepository {
     /**
      * Subscribes to an artist's channel, or unsubscribes. [channelId] is the one
      * the page's own subscribe button named — see
-     * [com.music.MUZO.data.model.SubscriptionState].
+     * [com.music.ONEFLIX.data.model.SubscriptionState].
      */
     suspend fun setSubscribed(channelId: String, subscribed: Boolean): Result<Unit> =
         call("subscription:$channelId") { Innertube.setSubscribed(channelId, subscribed) }

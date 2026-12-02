@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.graphics
+package com.music.ONEFLIX.ui.graphics
 
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache

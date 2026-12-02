@@ -1,4 +1,4 @@
-package com.music.MUZO.widget
+package com.music.ONEFLIX.widget
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -11,9 +11,9 @@ import android.os.Bundle
 import android.graphics.Bitmap
 import android.view.View
 import android.widget.RemoteViews
-import com.music.MUZO.MainActivity
-import com.music.MUZO.R
-import com.music.MUZO.playback.PlayerDeepLink
+import com.music.ONEFLIX.MainActivity
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.playback.PlayerDeepLink
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

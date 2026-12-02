@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.ui.components.SUPPORTED_LANGUAGES
-import com.music.MUZO.ui.components.languageDisplayNameRes
+import com.music.ONEFLIX.ui.components.SUPPORTED_LANGUAGES
+import com.music.ONEFLIX.ui.components.languageDisplayNameRes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue

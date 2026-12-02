@@ -1,4 +1,4 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -11,13 +11,13 @@ class CredentialBackupPolicyTest {
 
     /** Every credential or Keystore-bound store, and the party identity. */
     private val excluded = listOf(
-        "MUZO_tester.xml",
-        "MUZO_tester_secure.xml",
-        "MUZO_addon_auth.xml",
-        "MUZO_addon_auth_secure.xml",
-        "MUZO_listen_together.xml",
-        "MUZO_party_secret.xml",
-        "MUZO_party_secret_plain.xml",
+        "ONEFLIX_tester.xml",
+        "ONEFLIX_tester_secure.xml",
+        "ONEFLIX_addon_auth.xml",
+        "ONEFLIX_addon_auth_secure.xml",
+        "ONEFLIX_listen_together.xml",
+        "ONEFLIX_party_secret.xml",
+        "ONEFLIX_party_secret_plain.xml",
     )
 
     @Test
@@ -39,7 +39,7 @@ class CredentialBackupPolicyTest {
         // back up — excluding it would cost every user their settings on a
         // device transfer.
         listOf("backup_rules.xml", "data_extraction_rules.xml").forEach { file ->
-            assertFalse("MUZO_settings.xml must stay in $file", rules(file).contains("MUZO_settings.xml"))
+            assertFalse("ONEFLIX_settings.xml must stay in $file", rules(file).contains("ONEFLIX_settings.xml"))
         }
     }
 }

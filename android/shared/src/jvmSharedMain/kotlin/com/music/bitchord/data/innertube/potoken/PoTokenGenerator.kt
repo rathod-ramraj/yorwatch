@@ -1,9 +1,9 @@
-package com.music.MUZO.data.innertube.potoken
+package com.music.ONEFLIX.data.innertube.potoken
 
 import com.metrolist.innertubex.extraction.TokenProvider
 import com.metrolist.innertubex.extraction.TokenProviderCapabilities
 import com.metrolist.innertubex.extraction.strategy.PoTokenProviderKind
-import com.music.MUZO.data.TrackLog
+import com.music.ONEFLIX.data.TrackLog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.sync.Mutex

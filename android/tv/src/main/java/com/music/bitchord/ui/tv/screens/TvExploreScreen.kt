@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.screens
+package com.music.ONEFLIX.ui.tv.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -29,21 +29,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.media3.session.MediaController
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.MoodGenre
-import com.music.MUZO.data.model.MoodGenreSection
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.playback.playSongs
-import com.music.MUZO.ui.MainViewModel
-import com.music.MUZO.ui.screens.MOOD_CARD_ASPECT
-import com.music.MUZO.ui.tv.components.TvChromeScrollEffect
-import com.music.MUZO.ui.tv.components.TvErrorState
-import com.music.MUZO.ui.tv.components.TvMoodCard
-import com.music.MUZO.ui.tv.dialogs.TvSongMenu
-import com.music.MUZO.ui.tv.theme.TvDimensions
-import com.music.MUZO.ui.tv.theme.TvGlass
-import com.music.MUZO.ui.tv.theme.TvType
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.MoodGenre
+import com.music.ONEFLIX.data.model.MoodGenreSection
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.playback.playSongs
+import com.music.ONEFLIX.ui.MainViewModel
+import com.music.ONEFLIX.ui.screens.MOOD_CARD_ASPECT
+import com.music.ONEFLIX.ui.tv.components.TvChromeScrollEffect
+import com.music.ONEFLIX.ui.tv.components.TvErrorState
+import com.music.ONEFLIX.ui.tv.components.TvMoodCard
+import com.music.ONEFLIX.ui.tv.dialogs.TvSongMenu
+import com.music.ONEFLIX.ui.tv.theme.TvDimensions
+import com.music.ONEFLIX.ui.tv.theme.TvGlass
+import com.music.ONEFLIX.ui.tv.theme.TvType
 import kotlinx.coroutines.launch
 
 /**

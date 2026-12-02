@@ -1,4 +1,4 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -22,8 +22,8 @@ class TrackLogRedactionTest {
             redactSensitive("Authorization: Bearer abc.def"),
         )
         assertEquals(
-            "X-MUZO-Token: <redacted>",
-            redactSensitive("X-MUZO-Token: durable-token"),
+            "X-ONEFLIX-Token: <redacted>",
+            redactSensitive("X-ONEFLIX-Token: durable-token"),
         )
     }
 

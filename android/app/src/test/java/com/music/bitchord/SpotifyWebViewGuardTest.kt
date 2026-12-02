@@ -1,6 +1,6 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.canvas.isAllowedSpotifyWebUrl
+import com.music.ONEFLIX.data.canvas.isAllowedSpotifyWebUrl
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

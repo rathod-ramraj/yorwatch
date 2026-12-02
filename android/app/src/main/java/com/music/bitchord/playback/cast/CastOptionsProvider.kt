@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.cast
+package com.music.ONEFLIX.playback.cast
 
 import android.content.Context
 import com.google.android.gms.cast.CastMediaControlIntent

@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -8,11 +8,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
-import com.music.MUZO.R
-import com.music.MUZO.data.OfflinePlaylists
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.UserPlaylist
-import com.music.MUZO.ui.MainViewModel
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.OfflinePlaylists
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.UserPlaylist
+import com.music.ONEFLIX.ui.MainViewModel
 
 /**
  * One picker transaction over a frozen queue selection. Submission removes the

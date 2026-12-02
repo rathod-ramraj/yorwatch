@@ -1,10 +1,10 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.YtMusicRepository.SongPage
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.download.Downloads
-import com.music.MUZO.download.PlaylistSync
-import com.music.MUZO.download.SavedCollection
+import com.music.ONEFLIX.data.YtMusicRepository.SongPage
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.download.Downloads
+import com.music.ONEFLIX.download.PlaylistSync
+import com.music.ONEFLIX.download.SavedCollection
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

@@ -1,13 +1,13 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import android.content.Intent
 import android.graphics.Bitmap
 import androidx.annotation.StringRes
 import androidx.compose.ui.draw.blur
-import com.music.MUZO.data.canvas.CanvasArtwork
-import com.music.MUZO.data.canvas.CanvasRepository
-import com.music.MUZO.data.canvas.CanvasSource
-import com.music.MUZO.ui.screens.SegmentedControl
+import com.music.ONEFLIX.data.canvas.CanvasArtwork
+import com.music.ONEFLIX.data.canvas.CanvasRepository
+import com.music.ONEFLIX.data.canvas.CanvasSource
+import com.music.ONEFLIX.ui.screens.SegmentedControl
 import java.io.File
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -44,19 +44,19 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.ui.components.IosSwitch
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.ui.components.IosSwitch
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.music.MUZO.R
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
-import com.music.MUZO.ui.replay.ShareAction
-import com.music.MUZO.ui.replay.cacheForSharing
-import com.music.MUZO.ui.replay.saveToGallery
-import com.music.MUZO.ui.replay.sendIntent
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.ui.replay.ShareAction
+import com.music.ONEFLIX.ui.replay.cacheForSharing
+import com.music.ONEFLIX.ui.replay.saveToGallery
+import com.music.ONEFLIX.ui.replay.sendIntent
 import dev.chrisbanes.haze.HazeState
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.mutableLongStateOf
@@ -484,4 +484,4 @@ private val PREVIEW_BLUR = 10.dp
 
 /** One fill for the sheet's plain controls: the story button, Save and the logo row. */
 private val PlainFill = Color.White.copy(alpha = 0.10f)
-private const val LYRICS_FILE_PREFIX = "MUZO-lyrics"
+private const val LYRICS_FILE_PREFIX = "ONEFLIX-lyrics"

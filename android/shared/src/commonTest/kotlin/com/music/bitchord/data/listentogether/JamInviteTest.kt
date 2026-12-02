@@ -1,4 +1,4 @@
-package com.music.MUZO.data.listentogether
+package com.music.ONEFLIX.data.listentogether
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

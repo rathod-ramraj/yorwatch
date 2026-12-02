@@ -1,4 +1,4 @@
-package com.music.MUZO.data.lyrics
+package com.music.ONEFLIX.data.lyrics
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

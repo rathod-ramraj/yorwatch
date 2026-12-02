@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.ui.player.SHARE_CARD_CHAR_BUDGET
-import com.music.MUZO.ui.player.fitsOnCard
+import com.music.ONEFLIX.ui.player.SHARE_CARD_CHAR_BUDGET
+import com.music.ONEFLIX.ui.player.fitsOnCard
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

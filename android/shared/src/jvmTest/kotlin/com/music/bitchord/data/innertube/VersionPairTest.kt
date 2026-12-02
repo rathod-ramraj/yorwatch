@@ -1,6 +1,6 @@
-package com.music.MUZO.data.innertube
+package com.music.ONEFLIX.data.innertube
 
-import com.music.MUZO.data.model.VersionTimeMap
+import com.music.ONEFLIX.data.model.VersionTimeMap
 import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals

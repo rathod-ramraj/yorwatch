@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import android.provider.Settings
 import androidx.activity.compose.BackHandler
@@ -48,10 +48,10 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.ui.player.PlayerBackHandler
-import com.music.MUZO.ui.player.additiveChrome
-import com.music.MUZO.ui.utils.containSheetGestures
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.ui.player.PlayerBackHandler
+import com.music.ONEFLIX.ui.player.additiveChrome
+import com.music.ONEFLIX.ui.utils.containSheetGestures
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials

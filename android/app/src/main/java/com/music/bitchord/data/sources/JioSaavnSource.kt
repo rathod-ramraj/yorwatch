@@ -1,11 +1,11 @@
-package com.music.MUZO.data.sources
+package com.music.ONEFLIX.data.sources
 
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.data.jiosaavn.JioSaavnService
-import com.music.MUZO.data.jiosaavn.prioritizeExplicit
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.data.jiosaavn.JioSaavnService
+import com.music.ONEFLIX.data.jiosaavn.prioritizeExplicit
+import com.music.ONEFLIX.data.model.Song
 
-private const val TAG = "MUZO"
+private const val TAG = "ONEFLIX"
 
 class JioSaavnSource(
     override val config: SourceConfig,
@@ -54,7 +54,7 @@ class JioSaavnSource(
                 thumbnailUrl = thumbnail,
                 // JioSaavn provides duration in seconds, but Song expects durationText ("M:SS")
                 // Alternatively, Song.durationMillis() will parse durationText. Let's just 
-                // format it since MUZO uses string duration.
+                // format it since ONEFLIX uses string duration.
                 durationText = raw.moreInfo.duration.toIntOrNull()?.let { seconds ->
                     val m = seconds / 60
                     val s = seconds % 60

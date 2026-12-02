@@ -1,4 +1,4 @@
-package com.music.MUZO.data.innertube
+package com.music.ONEFLIX.data.innertube
 
 import kotlinx.serialization.json.Json
 import kotlin.test.Test

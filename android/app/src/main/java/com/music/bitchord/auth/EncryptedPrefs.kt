@@ -1,10 +1,10 @@
-package com.music.MUZO.auth
+package com.music.ONEFLIX.auth
 
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
-import com.music.MUZO.data.DebugLog as Log
+import com.music.ONEFLIX.data.DebugLog as Log
 
 /**
  * Encrypted preferences that repair themselves when their keyset stops
@@ -24,7 +24,7 @@ import com.music.MUZO.data.DebugLog as Log
  */
 internal object EncryptedPrefs {
 
-    private const val TAG = "MUZO"
+    private const val TAG = "ONEFLIX"
 
     /** Tink's own entry inside the prefs file; its presence is what makes a failed open a stale keyset. */
     private const val KEYSET_ENTRY = "__androidx_security_crypto_encrypted_prefs_key_keyset__"

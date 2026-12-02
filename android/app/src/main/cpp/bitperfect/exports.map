@@ -1,5 +1,5 @@
 {
     global:
-        Java_com_music_MUZO_playback_audio_bitperfect_*;
+        Java_com_music_ONEFLIX_playback_audio_bitperfect_*;
     local: *;
 };

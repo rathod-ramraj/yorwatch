@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
@@ -27,11 +27,11 @@ import coil3.compose.LocalPlatformContext
 import coil3.compose.asPainter
 import coil3.memory.MemoryCache
 import coil3.request.SuccessResult
-import com.music.MUZO.data.model.QueueEntryIdentity
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.playback.AutoMixArtworkTuning
-import com.music.MUZO.playback.AutoMixVisualPhase
-import com.music.MUZO.playback.AutoMixVisualState
+import com.music.ONEFLIX.data.model.QueueEntryIdentity
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.playback.AutoMixArtworkTuning
+import com.music.ONEFLIX.playback.AutoMixVisualPhase
+import com.music.ONEFLIX.playback.AutoMixVisualState
 
 /** Hold pixels and hold-over key without retaining a request's platform context. */
 internal class DecodedAutoMixCover(

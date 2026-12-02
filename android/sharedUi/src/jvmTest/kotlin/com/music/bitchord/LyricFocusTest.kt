@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.ui.player.activeLyricRows
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.ui.player.activeLyricRows
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

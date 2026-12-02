@@ -1,10 +1,10 @@
-package com.music.MUZO.data.canvas
+package com.music.ONEFLIX.data.canvas
 
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.async
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock

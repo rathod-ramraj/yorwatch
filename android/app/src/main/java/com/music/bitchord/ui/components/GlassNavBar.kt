@@ -1,13 +1,13 @@
 /*
  * The bar's structure and its inline/expanded behaviour are
  * EchoMusicApp/Echo-Music's AppFloatingNavBar + FloatingMiniPlayer (GPL-3.0),
- * over the FloatingTabBar vendored in [com.music.MUZO.ui.components.floatingtabbar].
- * MUZO's own tabs, song model, transport and haptics are wired through it in
+ * over the FloatingTabBar vendored in [com.music.ONEFLIX.ui.components.floatingtabbar].
+ * ONEFLIX's own tabs, song model, transport and haptics are wired through it in
  * place of Echo's Screens routing and PlayerConnection.
  */
 @file:OptIn(ExperimentalSharedTransitionApi::class)
 
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -54,20 +54,20 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.R
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.ui.components.floatingtabbar.FloatingTabBar
-import com.music.MUZO.ui.components.floatingtabbar.FloatingTabBarDefaults
-import com.music.MUZO.ui.components.floatingtabbar.FloatingTabBarScrollConnection
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
-import com.music.MUZO.playback.MusicOnlyPlayback
-import com.music.MUZO.ui.player.PlayerDock
-import com.music.MUZO.ui.player.rememberPlayerSkipMotion
-import com.music.MUZO.ui.player.PlayerPlayPauseGlyph
-import com.music.MUZO.ui.player.rememberPlayerPlayPauseMotion
-import com.music.MUZO.ui.player.AndroidMusicVideo
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.ui.components.floatingtabbar.FloatingTabBar
+import com.music.ONEFLIX.ui.components.floatingtabbar.FloatingTabBarDefaults
+import com.music.ONEFLIX.ui.components.floatingtabbar.FloatingTabBarScrollConnection
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.playback.MusicOnlyPlayback
+import com.music.ONEFLIX.ui.player.PlayerDock
+import com.music.ONEFLIX.ui.player.rememberPlayerSkipMotion
+import com.music.ONEFLIX.ui.player.PlayerPlayPauseGlyph
+import com.music.ONEFLIX.ui.player.rememberPlayerPlayPauseMotion
+import com.music.ONEFLIX.ui.player.AndroidMusicVideo
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.fillMaxSize
 
@@ -103,7 +103,7 @@ fun GlassNavBar(
     onNext: () -> Unit,
     onPrevious: () -> Unit,
     onExpand: () -> Unit,
-    /** @see com.music.MUZO.data.listentogether.ListenTogether.State.controlsLocked */
+    /** @see com.music.ONEFLIX.data.listentogether.ListenTogether.State.controlsLocked */
     controlsLocked: Boolean = false,
     onBlockedControl: () -> Unit = {},
     /** Where the player's artwork lands when it closes into this bar. */
@@ -134,7 +134,7 @@ fun GlassNavBar(
     val currentOnTabSelected by rememberUpdatedState(onTabSelected)
 
     // Search is the odd one out when collapsed: a circle of its own at the end
-    // of the row. It is the last tab in MUZO's order, which is where the
+    // of the row. It is the last tab in ONEFLIX's order, which is where the
     // shape wants it anyway. Expanded, it is folded back into the pill.
     val standaloneIndex = tabs.lastIndex
 

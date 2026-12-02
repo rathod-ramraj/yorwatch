@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationState
@@ -33,10 +33,10 @@ import androidx.compose.ui.graphics.vector.PathNode
 import androidx.compose.ui.graphics.vector.VectorPath
 import androidx.compose.ui.graphics.vector.toPath
 import androidx.compose.ui.unit.Dp
-import com.music.MUZO.sharedui.resources.Res
-import com.music.MUZO.sharedui.resources.ic_player_next
-import com.music.MUZO.sharedui.resources.ic_player_previous
-import com.music.MUZO.ui.rememberIsForeground
+import com.music.ONEFLIX.sharedui.resources.Res
+import com.music.ONEFLIX.sharedui.resources.ic_player_next
+import com.music.ONEFLIX.sharedui.resources.ic_player_previous
+import com.music.ONEFLIX.ui.rememberIsForeground
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.vectorResource

@@ -1,4 +1,4 @@
-package com.music.MUZO.data.sources
+package com.music.ONEFLIX.data.sources
 
 import android.security.NetworkSecurityPolicy
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull

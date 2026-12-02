@@ -23,7 +23,7 @@
    limitations under the License.
  */
 
-package com.music.MUZO.ui.components.backdrop.internal
+package com.music.ONEFLIX.ui.components.backdrop.internal
 
 import org.intellij.lang.annotations.Language
 

@@ -1,6 +1,6 @@
-package com.music.MUZO.data.backup
+package com.music.ONEFLIX.data.backup
 
-import com.music.MUZO.data.Http
+import com.music.ONEFLIX.data.Http
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
@@ -28,7 +28,7 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 /**
- * What MUZO asks of Google Drive — list its files, write one, read one,
+ * What ONEFLIX asks of Google Drive — list its files, write one, read one,
  * delete one — as plain REST calls into the hidden `appDataFolder`.
  *
  * Every file is small: a device's manifest, or one month of one device's
@@ -39,7 +39,7 @@ import java.util.concurrent.TimeUnit
 object DriveApi {
 
     /** The single shared file earlier builds wrote; still read, never written. */
-    const val LEGACY_FILE_NAME = "MUZO-backup.json.gz"
+    const val LEGACY_FILE_NAME = "ONEFLIX-backup.json.gz"
 
     private const val MIME = "application/gzip"
     private const val API = "https://www.googleapis.com/drive/v3"

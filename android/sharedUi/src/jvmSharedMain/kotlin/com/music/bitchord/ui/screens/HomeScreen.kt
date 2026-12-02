@@ -1,9 +1,9 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
-import com.music.MUZO.ui.components.trackArtSize
-import com.music.MUZO.ui.components.contextClick
-import com.music.MUZO.ui.AppUi
-import com.music.MUZO.sharedui.resources.*
+import com.music.ONEFLIX.ui.components.trackArtSize
+import com.music.ONEFLIX.ui.components.contextClick
+import com.music.ONEFLIX.ui.AppUi
+import com.music.ONEFLIX.sharedui.resources.*
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.DrawableResource
 import androidx.compose.foundation.Image
@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import com.music.MUZO.ui.components.longPressMenuClickable
+import com.music.ONEFLIX.ui.components.longPressMenuClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -29,7 +29,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import com.music.MUZO.ui.components.ShelfRow
+import com.music.ONEFLIX.ui.components.ShelfRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -61,34 +61,34 @@ import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.Storage
-import com.music.MUZO.ui.icons.MUZOIcons
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
 import coil3.compose.AsyncImage
-import com.music.MUZO.data.model.CARD_ART_PX
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.ROW_ART_PX
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.model.ShelfLayout
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.TopPick
-import com.music.MUZO.data.model.TopPickMood
-import com.music.MUZO.data.model.UiState
+import com.music.ONEFLIX.data.model.CARD_ART_PX
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.ROW_ART_PX
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.model.ShelfLayout
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.TopPick
+import com.music.ONEFLIX.data.model.TopPickMood
+import com.music.ONEFLIX.data.model.UiState
 import java.util.Locale
-import com.music.MUZO.data.model.artworkAt
-import com.music.MUZO.ui.components.MessageState
-import com.music.MUZO.ui.components.PAGE_GUTTER
-import com.music.MUZO.ui.components.RowMoreButton
-import com.music.MUZO.ui.components.PullToRefresh
-import com.music.MUZO.ui.components.SHELF_CARD_WIDTH
-import com.music.MUZO.ui.components.VideoThumbnails
-import com.music.MUZO.ui.components.SearchPlayingBars
-import com.music.MUZO.ui.components.SignInBanner
-import com.music.MUZO.ui.components.feedMoreSkeleton
-import com.music.MUZO.ui.components.feedSkeleton
-import com.music.MUZO.ui.components.recentlyPlayedSkeleton
-import com.music.MUZO.ui.components.thumbnailBorder
-import com.music.MUZO.ui.components.trackColumnWidth
-import com.music.MUZO.ui.player.MeshGradientBackground
-import com.music.MUZO.ui.player.MeshPalette
+import com.music.ONEFLIX.data.model.artworkAt
+import com.music.ONEFLIX.ui.components.MessageState
+import com.music.ONEFLIX.ui.components.PAGE_GUTTER
+import com.music.ONEFLIX.ui.components.RowMoreButton
+import com.music.ONEFLIX.ui.components.PullToRefresh
+import com.music.ONEFLIX.ui.components.SHELF_CARD_WIDTH
+import com.music.ONEFLIX.ui.components.VideoThumbnails
+import com.music.ONEFLIX.ui.components.SearchPlayingBars
+import com.music.ONEFLIX.ui.components.SignInBanner
+import com.music.ONEFLIX.ui.components.feedMoreSkeleton
+import com.music.ONEFLIX.ui.components.feedSkeleton
+import com.music.ONEFLIX.ui.components.recentlyPlayedSkeleton
+import com.music.ONEFLIX.ui.components.thumbnailBorder
+import com.music.ONEFLIX.ui.components.trackColumnWidth
+import com.music.ONEFLIX.ui.player.MeshGradientBackground
+import com.music.ONEFLIX.ui.player.MeshPalette
 
 /** How far the Listen now heading and feed sit above the shared top inset. */
 private val HOME_TITLE_LIFT = 28.dp
@@ -99,7 +99,7 @@ private const val RECENT_TRACKS_PER_COLUMN = 4
 private fun List<ShelfItem>.playingItemMatcher(song: Song?): (ShelfItem) -> Boolean {
     song ?: return { false }
     // The card that was played, when the shelf holds it, and only that one —
-    // see [com.music.MUZO.data.model.playingRowMatcher], which rows use.
+    // see [com.music.ONEFLIX.data.model.playingRowMatcher], which rows use.
     if (any { it.videoId == song.videoId }) return { it.videoId == song.videoId }
     val byName = firstOrNull { it.videoId != null && it.title == song.title && it.subtitle == song.artist }
         ?: return { false }
@@ -931,7 +931,7 @@ internal fun ShelfCard(
     onClick: () -> Unit,
     onLongPress: (() -> Unit)? = null,
     modifier: Modifier = Modifier.width(SHELF_CARD_WIDTH),
-    /** Set on a Library playlist card that's in [AppSettings.pinnedPlaylists][com.music.MUZO.data.settings.AppSettings.pinnedPlaylists]. */
+    /** Set on a Library playlist card that's in [AppSettings.pinnedPlaylists][com.music.ONEFLIX.data.settings.AppSettings.pinnedPlaylists]. */
     isPinned: Boolean = false,
     isCurrent: Boolean = false,
     isPlaying: Boolean = false,
@@ -958,7 +958,7 @@ internal fun ShelfCard(
                         blurRadius = 24.dp,
                     )
                     Icon(
-                        imageVector = MUZOIcons.Download,
+                        imageVector = ONEFLIXIcons.Download,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(40.dp),
@@ -1011,7 +1011,7 @@ internal fun ShelfCard(
         ) {
             if (isPinned) {
                 Icon(
-                    imageVector = MUZOIcons.Pin,
+                    imageVector = ONEFLIXIcons.Pin,
                     contentDescription = stringResource(Res.string.pinned),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(14.dp),

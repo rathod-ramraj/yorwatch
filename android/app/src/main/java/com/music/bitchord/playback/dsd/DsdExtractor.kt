@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.dsd
+package com.music.ONEFLIX.playback.dsd
 
 import android.net.Uri
 import androidx.media3.common.C

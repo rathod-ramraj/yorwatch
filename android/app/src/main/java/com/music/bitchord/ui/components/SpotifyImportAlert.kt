@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,11 +36,11 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.music.MUZO.R
-import com.music.MUZO.data.model.PlaylistPrivacy
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.spotify.SpotifyImportTrack
-import com.music.MUZO.data.spotify.SpotifyImporter
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.model.PlaylistPrivacy
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.spotify.SpotifyImportTrack
+import com.music.ONEFLIX.data.spotify.SpotifyImporter
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import kotlinx.coroutines.CancellationException

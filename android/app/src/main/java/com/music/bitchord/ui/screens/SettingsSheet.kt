@@ -1,7 +1,7 @@
-package com.music.MUZO.ui.screens
+package com.music.ONEFLIX.ui.screens
 
-import com.music.MUZO.ui.icons.SfIcons
-import com.music.MUZO.wear.WatchInstaller
+import com.music.ONEFLIX.ui.icons.SfIcons
+import com.music.ONEFLIX.wear.WatchInstaller
 import android.content.Context
 import androidx.annotation.StringRes
 import android.content.Intent
@@ -83,7 +83,7 @@ import androidx.compose.material.icons.rounded.Wifi
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
-import com.music.MUZO.data.lyrics.translationLanguageName
+import com.music.ONEFLIX.data.lyrics.translationLanguageName
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -92,7 +92,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
-import com.music.MUZO.ui.components.IosSwitch
+import com.music.ONEFLIX.ui.components.IosSwitch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -131,8 +131,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.viewinterop.AndroidView
-import com.music.MUZO.AppIcon
-import com.music.MUZO.AppName
+import com.music.ONEFLIX.AppIcon
+import com.music.ONEFLIX.AppName
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -147,36 +147,36 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.SingletonImageLoader
 import coil3.compose.AsyncImage
-import com.music.MUZO.ui.components.PillSegmentedControl
-import com.music.MUZO.ui.components.isGlassSupported
-import com.music.MUZO.ui.components.languageDisplayNameRes
-import com.music.MUZO.ui.components.MessageState
-import com.music.MUZO.ui.components.SearchField
-import com.music.MUZO.ui.components.thumbnailBorder
-import com.music.MUZO.ui.performance.resolvePerformanceRefreshRate
-import com.music.MUZO.ui.performance.supportedPerformanceRefreshRates
-import com.music.MUZO.data.model.Account
-import com.music.MUZO.data.LocalMediaRepository
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.scrobbling.LastFM
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.OutputPcmMode
-import com.music.MUZO.data.settings.BitPerfectMode
-import com.music.MUZO.playback.AudioOutputStatus
-import com.music.MUZO.playback.audio.bitperfect.BitPerfectOutput
-import com.music.MUZO.data.settings.AutomixPerformanceMode
-import com.music.MUZO.playback.smart.AutomixModels
-import com.music.MUZO.R
-import com.music.MUZO.data.sources.DeviceCodecs
-import com.music.MUZO.data.settings.AudioQuality
-import com.music.MUZO.data.settings.DownloadQuality
-import com.music.MUZO.data.settings.ThemeMode
-import com.music.MUZO.data.settings.AppFont
-import com.music.MUZO.data.settings.PlayerTheme
-import com.music.MUZO.data.stats.Backup
-import com.music.MUZO.playback.AudioCache
-import com.music.MUZO.ui.player.fullBleedArtworkAvailable
+import com.music.ONEFLIX.ui.components.PillSegmentedControl
+import com.music.ONEFLIX.ui.components.isGlassSupported
+import com.music.ONEFLIX.ui.components.languageDisplayNameRes
+import com.music.ONEFLIX.ui.components.MessageState
+import com.music.ONEFLIX.ui.components.SearchField
+import com.music.ONEFLIX.ui.components.thumbnailBorder
+import com.music.ONEFLIX.ui.performance.resolvePerformanceRefreshRate
+import com.music.ONEFLIX.ui.performance.supportedPerformanceRefreshRates
+import com.music.ONEFLIX.data.model.Account
+import com.music.ONEFLIX.data.LocalMediaRepository
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.scrobbling.LastFM
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.OutputPcmMode
+import com.music.ONEFLIX.data.settings.BitPerfectMode
+import com.music.ONEFLIX.playback.AudioOutputStatus
+import com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectOutput
+import com.music.ONEFLIX.data.settings.AutomixPerformanceMode
+import com.music.ONEFLIX.playback.smart.AutomixModels
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.sources.DeviceCodecs
+import com.music.ONEFLIX.data.settings.AudioQuality
+import com.music.ONEFLIX.data.settings.DownloadQuality
+import com.music.ONEFLIX.data.settings.ThemeMode
+import com.music.ONEFLIX.data.settings.AppFont
+import com.music.ONEFLIX.data.settings.PlayerTheme
+import com.music.ONEFLIX.data.stats.Backup
+import com.music.ONEFLIX.playback.AudioCache
+import com.music.ONEFLIX.ui.player.fullBleedArtworkAvailable
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import java.util.Locale
@@ -517,7 +517,7 @@ fun SettingsScreen(
             // it switched the *module source* on and off, not lossless. Sources
             // above lists that as the module's own row now. Lossless itself is no
             // longer a setting at all — see
-            // [SourceResolver.requestForNow][com.music.MUZO.data.sources.SourceResolver.requestForNow].
+            // [SourceResolver.requestForNow][com.music.ONEFLIX.data.sources.SourceResolver.requestForNow].
             SearchableSettingsGroup(search, header = stringResource(R.string.audio_quality)) {
                 val sourceTitle = stringResource(R.string.source)
                 val sourceSubtitle = stringResource(R.string.sources_subtitle)
@@ -571,7 +571,7 @@ fun SettingsScreen(
                 //
                 // Greyed rather than hidden where the device can't decode E-AC-3.
                 // A missing row reads as a feature the app doesn't have; a disabled
-                // one with a reason under it is the difference between "MUZO
+                // one with a reason under it is the difference between "ONEFLIX
                 // has no Atmos" and "this phone has no Dolby decoder", and only the
                 // second is true. The stored preference is left untouched either
                 // way — see [AppSettings.dolbyAtmos].
@@ -648,7 +648,7 @@ fun SettingsScreen(
                     title = exportDownloadsTitle,
                     checked = exportDownloads,
                     onCheckedChange = AppSettings::setExportDownloads,
-                    subtitle = "Music/MUZO".takeIf { exportDownloads },
+                    subtitle = "Music/ONEFLIX".takeIf { exportDownloads },
                 )
             }
             val syncPlaylistsTitle = stringResource(R.string.sync_downloaded_playlists)
@@ -1010,7 +1010,7 @@ fun SettingsScreen(
                 }
             }
             // The system panel is not listed here as well. A device with a
-            // Dolby or Dirac panel has something MUZO cannot reproduce and
+            // Dolby or Dirac panel has something ONEFLIX cannot reproduce and
             // keeps its row — but one level in, at the foot of the equaliser
             // screen, rather than as a second equaliser entry alongside ours.
             val equalizerTitle = stringResource(R.string.equalizer)
@@ -2008,7 +2008,7 @@ fun SettingsScreen(
         if (section == null && searchQuery.isBlank()) {
         Text(
             text = buildAnnotatedString {
-                append("MUZO $version  ")
+                append("ONEFLIX $version  ")
                 val linkStyles = TextLinkStyles(
                     style = SpanStyle(
                         color = MaterialTheme.colorScheme.primary,

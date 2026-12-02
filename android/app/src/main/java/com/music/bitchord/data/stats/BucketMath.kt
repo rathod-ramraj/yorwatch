@@ -1,4 +1,4 @@
-package com.music.MUZO.data.stats
+package com.music.ONEFLIX.data.stats
 
 import kotlinx.serialization.json.Json
 import java.security.MessageDigest

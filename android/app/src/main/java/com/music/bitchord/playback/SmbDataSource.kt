@@ -1,12 +1,12 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.net.Uri
 import androidx.media3.datasource.BaseDataSource
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSpec
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.smb.SmbClient
-import com.music.MUZO.data.smb.SmbConfig
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.smb.SmbClient
+import com.music.ONEFLIX.data.smb.SmbConfig
 import java.io.IOException
 
 /**
@@ -83,7 +83,7 @@ class SmbDataSource : BaseDataSource(/* isNetwork = */ true) {
     }
 
     internal fun displayPath(url: String): String? =
-        SmbConfig.relativePath(url, com.music.MUZO.data.smb.SmbAuth.share)
+        SmbConfig.relativePath(url, com.music.ONEFLIX.data.smb.SmbAuth.share)
 
     /** Routes `smb` to [SmbDataSource] and everything else to [downstream]. */
     class RoutingFactory(private val downstream: DataSource.Factory) : DataSource.Factory {

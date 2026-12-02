@@ -1,8 +1,8 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.playback.smart.AutomixAnalysisSource
-import com.music.MUZO.playback.QualityUpgrade
-import com.music.MUZO.data.sources.StreamFormat
+import com.music.ONEFLIX.playback.smart.AutomixAnalysisSource
+import com.music.ONEFLIX.playback.QualityUpgrade
+import com.music.ONEFLIX.data.sources.StreamFormat
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
 import org.junit.Test
@@ -25,7 +25,7 @@ class AutomixAnalysisSourceTest {
 
     @Test
     fun `second quality upgrade gets a new rendition marker`() {
-        val jio = QualityUpgrade.upgradedUri("MUZO://watch?v=video")
+        val jio = QualityUpgrade.upgradedUri("ONEFLIX://watch?v=video")
         val lossless = QualityUpgrade.upgradedUri(jio)
         assertTrue(jio.endsWith("q=hifi"))
         assertTrue(lossless.endsWith("q=hifi-2"))

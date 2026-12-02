@@ -1,8 +1,8 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.sources.SourceConfig
-import com.music.MUZO.data.sources.SourceKind
-import com.music.MUZO.data.sources.SourceRegistry
+import com.music.ONEFLIX.data.sources.SourceConfig
+import com.music.ONEFLIX.data.sources.SourceKind
+import com.music.ONEFLIX.data.sources.SourceRegistry
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull

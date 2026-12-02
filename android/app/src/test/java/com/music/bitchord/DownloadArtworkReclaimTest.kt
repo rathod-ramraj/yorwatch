@@ -1,10 +1,10 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.download.DownloadStore
-import com.music.MUZO.download.Downloads
-import com.music.MUZO.download.MediaTagger
-import com.music.MUZO.download.SavedCollection
-import com.music.MUZO.download.SavedSongMetadata
+import com.music.ONEFLIX.download.DownloadStore
+import com.music.ONEFLIX.download.Downloads
+import com.music.ONEFLIX.download.MediaTagger
+import com.music.ONEFLIX.download.SavedCollection
+import com.music.ONEFLIX.download.SavedSongMetadata
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule

@@ -1,4 +1,4 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import androidx.media3.common.Player
 import org.junit.Assert.assertFalse

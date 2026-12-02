@@ -1,14 +1,14 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.listentogether.JamInviteLink
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.listentogether.ProbeResult
-import com.music.MUZO.data.listentogether.ServerConnectionState
-import com.music.MUZO.data.listentogether.ServerUrlError
-import com.music.MUZO.data.listentogether.ServerUrlValidationResult
-import com.music.MUZO.data.listentogether.health
-import com.music.MUZO.data.listentogether.isFallback
-import com.music.MUZO.data.listentogether.latencyMs
+import com.music.ONEFLIX.data.listentogether.JamInviteLink
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.listentogether.ProbeResult
+import com.music.ONEFLIX.data.listentogether.ServerConnectionState
+import com.music.ONEFLIX.data.listentogether.ServerUrlError
+import com.music.ONEFLIX.data.listentogether.ServerUrlValidationResult
+import com.music.ONEFLIX.data.listentogether.health
+import com.music.ONEFLIX.data.listentogether.isFallback
+import com.music.ONEFLIX.data.listentogether.latencyMs
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -77,25 +77,25 @@ class JamInviteLinkTest {
     @Test
     fun `builds custom scheme URL`() {
         assertEquals(
-            "MUZO://party/ABC123?server=https%3A%2F%2Fmy-party.onrender.com",
+            "ONEFLIX://party/ABC123?server=https%3A%2F%2Fmy-party.onrender.com",
             JamInviteLink.schemeUrl("abc123", "https://my-party.onrender.com"),
         )
         assertEquals(
-            "MUZO://party/ABC123",
+            "ONEFLIX://party/ABC123",
             JamInviteLink.schemeUrl("abc123", null),
         )
     }
 
     @Test
     fun `parses custom scheme invite with server`() {
-        val invite = JamInviteLink.parseInvite("MUZO://party/a1b2c3?server=https%3A%2F%2Fmy-party.onrender.com")
+        val invite = JamInviteLink.parseInvite("ONEFLIX://party/a1b2c3?server=https%3A%2F%2Fmy-party.onrender.com")
         assertEquals("A1B2C3", invite?.code)
         assertEquals("https://my-party.onrender.com", invite?.serverUrl)
     }
 
     @Test
     fun `parses custom scheme invite without server`() {
-        val invite = JamInviteLink.parseInvite("MUZO://party/XYZ789")
+        val invite = JamInviteLink.parseInvite("ONEFLIX://party/XYZ789")
         assertEquals("XYZ789", invite?.code)
         assertNull(invite?.serverUrl)
     }
@@ -109,17 +109,17 @@ class JamInviteLinkTest {
 
     @Test
     fun `switch party result sealed hierarchy holds expected properties`() {
-        val success: com.music.MUZO.data.listentogether.ListenTogether.SwitchPartyResult =
-            com.music.MUZO.data.listentogether.ListenTogether.SwitchPartyResult.Success("ABC123")
-        val recovered: com.music.MUZO.data.listentogether.ListenTogether.SwitchPartyResult =
-            com.music.MUZO.data.listentogether.ListenTogether.SwitchPartyResult.TargetFailedRecovered("OLD123", "Party full")
-        val noParty: com.music.MUZO.data.listentogether.ListenTogether.SwitchPartyResult =
-            com.music.MUZO.data.listentogether.ListenTogether.SwitchPartyResult.TargetFailedNoParty("Connection refused")
+        val success: com.music.ONEFLIX.data.listentogether.ListenTogether.SwitchPartyResult =
+            com.music.ONEFLIX.data.listentogether.ListenTogether.SwitchPartyResult.Success("ABC123")
+        val recovered: com.music.ONEFLIX.data.listentogether.ListenTogether.SwitchPartyResult =
+            com.music.ONEFLIX.data.listentogether.ListenTogether.SwitchPartyResult.TargetFailedRecovered("OLD123", "Party full")
+        val noParty: com.music.ONEFLIX.data.listentogether.ListenTogether.SwitchPartyResult =
+            com.music.ONEFLIX.data.listentogether.ListenTogether.SwitchPartyResult.TargetFailedNoParty("Connection refused")
 
-        assertEquals("ABC123", (success as com.music.MUZO.data.listentogether.ListenTogether.SwitchPartyResult.Success).partyCode)
-        assertEquals("OLD123", (recovered as com.music.MUZO.data.listentogether.ListenTogether.SwitchPartyResult.TargetFailedRecovered).partyCode)
+        assertEquals("ABC123", (success as com.music.ONEFLIX.data.listentogether.ListenTogether.SwitchPartyResult.Success).partyCode)
+        assertEquals("OLD123", (recovered as com.music.ONEFLIX.data.listentogether.ListenTogether.SwitchPartyResult.TargetFailedRecovered).partyCode)
         assertEquals("Party full", recovered.targetError)
-        assertEquals("Connection refused", (noParty as com.music.MUZO.data.listentogether.ListenTogether.SwitchPartyResult.TargetFailedNoParty).targetError)
+        assertEquals("Connection refused", (noParty as com.music.ONEFLIX.data.listentogether.ListenTogether.SwitchPartyResult.TargetFailedNoParty).targetError)
     }
 
     // -------------------------------------------------------------------------
@@ -479,7 +479,7 @@ class JamInviteLinkTest {
         assertTrue(validatePayload(true, """{"ok":true,"serverMs":1789836652479}"""))
 
         // Catch-all root response (from invalid subpath like /1324/healthz)
-        assertFalse(validatePayload(true, """{"maxMembers":5,"parties":0,"serverMs":1789836644489,"service":"MUZO-listen-together"}"""))
+        assertFalse(validatePayload(true, """{"maxMembers":5,"parties":0,"serverMs":1789836644489,"service":"ONEFLIX-listen-together"}"""))
 
         // Captive portal / proxy HTML response
         assertFalse(validatePayload(true, "<!DOCTYPE html><html><body>Login Required</body></html>"))

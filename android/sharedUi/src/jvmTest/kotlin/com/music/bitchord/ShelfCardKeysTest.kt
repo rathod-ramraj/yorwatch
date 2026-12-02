@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.ui.screens.shelfCardKeys
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.ui.screens.shelfCardKeys
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

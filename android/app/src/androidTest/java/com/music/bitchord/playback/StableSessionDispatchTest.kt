@@ -1,4 +1,4 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.os.Looper
 import androidx.media3.common.ForwardingPlayer

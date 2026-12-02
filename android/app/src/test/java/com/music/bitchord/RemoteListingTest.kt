@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.data.remote.RemoteListing
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.data.remote.RemoteListing
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

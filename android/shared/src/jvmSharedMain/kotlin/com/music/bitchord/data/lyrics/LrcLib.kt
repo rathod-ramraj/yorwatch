@@ -1,6 +1,6 @@
-package com.music.MUZO.data.lyrics
+package com.music.ONEFLIX.data.lyrics
 
-import com.music.MUZO.data.Http
+import com.music.ONEFLIX.data.Http
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -25,7 +25,7 @@ import kotlin.math.abs
 object LrcLib {
 
     private const val BASE = "https://lrclib.net/api"
-    private const val AGENT = "MUZO (https://github.com/MUZO)"
+    private const val AGENT = "ONEFLIX (https://github.com/ONEFLIX)"
 
     private val json = Json { ignoreUnknownKeys = true }
 

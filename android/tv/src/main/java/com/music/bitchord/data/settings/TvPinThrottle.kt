@@ -1,4 +1,4 @@
-package com.music.MUZO.data.settings
+package com.music.ONEFLIX.data.settings
 
 import android.content.SharedPreferences
 import android.os.SystemClock

@@ -1,9 +1,9 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.sources.SourceResolver
-import com.music.MUZO.data.sources.TrackMatcher
-import com.music.MUZO.playback.QualityUpgrade
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.sources.SourceResolver
+import com.music.ONEFLIX.data.sources.TrackMatcher
+import com.music.ONEFLIX.playback.QualityUpgrade
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.haptics
+package com.music.ONEFLIX.ui.haptics
 
 import androidx.compose.runtime.Composable
 

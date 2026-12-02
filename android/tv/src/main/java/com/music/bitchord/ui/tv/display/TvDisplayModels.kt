@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.display
+package com.music.ONEFLIX.ui.tv.display
 
 import androidx.compose.runtime.Immutable
 

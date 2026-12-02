@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.replay.year
+package com.music.ONEFLIX.ui.replay.year
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -59,22 +59,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.ColorUtils
-import com.music.MUZO.R
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.data.model.CARD_ART_PX
-import com.music.MUZO.data.model.HEADER_ART_PX
-import com.music.MUZO.data.model.ROW_ART_PX
-import com.music.MUZO.ui.player.MeshPalette
-import com.music.MUZO.ui.replay.CHROME_HEIGHT
-import com.music.MUZO.ui.replay.Cover
-import com.music.MUZO.ui.replay.HeadlineRun
-import com.music.MUZO.ui.replay.ReplayRow
-import com.music.MUZO.ui.replay.albumRows
-import com.music.MUZO.ui.replay.artistRows
-import com.music.MUZO.ui.replay.formatDay
-import com.music.MUZO.ui.replay.formatHour
-import com.music.MUZO.ui.replay.grouped
-import com.music.MUZO.ui.replay.songRows
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.data.model.CARD_ART_PX
+import com.music.ONEFLIX.data.model.HEADER_ART_PX
+import com.music.ONEFLIX.data.model.ROW_ART_PX
+import com.music.ONEFLIX.ui.player.MeshPalette
+import com.music.ONEFLIX.ui.replay.CHROME_HEIGHT
+import com.music.ONEFLIX.ui.replay.Cover
+import com.music.ONEFLIX.ui.replay.HeadlineRun
+import com.music.ONEFLIX.ui.replay.ReplayRow
+import com.music.ONEFLIX.ui.replay.albumRows
+import com.music.ONEFLIX.ui.replay.artistRows
+import com.music.ONEFLIX.ui.replay.formatDay
+import com.music.ONEFLIX.ui.replay.formatHour
+import com.music.ONEFLIX.ui.replay.grouped
+import com.music.ONEFLIX.ui.replay.songRows
 import java.time.LocalDate
 import java.time.format.TextStyle as DateTextStyle
 import kotlin.math.PI

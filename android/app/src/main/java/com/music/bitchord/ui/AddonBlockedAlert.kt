@@ -1,13 +1,13 @@
-package com.music.MUZO.ui
+package com.music.ONEFLIX.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import com.music.MUZO.R
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.AudioQuality
-import com.music.MUZO.data.sources.SourceRegistry
-import com.music.MUZO.ui.components.InfoAlert
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.AudioQuality
+import com.music.ONEFLIX.data.sources.SourceRegistry
+import com.music.ONEFLIX.ui.components.InfoAlert
 import dev.chrisbanes.haze.HazeState
 
 /**

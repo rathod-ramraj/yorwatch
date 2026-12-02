@@ -1,23 +1,23 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.jiosaavn.RawSongItem
-import com.music.MUZO.data.jiosaavn.prioritizeExplicit
-import com.music.MUZO.data.jiosaavn.selectBestSaavnStream
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.sources.DeviceCodecs
-import com.music.MUZO.data.sources.ModuleSource
-import com.music.MUZO.data.sources.MusicSource
-import com.music.MUZO.data.sources.SourceConfig
-import com.music.MUZO.data.sources.SourceHealth
-import com.music.MUZO.data.sources.SourceKind
-import com.music.MUZO.data.sources.SourceRegistry
-import com.music.MUZO.data.sources.SourceResolver
-import com.music.MUZO.data.sources.SourceStream
-import com.music.MUZO.data.sources.StreamFormat
-import com.music.MUZO.data.sources.StreamRequest
-import com.music.MUZO.data.sources.TrackMatcher
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.jiosaavn.RawSongItem
+import com.music.ONEFLIX.data.jiosaavn.prioritizeExplicit
+import com.music.ONEFLIX.data.jiosaavn.selectBestSaavnStream
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.sources.DeviceCodecs
+import com.music.ONEFLIX.data.sources.ModuleSource
+import com.music.ONEFLIX.data.sources.MusicSource
+import com.music.ONEFLIX.data.sources.SourceConfig
+import com.music.ONEFLIX.data.sources.SourceHealth
+import com.music.ONEFLIX.data.sources.SourceKind
+import com.music.ONEFLIX.data.sources.SourceRegistry
+import com.music.ONEFLIX.data.sources.SourceResolver
+import com.music.ONEFLIX.data.sources.SourceStream
+import com.music.ONEFLIX.data.sources.StreamFormat
+import com.music.ONEFLIX.data.sources.StreamRequest
+import com.music.ONEFLIX.data.sources.TrackMatcher
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
@@ -1997,7 +1997,7 @@ class SourcesTest {
     fun `rejects a stream URL the player's own parser would refuse`() {
         assertTrue(ModuleSource.malformed("/mediatracks/blob/0.mp4"))
         assertTrue(ModuleSource.malformed("sp-ad-fa.audio.tidal.com/mediatracks/blob/0.mp4"))
-        assertTrue(ModuleSource.malformed("MUZO://watch?v=rpemDBaFK0c"))
+        assertTrue(ModuleSource.malformed("ONEFLIX://watch?v=rpemDBaFK0c"))
         assertTrue(ModuleSource.malformed(""))
         // A module returning its error text, or nothing, in the URL field.
         assertTrue(ModuleSource.malformed("undefined"))
@@ -2011,7 +2011,7 @@ class SourcesTest {
      */
     @Test
     fun `refuses to let a module point the player at anything but http`() {
-        assertTrue(ModuleSource.malformed("file:///data/data/com.music.MUZO/files/x.flac"))
+        assertTrue(ModuleSource.malformed("file:///data/data/com.music.ONEFLIX/files/x.flac"))
         assertTrue(ModuleSource.malformed("content://media/external/audio/media/42"))
         assertTrue(ModuleSource.malformed("ftp://cdn.example.com/f.mp3"))
     }

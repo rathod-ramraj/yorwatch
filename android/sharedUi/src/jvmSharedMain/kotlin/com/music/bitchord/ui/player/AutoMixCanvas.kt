@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -13,15 +13,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.unit.IntSize
-import com.music.MUZO.data.canvas.CanvasArtwork
-import com.music.MUZO.data.canvas.CanvasSource
-import com.music.MUZO.data.model.QueueEntryIdentity
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.playback.AutoMixArtworkTuning
-import com.music.MUZO.playback.AutoMixVisualPhase
-import com.music.MUZO.playback.AutoMixVisualState
-import com.music.MUZO.ui.graphics.smootherStep
-import com.music.MUZO.ui.rememberIsForeground
+import com.music.ONEFLIX.data.canvas.CanvasArtwork
+import com.music.ONEFLIX.data.canvas.CanvasSource
+import com.music.ONEFLIX.data.model.QueueEntryIdentity
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.playback.AutoMixArtworkTuning
+import com.music.ONEFLIX.playback.AutoMixVisualPhase
+import com.music.ONEFLIX.playback.AutoMixVisualState
+import com.music.ONEFLIX.ui.graphics.smootherStep
+import com.music.ONEFLIX.ui.rememberIsForeground
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay

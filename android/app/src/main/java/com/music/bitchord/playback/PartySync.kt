@@ -1,14 +1,14 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.os.SystemClock
 import androidx.media3.common.Player
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.listentogether.PartyTrack
-import com.music.MUZO.data.listentogether.partyQueueIndexOf
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.sources.TrackMatcher
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.listentogether.PartyTrack
+import com.music.ONEFLIX.data.listentogether.partyQueueIndexOf
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.sources.TrackMatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -677,7 +677,7 @@ class PartySync(
             val queue = if (index >= 0) partyQueue else listOf(track)
             val startIndex = if (index >= 0) index else 0
             // Off the main thread: building an item resolves artwork sizes and
-            // asks [com.music.MUZO.download.Downloads] whether each track is
+            // asks [com.music.ONEFLIX.download.Downloads] whether each track is
             // already on disk, which is a stat per downloaded song. See
             // [MediaController.playSongs], which moves it for the same reason.
             val items = withContext(Dispatchers.Default) { queue.map { it.toSong().toMediaItem() } }

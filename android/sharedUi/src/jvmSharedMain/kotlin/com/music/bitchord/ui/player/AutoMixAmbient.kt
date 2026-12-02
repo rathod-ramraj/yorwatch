@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -7,10 +7,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.graphics.ImageBitmap
-import com.music.MUZO.data.model.QueueEntryIdentity
-import com.music.MUZO.playback.AutoMixArtworkTuning
-import com.music.MUZO.playback.AutoMixVisualPhase
-import com.music.MUZO.playback.AutoMixVisualState
+import com.music.ONEFLIX.data.model.QueueEntryIdentity
+import com.music.ONEFLIX.playback.AutoMixArtworkTuning
+import com.music.ONEFLIX.playback.AutoMixVisualPhase
+import com.music.ONEFLIX.playback.AutoMixVisualState
 
 /** Main-only: retain the actual prepared results, independently of Coil and the URL caches. */
 internal class PreparedAutoMixAmbient(val generation: Long, val resolvedUrl: String) {

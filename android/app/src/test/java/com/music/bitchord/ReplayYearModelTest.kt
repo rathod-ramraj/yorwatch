@@ -1,15 +1,15 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.stats.RankedEntry
-import com.music.MUZO.data.stats.RankedSong
-import com.music.MUZO.data.stats.ReplayMonthTop
-import com.music.MUZO.data.stats.ReplayPeriod
-import com.music.MUZO.data.stats.ReplaySummary
-import com.music.MUZO.data.stats.ReplayYearData
-import com.music.MUZO.ui.replay.year.ListeningPersonality
-import com.music.MUZO.ui.replay.year.ReplayYear
-import com.music.MUZO.ui.replay.year.YearSlide
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.stats.RankedEntry
+import com.music.ONEFLIX.data.stats.RankedSong
+import com.music.ONEFLIX.data.stats.ReplayMonthTop
+import com.music.ONEFLIX.data.stats.ReplayPeriod
+import com.music.ONEFLIX.data.stats.ReplaySummary
+import com.music.ONEFLIX.data.stats.ReplayYearData
+import com.music.ONEFLIX.ui.replay.year.ListeningPersonality
+import com.music.ONEFLIX.ui.replay.year.ReplayYear
+import com.music.ONEFLIX.ui.replay.year.YearSlide
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals

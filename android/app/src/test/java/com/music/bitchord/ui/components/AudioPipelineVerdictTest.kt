@@ -1,6 +1,6 @@
-package com.music.MUZO.ui.components
+package com.music.ONEFLIX.ui.components
 
-import com.music.MUZO.playback.audio.bitperfect.BitPerfectOutput
+import com.music.ONEFLIX.playback.audio.bitperfect.BitPerfectOutput
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

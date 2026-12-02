@@ -1,10 +1,10 @@
-package com.music.MUZO.data.discord
+package com.music.ONEFLIX.data.discord
 
-import com.music.MUZO.data.NerdStats
+import com.music.ONEFLIX.data.NerdStats
 import java.util.Locale
 
 /**
- * The optional audio line shown on MUZO's Discord activity card.
+ * The optional audio line shown on ONEFLIX's Discord activity card.
  *
  * Only premium formats earn a line. The values are the decoder's measured
  * figures from [NerdStats], never the quality a source merely advertised, so a

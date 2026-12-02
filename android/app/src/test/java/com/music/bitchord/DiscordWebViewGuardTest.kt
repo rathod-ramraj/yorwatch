@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.auth.isAllowedDiscordWebUrl
-import com.music.MUZO.auth.isDiscordTokenShape
+import com.music.ONEFLIX.auth.isAllowedDiscordWebUrl
+import com.music.ONEFLIX.auth.isDiscordTokenShape
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

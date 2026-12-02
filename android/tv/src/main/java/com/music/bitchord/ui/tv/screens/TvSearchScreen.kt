@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.screens
+package com.music.ONEFLIX.ui.tv.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,30 +34,30 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.media3.session.MediaController
-import com.music.MUZO.data.model.BrowseItem
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.EntityType
-import com.music.MUZO.data.model.SearchFilter
-import com.music.MUZO.data.model.SearchHistoryEntity
-import com.music.MUZO.data.model.SearchResult
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.playback.playSongs
-import com.music.MUZO.ui.MainViewModel
-import com.music.MUZO.ui.tv.components.TvActivityIndicator
-import com.music.MUZO.ui.tv.components.TvButton
-import com.music.MUZO.ui.tv.components.TvChromeScrollEffect
-import com.music.MUZO.ui.tv.components.TvEmptyState
-import com.music.MUZO.ui.tv.components.TvErrorState
-import com.music.MUZO.ui.tv.components.TvListRow
-import com.music.MUZO.ui.tv.components.TvLockup
-import com.music.MUZO.ui.tv.components.TvSegmented
-import com.music.MUZO.ui.tv.components.TvShelf
-import com.music.MUZO.ui.tv.components.TvShelfTitle
-import com.music.MUZO.ui.tv.components.TvSongRow
-import com.music.MUZO.ui.tv.components.TvTextField
-import com.music.MUZO.ui.tv.dialogs.TvSongMenu
-import com.music.MUZO.ui.tv.theme.TvDimensions
+import com.music.ONEFLIX.data.model.BrowseItem
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.EntityType
+import com.music.ONEFLIX.data.model.SearchFilter
+import com.music.ONEFLIX.data.model.SearchHistoryEntity
+import com.music.ONEFLIX.data.model.SearchResult
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.playback.playSongs
+import com.music.ONEFLIX.ui.MainViewModel
+import com.music.ONEFLIX.ui.tv.components.TvActivityIndicator
+import com.music.ONEFLIX.ui.tv.components.TvButton
+import com.music.ONEFLIX.ui.tv.components.TvChromeScrollEffect
+import com.music.ONEFLIX.ui.tv.components.TvEmptyState
+import com.music.ONEFLIX.ui.tv.components.TvErrorState
+import com.music.ONEFLIX.ui.tv.components.TvListRow
+import com.music.ONEFLIX.ui.tv.components.TvLockup
+import com.music.ONEFLIX.ui.tv.components.TvSegmented
+import com.music.ONEFLIX.ui.tv.components.TvShelf
+import com.music.ONEFLIX.ui.tv.components.TvShelfTitle
+import com.music.ONEFLIX.ui.tv.components.TvSongRow
+import com.music.ONEFLIX.ui.tv.components.TvTextField
+import com.music.ONEFLIX.ui.tv.dialogs.TvSongMenu
+import com.music.ONEFLIX.ui.tv.theme.TvDimensions
 import kotlinx.coroutines.launch
 
 private val SearchFilters = listOf(
@@ -263,14 +263,14 @@ fun TvSearchScreen(
  * a grid of lockups — with a Clear on its heading.
  */
 private fun LazyListScope.idleContent(
-    history: List<com.music.MUZO.data.model.SearchHistoryEntity>,
-    onHistory: (com.music.MUZO.data.model.SearchHistoryEntity) -> Unit,
+    history: List<com.music.ONEFLIX.data.model.SearchHistoryEntity>,
+    onHistory: (com.music.ONEFLIX.data.model.SearchHistoryEntity) -> Unit,
     onClearHistory: () -> Unit,
 ) {
     if (history.isEmpty()) {
         item(key = "idleEmpty") {
             TvEmptyState(
-                title = "Search MUZO",
+                title = "Search ONEFLIX",
                 message = "Find songs, albums, artists and playlists.",
                 modifier = Modifier.height(240.dp),
             )

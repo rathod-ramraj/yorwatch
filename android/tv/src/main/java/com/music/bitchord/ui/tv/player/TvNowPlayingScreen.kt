@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.tv.player
+package com.music.ONEFLIX.ui.tv.player
 
 import android.view.KeyEvent
 import androidx.activity.compose.BackHandler
@@ -34,15 +34,15 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
-import com.music.MUZO.data.LikeState
-import com.music.MUZO.data.model.LikeStatus
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.TvSettings
-import com.music.MUZO.playback.PlayerState
-import com.music.MUZO.playback.toggleAutoplay
-import com.music.MUZO.playback.toggleShuffle
-import com.music.MUZO.ui.MainViewModel
-import com.music.MUZO.ui.tv.dialogs.TvSongActionMenuDialog
+import com.music.ONEFLIX.data.LikeState
+import com.music.ONEFLIX.data.model.LikeStatus
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.TvSettings
+import com.music.ONEFLIX.playback.PlayerState
+import com.music.ONEFLIX.playback.toggleAutoplay
+import com.music.ONEFLIX.playback.toggleShuffle
+import com.music.ONEFLIX.ui.MainViewModel
+import com.music.ONEFLIX.ui.tv.dialogs.TvSongActionMenuDialog
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -101,7 +101,7 @@ fun TvNowPlayingScreen(
     val lyricsChecked by viewModel.lyricsChecked.collectAsState()
     val likeOverrides by LikeState.overrides.collectAsState()
     val isLiked = likeOverrides[song.videoId] == LikeStatus.LIKE
-    val shuffle by com.music.MUZO.playback.QueueShuffle.enabled.collectAsState()
+    val shuffle by com.music.ONEFLIX.playback.QueueShuffle.enabled.collectAsState()
     val autoplay by AppSettings.autoplay.collectAsState()
     val playerStyle by TvSettings.tvPlayerStyle.collectAsState()
 

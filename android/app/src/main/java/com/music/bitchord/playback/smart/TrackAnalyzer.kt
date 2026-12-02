@@ -21,7 +21,7 @@
  * with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.music.MUZO.playback.smart
+package com.music.ONEFLIX.playback.smart
 
 import android.content.Context
 import android.media.MediaDataSource
@@ -32,15 +32,15 @@ import android.os.Process
 import android.os.SystemClock
 import android.util.Log
 import androidx.media3.common.util.UnstableApi
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.model.SearchFilter
-import com.music.MUZO.data.model.SearchResult
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.AutomixPerformanceMode
-import com.music.MUZO.data.sources.SourceResolver
-import com.music.MUZO.data.sources.TrackMatcher
-import com.music.MUZO.playback.AudioCache
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.model.SearchFilter
+import com.music.ONEFLIX.data.model.SearchResult
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.AutomixPerformanceMode
+import com.music.ONEFLIX.data.sources.SourceResolver
+import com.music.ONEFLIX.data.sources.TrackMatcher
+import com.music.ONEFLIX.playback.AudioCache
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -90,7 +90,7 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
     /**
      * Whether analysis is switched off entirely right now.
      *
-     * A party never mixes — [com.music.MUZO.playback.CrossfadeController]
+     * A party never mixes — [com.music.ONEFLIX.playback.CrossfadeController]
      * refuses to plan a transition while one is running, because every member
      * would start the next track at a moment their own copy of the audio
      * decided on. Measuring for a transition that cannot happen is then pure
@@ -224,7 +224,7 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
     private fun discardsOf(key: String): Int = discarded[key] ?: 0
 
     private val executor = Executors.newSingleThreadExecutor { runnable ->
-        Thread(runnable, "MUZO-smart-analysis").apply {
+        Thread(runnable, "ONEFLIX-smart-analysis").apply {
             isDaemon = true
             priority = Thread.NORM_PRIORITY
         }
@@ -894,7 +894,7 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
         return null
     }
 
-    private suspend fun findYouTubeMatch(target: TrackMatcher.Target): com.music.MUZO.data.model.Song? {
+    private suspend fun findYouTubeMatch(target: TrackMatcher.Target): com.music.ONEFLIX.data.model.Song? {
         if (target.title.isBlank()) return null
         for (query in TrackMatcher.queries(target)) {
             val candidates = YtMusicRepository.search(query, SearchFilter.SONGS)
@@ -1478,7 +1478,7 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
         fromSeconds: Double,
         toSeconds: Double,
         sampleRate: Int,
-    ): com.music.MUZO.playback.loopmix.LoopRegion? {
+    ): com.music.ONEFLIX.playback.loopmix.LoopRegion? {
         if (uri.getQueryParameter("v") == null && uri.authority == "source") return null
         val began = SystemClock.elapsedRealtime()
         val copy = runCatching { copyToRead(trackId, uri, durationSeconds) }.getOrNull() ?: return null
@@ -1502,7 +1502,7 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
                 "got ${"%.3f".format(Locale.ROOT, start)}s + ${"%.2f".format(Locale.ROOT, left.size / rate)}s " +
                 "at ${stereo.sampleRate.toInt()}->$sampleRate Hz in ${SystemClock.elapsedRealtime() - began}ms",
         )
-        return com.music.MUZO.playback.loopmix.LoopRegion(left, right, start)
+        return com.music.ONEFLIX.playback.loopmix.LoopRegion(left, right, start)
     }
 
     /**
@@ -1559,7 +1559,7 @@ class TrackAnalyzer(private val context: Context, private val cache: AudioCache)
     }
 
     private companion object {
-        const val TAG = "MUZOTrackAnalyzer"
+        const val TAG = "ONEFLIXTrackAnalyzer"
 
         /**
          * What an unmeasured instant reads as. Below the policy's VOCAL_ACTIVE_THRESHOLD by

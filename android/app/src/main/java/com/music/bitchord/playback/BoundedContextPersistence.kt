@@ -1,11 +1,11 @@
-package com.music.MUZO.playback
+package com.music.ONEFLIX.playback
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.music.MUZO.data.model.ArtistRef
-import com.music.MUZO.data.model.PlaybackSourceType
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.model.ArtistRef
+import com.music.ONEFLIX.data.model.PlaybackSourceType
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.data.model.Song
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -657,7 +657,7 @@ object BoundedContextPersistence {
     private const val MAX_PHYSICAL_ENTRIES = 100_000
     private const val MAX_HISTORY = 25
     private const val MAX_CONTEXT_UPCOMING = 25
-    private const val PREFS_NAME = "MUZO_bounded_context"
+    private const val PREFS_NAME = "ONEFLIX_bounded_context"
     private const val KEY_STATE = "state"
     private const val KEY_CURRENT_ENTRY_ID = "current_entry_id"
     private const val KEY_POSITION = "position"

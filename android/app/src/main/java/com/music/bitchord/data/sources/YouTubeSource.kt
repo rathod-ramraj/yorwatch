@@ -1,10 +1,10 @@
-package com.music.MUZO.data.sources
+package com.music.ONEFLIX.data.sources
 
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.innertube.StreamResolver
-import com.music.MUZO.data.model.SearchFilter
-import com.music.MUZO.data.model.SearchResult
-import com.music.MUZO.data.model.Song
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.innertube.StreamResolver
+import com.music.ONEFLIX.data.model.SearchFilter
+import com.music.ONEFLIX.data.model.SearchResult
+import com.music.ONEFLIX.data.model.Song
 
 /**
  * YouTube Music, wrapped so it can be ordered alongside everything else.

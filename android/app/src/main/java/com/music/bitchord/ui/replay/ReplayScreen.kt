@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.replay
+package com.music.ONEFLIX.ui.replay
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -54,18 +54,18 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import com.music.MUZO.R
-import com.music.MUZO.data.model.ROW_ART_PX
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.artworkAt
-import com.music.MUZO.data.stats.ArtistFacts
-import com.music.MUZO.data.stats.ReplayPeriod
-import com.music.MUZO.data.stats.ReplaySummary
-import com.music.MUZO.ui.components.PAGE_GUTTER
-import com.music.MUZO.ui.icons.MUZOIcons
-import com.music.MUZO.ui.player.MeshGradientBackground
-import com.music.MUZO.ui.player.rememberArtworkColors
-import com.music.MUZO.ui.theme.AccentRed
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.model.ROW_ART_PX
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.artworkAt
+import com.music.ONEFLIX.data.stats.ArtistFacts
+import com.music.ONEFLIX.data.stats.ReplayPeriod
+import com.music.ONEFLIX.data.stats.ReplaySummary
+import com.music.ONEFLIX.ui.components.PAGE_GUTTER
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
+import com.music.ONEFLIX.ui.player.MeshGradientBackground
+import com.music.ONEFLIX.ui.player.rememberArtworkColors
+import com.music.ONEFLIX.ui.theme.AccentRed
 
 /** Whether the Replay page is being shown in dark mode (vs light). */
 @Composable
@@ -193,7 +193,7 @@ fun ReplayScreen(
                         )
                     }
                     item("open") {
-                        ReplayActionRow(MUZOIcons.Play, stringResource(R.string.play_your_replay), dark) {
+                        ReplayActionRow(ONEFLIXIcons.Play, stringResource(R.string.play_your_replay), dark) {
                             onOpenStory(ReplayStoryPage.INTRO)
                         }
                     }
@@ -291,7 +291,7 @@ private fun Heading(state: ReplayState, onPeriodChange: (ReplayPeriod) -> Unit, 
  * The four stretches a Replay can cover.
  *
  * Weeks and months rather than a date range, because that is the granularity the
- * listening is actually kept at — see [com.music.MUZO.data.stats.ListeningStats].
+ * listening is actually kept at — see [com.music.ONEFLIX.data.stats.ListeningStats].
  * A "last 30 days" chip would have to be answered from monthly totals, which
  * would make it a lie for the first thirty days of every month.
  */
@@ -430,7 +430,7 @@ private fun ReplayActionRow(icon: ImageVector, label: String, dark: Boolean, onC
             modifier = Modifier.weight(1f),
         )
         Icon(
-            imageVector = MUZOIcons.ChevronRight,
+            imageVector = ONEFLIXIcons.ChevronRight,
             contentDescription = null,
             tint = textColor.copy(alpha = 0.5f),
             modifier = Modifier.size(16.dp),
@@ -616,7 +616,7 @@ private fun EmptyReplay(period: ReplayPeriod, dark: Boolean) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Icon(
-            imageVector = MUZOIcons.Clock,
+            imageVector = ONEFLIXIcons.Clock,
             contentDescription = null,
             tint = emptyVariant,
             modifier = Modifier.size(44.dp),

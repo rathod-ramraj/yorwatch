@@ -1,9 +1,9 @@
-package com.music.MUZO.ui
+package com.music.ONEFLIX.ui
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.music.MUZO.data.canvas.CanvasArtwork
-import com.music.MUZO.data.settings.LibrarySort
+import com.music.ONEFLIX.data.canvas.CanvasArtwork
+import com.music.ONEFLIX.data.settings.LibrarySort
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.StateFlow
  * built from — need from the app around them: a handful of the user's settings
  * and which tracks are on disk. The phone answers from `AppSettings` and
  * `Downloads`, the desktop from its own stores; the pages read the same values
- * either way. Installed once at start, beside [com.music.MUZO.ui.player.PlayerPlatform].
+ * either way. Installed once at start, beside [com.music.ONEFLIX.ui.player.PlayerPlatform].
  */
 interface AppUiHost {
     /** A swipe on a track row plays it next rather than adding it to the end of the queue. */

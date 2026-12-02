@@ -1,8 +1,8 @@
-package com.music.MUZO.ui.replay.year
+package com.music.ONEFLIX.ui.replay.year
 
 import androidx.compose.runtime.snapshotFlow
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import android.content.Context
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
@@ -72,15 +72,15 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.R
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.ui.player.MeshGradientBackground
-import com.music.MUZO.ui.player.rememberArtworkColors
-import com.music.MUZO.ui.replay.BACK_ZONE
-import com.music.MUZO.ui.replay.Segment
-import com.music.MUZO.ui.replay.StoryFrame
-import com.music.MUZO.ui.replay.rotated
+import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.ui.player.MeshGradientBackground
+import com.music.ONEFLIX.ui.player.rememberArtworkColors
+import com.music.ONEFLIX.ui.replay.BACK_ZONE
+import com.music.ONEFLIX.ui.replay.Segment
+import com.music.ONEFLIX.ui.replay.StoryFrame
+import com.music.ONEFLIX.ui.replay.rotated
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
@@ -93,7 +93,7 @@ import kotlin.math.abs
  * scored with the best part of a song that belongs to it.
  *
  * It keeps everything the ordinary Replay story taught (see
- * [com.music.MUZO.ui.replay.ReplayStories]): the fixed 9:16 frame, the
+ * [com.music.ONEFLIX.ui.replay.ReplayStories]): the fixed 9:16 frame, the
  * artwork mesh rotated to a new colour per card, tap right for on and left for
  * back, hold to stop the clock, swipe, the share button on every card. What it
  * adds is motion and sound: the cards don't slide past, they arrive, and each
@@ -451,7 +451,7 @@ private fun YearChrome(
             )
             Spacer(Modifier.width(7.dp))
             Text(
-                text = "MUZO",
+                text = "ONEFLIX",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.W700,
                 color = Color.White.copy(alpha = 0.9f),
@@ -462,7 +462,7 @@ private fun YearChrome(
 
 /** The same backdrop as the ordinary Replay story, card for card. */
 @Composable
-private fun YearBackdrop(slide: YearSlide, palette: com.music.MUZO.ui.player.MeshPalette) {
+private fun YearBackdrop(slide: YearSlide, palette: com.music.ONEFLIX.ui.player.MeshPalette) {
     MeshGradientBackground(palette = palette, trackKey = slide.name, animated = false)
     Box(
         Modifier
@@ -479,7 +479,7 @@ private fun YearBackdrop(slide: YearSlide, palette: com.music.MUZO.ui.player.Mes
 
 /** The colours [slide] is drawn in: its song's artwork, turned to the card's own hue. */
 @Composable
-private fun paletteFor(year: ReplayYear, slide: YearSlide): com.music.MUZO.ui.player.MeshPalette {
+private fun paletteFor(year: ReplayYear, slide: YearSlide): com.music.ONEFLIX.ui.player.MeshPalette {
     val artwork = year.clips[slide]?.thumbnailUrl ?: year.data.summary.songs.firstOrNull()?.song?.thumbnailUrl
     return rememberArtworkColors(artwork).rotated(slide.hue)
 }

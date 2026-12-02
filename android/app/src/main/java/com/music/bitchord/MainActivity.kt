@@ -1,4 +1,4 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
 import android.Manifest
 import android.content.Context
@@ -77,9 +77,9 @@ import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Sort
 import androidx.compose.material.icons.rounded.Upgrade
-import com.music.MUZO.data.listentogether.ServerConnectionState
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.data.listentogether.ServerConnectionState
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -129,204 +129,204 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.music.MUZO.auth.DiscordLoginScreen
-import com.music.MUZO.auth.SpotifyLoginScreen
-import com.music.MUZO.auth.WebSessionMode
-import com.music.MUZO.auth.YtMusicLoginScreen
-import com.music.MUZO.data.AppUpdateChecker
-import com.music.MUZO.data.LocalMediaRepository
-import com.music.MUZO.data.listentogether.JamInviteLink
-import com.music.MUZO.data.listentogether.ListenTogether
-import com.music.MUZO.data.listentogether.partyQueueIndexOf
-import com.music.MUZO.data.NerdStats
-import com.music.MUZO.data.TrackLog
-import com.music.MUZO.data.innertube.InnertubeParser
-import com.music.MUZO.data.model.BrowseType
-import com.music.MUZO.data.model.HomeShelf
-import com.music.MUZO.data.model.LikeStatus
-import com.music.MUZO.data.model.PlaybackSourceType
-import com.music.MUZO.data.model.SearchFilter
-import com.music.MUZO.data.model.SearchResult
-import com.music.MUZO.data.model.ShelfItem
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.model.isUnresolvedSpotify
-import com.music.MUZO.data.model.UiState
-import com.music.MUZO.data.model.withoutVideos
-import com.music.MUZO.data.model.UserPlaylist
-import com.music.MUZO.data.model.EntityType
-import com.music.MUZO.data.model.SearchHistoryEntity
+import com.music.ONEFLIX.auth.DiscordLoginScreen
+import com.music.ONEFLIX.auth.SpotifyLoginScreen
+import com.music.ONEFLIX.auth.WebSessionMode
+import com.music.ONEFLIX.auth.YtMusicLoginScreen
+import com.music.ONEFLIX.data.AppUpdateChecker
+import com.music.ONEFLIX.data.LocalMediaRepository
+import com.music.ONEFLIX.data.listentogether.JamInviteLink
+import com.music.ONEFLIX.data.listentogether.ListenTogether
+import com.music.ONEFLIX.data.listentogether.partyQueueIndexOf
+import com.music.ONEFLIX.data.NerdStats
+import com.music.ONEFLIX.data.TrackLog
+import com.music.ONEFLIX.data.innertube.InnertubeParser
+import com.music.ONEFLIX.data.model.BrowseType
+import com.music.ONEFLIX.data.model.HomeShelf
+import com.music.ONEFLIX.data.model.LikeStatus
+import com.music.ONEFLIX.data.model.PlaybackSourceType
+import com.music.ONEFLIX.data.model.SearchFilter
+import com.music.ONEFLIX.data.model.SearchResult
+import com.music.ONEFLIX.data.model.ShelfItem
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.model.isUnresolvedSpotify
+import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.data.model.withoutVideos
+import com.music.ONEFLIX.data.model.UserPlaylist
+import com.music.ONEFLIX.data.model.EntityType
+import com.music.ONEFLIX.data.model.SearchHistoryEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.withContext
-import com.music.MUZO.data.model.durationMillis
-import com.music.MUZO.data.scrobbling.LastFM
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.settings.BitPerfectMode
-import com.music.MUZO.ui.AddonBlockedAlert
-import com.music.MUZO.data.settings.LibrarySort
-import com.music.MUZO.data.settings.ThemeMode
-import com.music.MUZO.ui.components.AccountProfileSelector
-import com.music.MUZO.ui.components.DacVolumeHud
-import com.music.MUZO.ui.components.DacVolumeKeys
-import com.music.MUZO.ui.components.LocalPlayingBarsMotion
-import com.music.MUZO.ui.components.handleDacVolumeKey
-import com.music.MUZO.ui.components.VolumeHud
-import com.music.MUZO.ui.navigation.AppDestination
-import com.music.MUZO.ui.navigation.AppRoute
-import com.music.MUZO.ui.screens.EqualizerPresetPage
-import com.music.MUZO.ui.screens.SettingsChoicePage
-import com.music.MUZO.ui.components.SpotifyImportAlert
-import com.music.MUZO.ui.screens.WearOsScreen
-import com.music.MUZO.ui.screens.DriveBackupScreen
-import com.music.MUZO.ui.screens.DriveDevicesScreen
-import com.music.MUZO.ui.screens.DriveBackupAlerts
-import com.music.MUZO.ui.screens.DriveBackupAlertsHost
-import com.music.MUZO.ui.screens.AccountAndScrobblingScreen
-import com.music.MUZO.ui.screens.DiscordDialog
-import com.music.MUZO.ui.screens.DiscordDialogHost
-import com.music.MUZO.ui.screens.DiscordScreen
-import com.music.MUZO.ui.screens.EqualizerScreen
-import com.music.MUZO.ui.screens.HistoryScreen
-import com.music.MUZO.ui.screens.LibraryReplayEntry
-import com.music.MUZO.ui.screens.libraryDeviceItems
-import com.music.MUZO.ui.screens.SPOTIFY_BROWSE_ID
-import com.music.MUZO.ui.screens.libraryLinks
-import com.music.MUZO.ui.screens.CACHE_FOLDER_BROWSE_ID
-import com.music.MUZO.ui.screens.ListenTogetherScreen
-import com.music.MUZO.ui.screens.PartyServerEditor
-import com.music.MUZO.ui.screens.SignatureApiEditor
-import com.music.MUZO.ui.screens.SettingsScreen
-import com.music.MUZO.ui.screens.SourceEditorAlert
-import com.music.MUZO.ui.screens.SourcesScreen
-import com.music.MUZO.data.sources.TrackMatcher
-import com.music.MUZO.ui.screens.SpotifyCanvasAuthScreen
-import com.music.MUZO.ui.screens.SpotifyLibraryScreen
-import com.music.MUZO.data.spotify.SPOTIFY_PAGE_PREFIX
-import com.music.MUZO.playback.AudioCache
-import com.music.MUZO.playback.LinkRequest
-import com.music.MUZO.playback.MusicLink
-import com.music.MUZO.playback.OriginalVersion
-import com.music.MUZO.playback.PlayerDeepLink
-import com.music.MUZO.playback.QueueBuilder
-import com.music.MUZO.playback.QueueCoordinator
-import com.music.MUZO.playback.QueueCoordinator.asQueueEntry
-import com.music.MUZO.playback.QueueShuffle
-import com.music.MUZO.playback.QueueSource
-import com.music.MUZO.playback.cast.CastController
-import com.music.MUZO.data.model.QueueTier
-import com.music.MUZO.playback.autoplayEnabledFor
-import com.music.MUZO.playback.autoplaySectionStart
-import com.music.MUZO.playback.beginRadioQueue
-import com.music.MUZO.playback.commitRadioQueue
-import com.music.MUZO.playback.moveQueueEntryToUser
-import com.music.MUZO.playback.replayFromHistory
-import com.music.MUZO.playback.QueueScreenUndo
-import com.music.MUZO.playback.removeQueueItemWithUndo
-import com.music.MUZO.playback.removeQueueEntriesWithUndo
-import com.music.MUZO.playback.clearUserQueueWithUndo
-import com.music.MUZO.playback.undoQueueEdit
-import com.music.MUZO.playback.fromAutoplay
-import com.music.MUZO.playback.hasYouTubeOriginal
-import com.music.MUZO.playback.loadAutoplayTracks
-import com.music.MUZO.playback.playSongs
-import com.music.MUZO.playback.BoundedQueuePlanner
-import com.music.MUZO.playback.playBoundedContext
-import com.music.MUZO.playback.contextEntryKey
-import com.music.MUZO.playback.toMediaItem
-import com.music.MUZO.playback.toSong
-import com.music.MUZO.playback.toDirectYouTubeMediaItem
-import com.music.MUZO.playback.toggleAutoplay
-import com.music.MUZO.playback.toggleShuffle
-import com.music.MUZO.playback.upgradeQuality
-import com.music.MUZO.playback.revertToOriginal
-import com.music.MUZO.playback.swapToVersion
-import com.music.MUZO.playback.smart.VersionAudioAligner
-import com.music.MUZO.download.DownloadSession
-import com.music.MUZO.download.DownloadStore
-import com.music.MUZO.download.MediaTagger
-import com.music.MUZO.download.DownloadTarget
-import com.music.MUZO.download.Downloads
-import com.music.MUZO.ui.components.BrowseActionsMenu
-import com.music.MUZO.ui.components.BrowseTarget
-import com.music.MUZO.ui.components.ConfirmationAlert
-import com.music.MUZO.ui.components.InfoAlert
-import com.music.MUZO.ui.components.DownloadManagerPage
-import com.music.MUZO.ui.components.PlaylistPickerSheet
-import com.music.MUZO.ui.components.QueuePlaylistPicker
-import com.music.MUZO.ui.components.ReorderPlaylistPage
-import com.music.MUZO.ui.components.LongPressOrigin
-import com.music.MUZO.ui.components.MenuAnchor
-import com.music.MUZO.ui.components.menuAnchor
-import com.music.MUZO.ui.components.IosMenuPopover
-import com.music.MUZO.ui.components.SongActionsMenu
-import com.music.MUZO.ui.components.HeldContextMenu
-import com.music.MUZO.ui.components.HeldItem
+import com.music.ONEFLIX.data.model.durationMillis
+import com.music.ONEFLIX.data.scrobbling.LastFM
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.settings.BitPerfectMode
+import com.music.ONEFLIX.ui.AddonBlockedAlert
+import com.music.ONEFLIX.data.settings.LibrarySort
+import com.music.ONEFLIX.data.settings.ThemeMode
+import com.music.ONEFLIX.ui.components.AccountProfileSelector
+import com.music.ONEFLIX.ui.components.DacVolumeHud
+import com.music.ONEFLIX.ui.components.DacVolumeKeys
+import com.music.ONEFLIX.ui.components.LocalPlayingBarsMotion
+import com.music.ONEFLIX.ui.components.handleDacVolumeKey
+import com.music.ONEFLIX.ui.components.VolumeHud
+import com.music.ONEFLIX.ui.navigation.AppDestination
+import com.music.ONEFLIX.ui.navigation.AppRoute
+import com.music.ONEFLIX.ui.screens.EqualizerPresetPage
+import com.music.ONEFLIX.ui.screens.SettingsChoicePage
+import com.music.ONEFLIX.ui.components.SpotifyImportAlert
+import com.music.ONEFLIX.ui.screens.WearOsScreen
+import com.music.ONEFLIX.ui.screens.DriveBackupScreen
+import com.music.ONEFLIX.ui.screens.DriveDevicesScreen
+import com.music.ONEFLIX.ui.screens.DriveBackupAlerts
+import com.music.ONEFLIX.ui.screens.DriveBackupAlertsHost
+import com.music.ONEFLIX.ui.screens.AccountAndScrobblingScreen
+import com.music.ONEFLIX.ui.screens.DiscordDialog
+import com.music.ONEFLIX.ui.screens.DiscordDialogHost
+import com.music.ONEFLIX.ui.screens.DiscordScreen
+import com.music.ONEFLIX.ui.screens.EqualizerScreen
+import com.music.ONEFLIX.ui.screens.HistoryScreen
+import com.music.ONEFLIX.ui.screens.LibraryReplayEntry
+import com.music.ONEFLIX.ui.screens.libraryDeviceItems
+import com.music.ONEFLIX.ui.screens.SPOTIFY_BROWSE_ID
+import com.music.ONEFLIX.ui.screens.libraryLinks
+import com.music.ONEFLIX.ui.screens.CACHE_FOLDER_BROWSE_ID
+import com.music.ONEFLIX.ui.screens.ListenTogetherScreen
+import com.music.ONEFLIX.ui.screens.PartyServerEditor
+import com.music.ONEFLIX.ui.screens.SignatureApiEditor
+import com.music.ONEFLIX.ui.screens.SettingsScreen
+import com.music.ONEFLIX.ui.screens.SourceEditorAlert
+import com.music.ONEFLIX.ui.screens.SourcesScreen
+import com.music.ONEFLIX.data.sources.TrackMatcher
+import com.music.ONEFLIX.ui.screens.SpotifyCanvasAuthScreen
+import com.music.ONEFLIX.ui.screens.SpotifyLibraryScreen
+import com.music.ONEFLIX.data.spotify.SPOTIFY_PAGE_PREFIX
+import com.music.ONEFLIX.playback.AudioCache
+import com.music.ONEFLIX.playback.LinkRequest
+import com.music.ONEFLIX.playback.MusicLink
+import com.music.ONEFLIX.playback.OriginalVersion
+import com.music.ONEFLIX.playback.PlayerDeepLink
+import com.music.ONEFLIX.playback.QueueBuilder
+import com.music.ONEFLIX.playback.QueueCoordinator
+import com.music.ONEFLIX.playback.QueueCoordinator.asQueueEntry
+import com.music.ONEFLIX.playback.QueueShuffle
+import com.music.ONEFLIX.playback.QueueSource
+import com.music.ONEFLIX.playback.cast.CastController
+import com.music.ONEFLIX.data.model.QueueTier
+import com.music.ONEFLIX.playback.autoplayEnabledFor
+import com.music.ONEFLIX.playback.autoplaySectionStart
+import com.music.ONEFLIX.playback.beginRadioQueue
+import com.music.ONEFLIX.playback.commitRadioQueue
+import com.music.ONEFLIX.playback.moveQueueEntryToUser
+import com.music.ONEFLIX.playback.replayFromHistory
+import com.music.ONEFLIX.playback.QueueScreenUndo
+import com.music.ONEFLIX.playback.removeQueueItemWithUndo
+import com.music.ONEFLIX.playback.removeQueueEntriesWithUndo
+import com.music.ONEFLIX.playback.clearUserQueueWithUndo
+import com.music.ONEFLIX.playback.undoQueueEdit
+import com.music.ONEFLIX.playback.fromAutoplay
+import com.music.ONEFLIX.playback.hasYouTubeOriginal
+import com.music.ONEFLIX.playback.loadAutoplayTracks
+import com.music.ONEFLIX.playback.playSongs
+import com.music.ONEFLIX.playback.BoundedQueuePlanner
+import com.music.ONEFLIX.playback.playBoundedContext
+import com.music.ONEFLIX.playback.contextEntryKey
+import com.music.ONEFLIX.playback.toMediaItem
+import com.music.ONEFLIX.playback.toSong
+import com.music.ONEFLIX.playback.toDirectYouTubeMediaItem
+import com.music.ONEFLIX.playback.toggleAutoplay
+import com.music.ONEFLIX.playback.toggleShuffle
+import com.music.ONEFLIX.playback.upgradeQuality
+import com.music.ONEFLIX.playback.revertToOriginal
+import com.music.ONEFLIX.playback.swapToVersion
+import com.music.ONEFLIX.playback.smart.VersionAudioAligner
+import com.music.ONEFLIX.download.DownloadSession
+import com.music.ONEFLIX.download.DownloadStore
+import com.music.ONEFLIX.download.MediaTagger
+import com.music.ONEFLIX.download.DownloadTarget
+import com.music.ONEFLIX.download.Downloads
+import com.music.ONEFLIX.ui.components.BrowseActionsMenu
+import com.music.ONEFLIX.ui.components.BrowseTarget
+import com.music.ONEFLIX.ui.components.ConfirmationAlert
+import com.music.ONEFLIX.ui.components.InfoAlert
+import com.music.ONEFLIX.ui.components.DownloadManagerPage
+import com.music.ONEFLIX.ui.components.PlaylistPickerSheet
+import com.music.ONEFLIX.ui.components.QueuePlaylistPicker
+import com.music.ONEFLIX.ui.components.ReorderPlaylistPage
+import com.music.ONEFLIX.ui.components.LongPressOrigin
+import com.music.ONEFLIX.ui.components.MenuAnchor
+import com.music.ONEFLIX.ui.components.menuAnchor
+import com.music.ONEFLIX.ui.components.IosMenuPopover
+import com.music.ONEFLIX.ui.components.SongActionsMenu
+import com.music.ONEFLIX.ui.components.HeldContextMenu
+import com.music.ONEFLIX.ui.components.HeldItem
 import androidx.media3.session.MediaController
-import com.music.MUZO.playback.QualityUpgrade
-import com.music.MUZO.playback.rememberMediaController
-import com.music.MUZO.playback.rememberPlayerState
-import com.music.MUZO.playback.setQueueDragActive
-import com.music.MUZO.ui.MainViewModel
-import com.music.MUZO.ui.SearchSource
-import com.music.MUZO.ui.components.BottomFadeScrim
-import com.music.MUZO.ui.components.TopFadeBlur
-import com.music.MUZO.ui.components.FloatingBarsTapGuard
-import com.music.MUZO.ui.components.BottomTab
-import com.music.MUZO.ui.components.FLOATING_BAR_MAX_WIDTH
-import com.music.MUZO.ui.components.FloatingBottomBar
-import com.music.MUZO.ui.components.GlassNavBar
-import com.music.MUZO.ui.components.floatingtabbar.rememberFloatingTabBarScrollConnection
-import com.music.MUZO.ui.components.FrostedTopBar
-import com.music.MUZO.ui.components.LastfmLoginAlert
-import com.music.MUZO.ui.components.LocalAppBackdrop
-import com.music.MUZO.ui.components.LocalLiquidGlassEnabled
-import com.music.MUZO.ui.components.backdrop.backdrops.LayerBackdrop
-import com.music.MUZO.ui.components.backdrop.backdrops.layerBackdrop
-import com.music.MUZO.ui.components.backdrop.backdrops.rememberLayerBackdrop
-import com.music.MUZO.ui.components.backdrop.backdrops.rememberSnapshotBackdrop
-import com.music.MUZO.ui.components.backdrop.backdrops.snapshotBackdropSource
-import com.music.MUZO.ui.components.isGlassSupported
-import com.music.MUZO.data.sources.SourceConfig
-import com.music.MUZO.data.sources.SourceKind
-import com.music.MUZO.data.sources.SourceRegistry
-import com.music.MUZO.ui.components.ChoiceAlert
-import com.music.MUZO.ui.components.ListenBrainzTokenAlert
-import com.music.MUZO.ui.components.MiniPlayer
-import com.music.MUZO.ui.components.QueueActionNotice
-import com.music.MUZO.ui.components.QueueActionNoticeHost
-import com.music.MUZO.ui.components.TopBarAccountButton
-import com.music.MUZO.ui.screens.SegmentedControl
-import com.music.MUZO.ui.components.SearchField
-import com.music.MUZO.sharedui.resources.Res as SharedRes
-import com.music.MUZO.sharedui.resources.search_hint
-import com.music.MUZO.sharedui.resources.search_addons_hint
-import com.music.MUZO.sharedui.resources.search_library_hint
-import com.music.MUZO.ui.components.TopBarDownloadButton
-import com.music.MUZO.ui.components.optimizedHazeEffect
-import com.music.MUZO.ui.components.topBarContentPadding
-import com.music.MUZO.ui.components.topBarHeight
-import com.music.MUZO.ui.components.AppLanguageDialog
-import com.music.MUZO.ui.components.TranslationLanguageDialog
-import com.music.MUZO.ui.components.LyricsSourcesDialog
-import com.music.MUZO.ui.components.ServerEditorHost
-import com.music.MUZO.ui.components.UpdateAvailableDialog
-import com.music.MUZO.ui.components.WebDavConflictAlert
-import com.music.MUZO.ui.components.FieldConfig
-import com.music.MUZO.ui.icons.MUZOIcons
+import com.music.ONEFLIX.playback.QualityUpgrade
+import com.music.ONEFLIX.playback.rememberMediaController
+import com.music.ONEFLIX.playback.rememberPlayerState
+import com.music.ONEFLIX.playback.setQueueDragActive
+import com.music.ONEFLIX.ui.MainViewModel
+import com.music.ONEFLIX.ui.SearchSource
+import com.music.ONEFLIX.ui.components.BottomFadeScrim
+import com.music.ONEFLIX.ui.components.TopFadeBlur
+import com.music.ONEFLIX.ui.components.FloatingBarsTapGuard
+import com.music.ONEFLIX.ui.components.BottomTab
+import com.music.ONEFLIX.ui.components.FLOATING_BAR_MAX_WIDTH
+import com.music.ONEFLIX.ui.components.FloatingBottomBar
+import com.music.ONEFLIX.ui.components.GlassNavBar
+import com.music.ONEFLIX.ui.components.floatingtabbar.rememberFloatingTabBarScrollConnection
+import com.music.ONEFLIX.ui.components.FrostedTopBar
+import com.music.ONEFLIX.ui.components.LastfmLoginAlert
+import com.music.ONEFLIX.ui.components.LocalAppBackdrop
+import com.music.ONEFLIX.ui.components.LocalLiquidGlassEnabled
+import com.music.ONEFLIX.ui.components.backdrop.backdrops.LayerBackdrop
+import com.music.ONEFLIX.ui.components.backdrop.backdrops.layerBackdrop
+import com.music.ONEFLIX.ui.components.backdrop.backdrops.rememberLayerBackdrop
+import com.music.ONEFLIX.ui.components.backdrop.backdrops.rememberSnapshotBackdrop
+import com.music.ONEFLIX.ui.components.backdrop.backdrops.snapshotBackdropSource
+import com.music.ONEFLIX.ui.components.isGlassSupported
+import com.music.ONEFLIX.data.sources.SourceConfig
+import com.music.ONEFLIX.data.sources.SourceKind
+import com.music.ONEFLIX.data.sources.SourceRegistry
+import com.music.ONEFLIX.ui.components.ChoiceAlert
+import com.music.ONEFLIX.ui.components.ListenBrainzTokenAlert
+import com.music.ONEFLIX.ui.components.MiniPlayer
+import com.music.ONEFLIX.ui.components.QueueActionNotice
+import com.music.ONEFLIX.ui.components.QueueActionNoticeHost
+import com.music.ONEFLIX.ui.components.TopBarAccountButton
+import com.music.ONEFLIX.ui.screens.SegmentedControl
+import com.music.ONEFLIX.ui.components.SearchField
+import com.music.ONEFLIX.sharedui.resources.Res as SharedRes
+import com.music.ONEFLIX.sharedui.resources.search_hint
+import com.music.ONEFLIX.sharedui.resources.search_addons_hint
+import com.music.ONEFLIX.sharedui.resources.search_library_hint
+import com.music.ONEFLIX.ui.components.TopBarDownloadButton
+import com.music.ONEFLIX.ui.components.optimizedHazeEffect
+import com.music.ONEFLIX.ui.components.topBarContentPadding
+import com.music.ONEFLIX.ui.components.topBarHeight
+import com.music.ONEFLIX.ui.components.AppLanguageDialog
+import com.music.ONEFLIX.ui.components.TranslationLanguageDialog
+import com.music.ONEFLIX.ui.components.LyricsSourcesDialog
+import com.music.ONEFLIX.ui.components.ServerEditorHost
+import com.music.ONEFLIX.ui.components.UpdateAvailableDialog
+import com.music.ONEFLIX.ui.components.WebDavConflictAlert
+import com.music.ONEFLIX.ui.components.FieldConfig
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
 import androidx.media3.common.Player
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.TopPicks
-import com.music.MUZO.data.model.TopPick
-import com.music.MUZO.data.model.TopPickKind
-import com.music.MUZO.data.model.TopPickMood
-import com.music.MUZO.ui.screens.MoodGridPage
-import com.music.MUZO.ui.player.NowPlayingScreen
-import com.music.MUZO.ui.player.rememberMiniAutoMixArtwork
-import com.music.MUZO.ui.player.QueueBulkAction
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.TopPicks
+import com.music.ONEFLIX.data.model.TopPick
+import com.music.ONEFLIX.data.model.TopPickKind
+import com.music.ONEFLIX.data.model.TopPickMood
+import com.music.ONEFLIX.ui.screens.MoodGridPage
+import com.music.ONEFLIX.ui.player.NowPlayingScreen
+import com.music.ONEFLIX.ui.player.rememberMiniAutoMixArtwork
+import com.music.ONEFLIX.ui.player.QueueBulkAction
 import kotlinx.coroutines.CompletableDeferred
-import com.music.MUZO.ui.player.MixViewRequest
-import com.music.MUZO.ui.player.MusicVideoEngine
-import com.music.MUZO.ui.player.PlayerSheetMotion
+import com.music.ONEFLIX.ui.player.MixViewRequest
+import com.music.ONEFLIX.ui.player.MusicVideoEngine
+import com.music.ONEFLIX.ui.player.PlayerSheetMotion
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.window.DialogWindowProvider
@@ -343,49 +343,51 @@ import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.layout.offset
-import com.music.MUZO.ui.components.MiniPlayerPull
+import com.music.ONEFLIX.ui.components.MiniPlayerPull
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.layout.onSizeChanged
-import com.music.MUZO.ui.player.LocalPlayerDock
-import com.music.MUZO.ui.player.PlayerDock
-import com.music.MUZO.ui.screens.DetailScreen
-import com.music.MUZO.ui.screens.sortedForDetail
-import com.music.MUZO.ui.screens.ExploreScreen
-import com.music.MUZO.ui.screens.LocalFolder
-import com.music.MUZO.ui.screens.LocalFolderState
-import com.music.MUZO.ui.screens.LocalFolderTab
+import com.music.ONEFLIX.ui.player.LocalPlayerDock
+import com.music.ONEFLIX.ui.player.PlayerDock
+import com.music.ONEFLIX.ui.screens.DetailScreen
+import com.music.ONEFLIX.ui.screens.sortedForDetail
+import com.music.ONEFLIX.ui.screens.ExploreScreen
+import com.music.ONEFLIX.ui.screens.LocalFolder
+import com.music.ONEFLIX.ui.screens.LocalFolderState
+import com.music.ONEFLIX.ui.screens.LocalFolderTab
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.music.MUZO.ui.screens.localizedLabel
-import com.music.MUZO.data.LocalGroups
-import com.music.MUZO.data.OfflinePlaylists
-import com.music.MUZO.data.toGroup
-import com.music.MUZO.data.settings.LibraryViewType
-import com.music.MUZO.data.settings.LocalMusicSort
-import com.music.MUZO.ui.screens.HomeScreen
-import com.music.MUZO.ui.screens.MixesScreen
-import com.music.MUZO.ui.screens.LibraryGridPage
-import com.music.MUZO.ui.screens.LibraryScreen
-import com.music.MUZO.ui.screens.MoodGenrePlaylistsScreen
-import com.music.MUZO.ui.screens.SearchScreen
-import com.music.MUZO.data.settings.SongSort
-import com.music.MUZO.ui.onboarding.OnboardingScreen
-import com.music.MUZO.ui.replay.ReplayScreen
-import com.music.MUZO.ui.replay.cards
-import com.music.MUZO.ui.replay.ReplayShareSheet
-import com.music.MUZO.ui.replay.ReplayStories
-import com.music.MUZO.ui.replay.ReplayStoryPage
-import com.music.MUZO.ui.replay.rememberReplayState
-import com.music.MUZO.ui.theme.MUZOTheme
-import com.music.MUZO.ui.theme.rememberArtworkPalette
-import com.music.MUZO.data.canvas.AppleArtistArtRepository
-import com.music.MUZO.data.canvas.keyColors
-import com.music.MUZO.ui.theme.SystemBarIcons
-import com.music.MUZO.ui.utils.guardSheetFromContentTouches
-import com.music.MUZO.ui.utils.rememberIosOverscrollFactory
-import com.music.MUZO.ui.performance.resolvePerformanceRefreshRate
+import com.music.ONEFLIX.ui.screens.localizedLabel
+import com.music.ONEFLIX.data.LocalGroups
+import com.music.ONEFLIX.data.OfflinePlaylists
+import com.music.ONEFLIX.data.toGroup
+import com.music.ONEFLIX.data.settings.LibraryViewType
+import com.music.ONEFLIX.data.settings.LocalMusicSort
+import com.music.ONEFLIX.ui.screens.HomeScreen
+import com.music.ONEFLIX.ui.screens.MixesScreen
+import com.music.ONEFLIX.ui.screens.LibraryGridPage
+import com.music.ONEFLIX.ui.screens.LibraryScreen
+import com.music.ONEFLIX.ui.screens.MoodGenrePlaylistsScreen
+import com.music.ONEFLIX.ui.screens.SearchScreen
+import com.music.ONEFLIX.data.settings.SongSort
+import com.music.ONEFLIX.ui.onboarding.OnboardingScreen
+import com.music.ONEFLIX.ui.replay.ReplayScreen
+import com.music.ONEFLIX.ui.replay.cards
+import com.music.ONEFLIX.ui.replay.ReplayShareSheet
+import com.music.ONEFLIX.ui.replay.ReplayStories
+import com.music.ONEFLIX.ui.replay.ReplayStoryPage
+import com.music.ONEFLIX.ui.replay.rememberReplayState
+import com.music.ONEFLIX.ui.theme.ONEFLIXTheme
+import com.music.ONEFLIX.ui.theme.rememberArtworkPalette
+import com.music.ONEFLIX.data.canvas.AppleArtistArtRepository
+import com.music.ONEFLIX.data.canvas.keyColors
+import com.music.ONEFLIX.ui.theme.SystemBarIcons
+import com.music.ONEFLIX.ui.utils.guardSheetFromContentTouches
+import com.music.ONEFLIX.ui.utils.rememberIosOverscrollFactory
+import com.music.ONEFLIX.ui.performance.resolvePerformanceRefreshRate
+import com.music.ONEFLIX.stream.data.WatchStore
+import com.music.ONEFLIX.stream.ui.OneFlixGlassApp
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
@@ -429,9 +431,10 @@ internal fun inPageOrder(shown: List<String>, page: List<String>): Boolean {
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WatchStore.init(applicationContext)
         enableEdgeToEdge()
         // Before the composition, so a cold launch from a widget's artwork has
-        // the request already standing by the time MUZOApp first reads it.
+        // the request already standing by the time ONEFLIXApp first reads it.
         PlayerDeepLink.consume(intent)
         JamInviteLink.consume(intent)
         // Likewise for a link tapped or shared from another app — see [MusicLink].
@@ -452,9 +455,9 @@ class MainActivity : AppCompatActivity() {
                 ThemeMode.LIGHT -> false
                 ThemeMode.DARK -> true
             }
-            MUZOTheme(darkTheme = darkTheme, font = appFont) {
+            ONEFLIXTheme(darkTheme = darkTheme, font = appFont) {
                 // The glass surfaces sample this layer, and a layer records only
-                // what is drawn into it — which, for MUZO, is a page that
+                // what is drawn into it — which, for ONEFLIX, is a page that
                 // paints no background of its own. Everywhere a page is not
                 // showing artwork the recording is transparent, so the glass had
                 // nothing to blur there and you saw straight through it to the
@@ -487,10 +490,8 @@ class MainActivity : AppCompatActivity() {
                 // A measured constraint cannot be stale — it is the very width
                 // the split is about to be laid out in.
                 BoxWithConstraints(Modifier.fillMaxSize()) {
-                    MUZOApp(
-                        darkTheme = darkTheme,
+                    OneFlixGlassApp(
                         windowWidth = maxWidth,
-                        windowHeight = maxHeight,
                         appBackdrop = appBackdrop,
                     )
                 }
@@ -548,7 +549,7 @@ class MainActivity : AppCompatActivity() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun MUZOApp(
+private fun ONEFLIXApp(
     darkTheme: Boolean,
     /** The width of the window this is laid out in — see the call site. */
     windowWidth: Dp,
@@ -600,7 +601,7 @@ private fun MUZOApp(
     androidx.compose.runtime.SideEffect { VolumeHud.suppressed = showNowPlaying }
     // The Top Picks and mood artwork loop forever; nobody sees it with the
     // app in the background or Now Playing pulled up over the page.
-    val appForeground = com.music.MUZO.ui.rememberIsForeground()
+    val appForeground = com.music.ONEFLIX.ui.rememberIsForeground()
     val artworkMotion = appForeground && !showNowPlaying
     // Top Picks turns over each hour; coming back to the app after a
     // turn-over is an open too.
@@ -692,7 +693,7 @@ private fun MUZOApp(
     // Google Drive backup's questions, asked in the frosted alert like the rest.
     val driveAlerts = remember { DriveBackupAlerts() }
     /** An addon search row tapped while the quality setting skips its addon; see [AddonBlockedAlert]. */
-    var blockedAddonSong by remember { mutableStateOf<com.music.MUZO.data.model.Song?>(null) }
+    var blockedAddonSong by remember { mutableStateOf<com.music.ONEFLIX.data.model.Song?>(null) }
     /** An addon a download just went ahead without, and why; see [SourceRegistry.addonsLeftOutOfDownloads]. */
     var addonLeftOutOfDownload by remember {
         mutableStateOf<Pair<String, SourceRegistry.DownloadExclusion>?>(null)
@@ -1066,7 +1067,7 @@ private fun MUZOApp(
     }
     // Playlists imported without (or instead of) a YouTube Music account live
     // in the app's own store, and sit on the same shelf as the downloaded ones.
-    val localPlaylists by com.music.MUZO.data.spotify.LocalPlaylistStore.playlists.collectAsStateWithLifecycle()
+    val localPlaylists by com.music.ONEFLIX.data.spotify.LocalPlaylistStore.playlists.collectAsStateWithLifecycle()
     val localPlaylistItems = localPlaylists.map { playlist ->
         ShelfItem(
             title = playlist.title,
@@ -1095,7 +1096,7 @@ private fun MUZOApp(
         val folder = LocalGroups.folderOf(open) ?: open
         if (openPage.songs !is UiState.Loading &&
             (folder == "local:downloads" || folder == CACHE_FOLDER_BROWSE_ID || Downloads.recordIdOf(open) != null ||
-                com.music.MUZO.data.spotify.LocalPlaylistStore.getPlaylist(open) != null)
+                com.music.ONEFLIX.data.spotify.LocalPlaylistStore.getPlaylist(open) != null)
         ) {
             viewModel.reloadLocalDetail(open)
         }
@@ -1116,13 +1117,13 @@ private fun MUZOApp(
         }
     }
     LaunchedEffect(webdavUrl) {
-        if (topDetail?.browseId == com.music.MUZO.data.webdav.WebDavConfig.BROWSE_ID) {
-            viewModel.reloadLocalDetail(com.music.MUZO.data.webdav.WebDavConfig.BROWSE_ID)
+        if (topDetail?.browseId == com.music.ONEFLIX.data.webdav.WebDavConfig.BROWSE_ID) {
+            viewModel.reloadLocalDetail(com.music.ONEFLIX.data.webdav.WebDavConfig.BROWSE_ID)
         }
     }
     LaunchedEffect(smbHost) {
-        if (topDetail?.browseId == com.music.MUZO.data.smb.SmbConfig.BROWSE_ID) {
-            viewModel.reloadLocalDetail(com.music.MUZO.data.smb.SmbConfig.BROWSE_ID)
+        if (topDetail?.browseId == com.music.ONEFLIX.data.smb.SmbConfig.BROWSE_ID) {
+            viewModel.reloadLocalDetail(com.music.ONEFLIX.data.smb.SmbConfig.BROWSE_ID)
         }
     }
     val controller = rememberMediaController()
@@ -1396,11 +1397,11 @@ private fun MUZOApp(
     val openedFileLabel = stringResource(R.string.opened_file)
     val tabs = remember(homeLabel, exploreLabel, radioLabel, libraryLabel, searchLabel) {
         listOf(
-            BottomTab(homeLabel, MUZOIcons.Home),
-            BottomTab(exploreLabel, MUZOIcons.TabExplore),
-            BottomTab(radioLabel, MUZOIcons.TabRadio),
-            BottomTab(libraryLabel, MUZOIcons.TabLibrary),
-            BottomTab(searchLabel, MUZOIcons.TabSearch),
+            BottomTab(homeLabel, ONEFLIXIcons.Home),
+            BottomTab(exploreLabel, ONEFLIXIcons.TabExplore),
+            BottomTab(radioLabel, ONEFLIXIcons.TabRadio),
+            BottomTab(libraryLabel, ONEFLIXIcons.TabLibrary),
+            BottomTab(searchLabel, ONEFLIXIcons.TabSearch),
         )
     }
 
@@ -1411,7 +1412,7 @@ private fun MUZOApp(
     // above answers it, so this needs nothing more than the summary.
     fun uploadToWebDav(songs: List<Song>) {
         scope.launch {
-            val summary = com.music.MUZO.data.webdav.WebDavUploads.upload(context, songs)
+            val summary = com.music.ONEFLIX.data.webdav.WebDavUploads.upload(context, songs)
             if (summary.total > 0) {
                 showQueueNotice(
                     context.getString(
@@ -1423,9 +1424,9 @@ private fun MUZOApp(
                 )
             }
             if (summary.uploaded > 0 &&
-                topDetail?.browseId == com.music.MUZO.data.webdav.WebDavConfig.BROWSE_ID
+                topDetail?.browseId == com.music.ONEFLIX.data.webdav.WebDavConfig.BROWSE_ID
             ) {
-                viewModel.reloadLocalDetail(com.music.MUZO.data.webdav.WebDavConfig.BROWSE_ID)
+                viewModel.reloadLocalDetail(com.music.ONEFLIX.data.webdav.WebDavConfig.BROWSE_ID)
             }
         }
     }
@@ -2038,7 +2039,7 @@ private fun MUZOApp(
 
     /**
      * A YouTube Music link tapped elsewhere on the device, a link shared into
-     * MUZO, or "play something" said to the assistant — see [MusicLink].
+     * ONEFLIX, or "play something" said to the assistant — see [MusicLink].
      *
      * Keyed on the controller as well as the request, because a link is as
      * often as not what cold-starts the app: the session it has to play into is
@@ -2552,7 +2553,7 @@ private fun MUZOApp(
     val replayPageOpen = replayEntryId != null || replayStory != null || showReplayShare
     val (replay, setReplayPeriod) = rememberReplayState(replayOpen, replayPageOpen)
     // The year the Home button offers. Read only while Home or the story is up.
-    val replayYear = com.music.MUZO.ui.replay.year.rememberReplayYear(
+    val replayYear = com.music.ONEFLIX.ui.replay.year.rememberReplayYear(
         active = selectedTab == TAB_HOME || yearStoryOpen,
     )
     val replayYearDescription = replayYear?.let {
@@ -2560,7 +2561,7 @@ private fun MUZOApp(
     }
     val replayYearBadge = remember(replayYear, replayYearDescription) {
         replayYear?.let { year ->
-            com.music.MUZO.ui.screens.ReplayYearBadge(
+            com.music.ONEFLIX.ui.screens.ReplayYearBadge(
                 year = year.year,
                 artworkUrl = year.data.summary.songs.firstOrNull()?.song?.thumbnailUrl,
                 contentDescription = replayYearDescription.orEmpty(),
@@ -3363,7 +3364,7 @@ private fun MUZOApp(
                                         null
                                     },
                                     onUpload = if (isDownloads &&
-                                        com.music.MUZO.data.webdav.WebDavConfig.isConfigured(webdavUrl)
+                                        com.music.ONEFLIX.data.webdav.WebDavConfig.isConfigured(webdavUrl)
                                     ) {
                                         { selected -> uploadToWebDav(selected) }
                                     } else {
@@ -3763,7 +3764,7 @@ private fun MUZOApp(
                                         EntityType.TRACK -> {
                                             // Play the track by its video id
                                             playRadio(
-                                                com.music.MUZO.data.model.Song(
+                                                com.music.ONEFLIX.data.model.Song(
                                                     videoId = entity.id,
                                                     title = entity.title,
                                                     artist = entity.subtitle,
@@ -4225,7 +4226,7 @@ private fun MUZOApp(
                                 if (releaseSongs.isNotEmpty()) {
                                     IconButton(onClick = { detailSearching = !detailSearching }) {
                                         Icon(
-                                            if (detailSearching) Icons.Rounded.Close else MUZOIcons.Search,
+                                            if (detailSearching) Icons.Rounded.Close else ONEFLIXIcons.Search,
                                             contentDescription = stringResource(
                                                 if (detailSearching) R.string.close_search else R.string.search_this_list,
                                             ),
@@ -4697,8 +4698,8 @@ private fun MUZOApp(
                 // server. Closed first, unlike a download — progress and
                 // the summary notice live outside the sheet.
                 onUploadToWebDav =
-                    if (com.music.MUZO.data.webdav.WebDavConfig.isConfigured(webdavUrl) &&
-                        com.music.MUZO.data.webdav.WebDavUploads.isUploadable(song)
+                    if (com.music.ONEFLIX.data.webdav.WebDavConfig.isConfigured(webdavUrl) &&
+                        com.music.ONEFLIX.data.webdav.WebDavUploads.isUploadable(song)
                     ) {
                         {
                             songActions = null
@@ -4749,7 +4750,7 @@ private fun MUZOApp(
                     ?.let { id ->
                         {
                             songActions = null
-                            com.music.MUZO.data.spotify.LocalPlaylistStore.removeSong(id, song)
+                            com.music.ONEFLIX.data.spotify.LocalPlaylistStore.removeSong(id, song)
                             viewModel.reloadLocalDetail(id)
                         }
                     },
@@ -5056,7 +5057,7 @@ private fun MUZOApp(
                         hazeState = playerMenuHaze,
                         inPlayerSheet = true,
                         preview = if (menuFromQueue) {
-                            { song -> com.music.MUZO.ui.player.QueueSongPreview(song) }
+                            { song -> com.music.ONEFLIX.ui.player.QueueSongPreview(song) }
                         } else null,
                         onDismiss = { songActions = null },
                         onPreviewClick = { song ->
@@ -5118,7 +5119,7 @@ private fun MUZOApp(
 
         // ---- Replay year story ----
         // Mounted over the window like the Replay story, for the same reason.
-        com.music.MUZO.ui.replay.year.ReplayYearHost(
+        com.music.ONEFLIX.ui.replay.year.ReplayYearHost(
             year = replayYear,
             open = yearStoryOpen,
             onClose = { yearStoryOpen = false },
@@ -5138,7 +5139,7 @@ private fun MUZOApp(
                 hazeState = hazeState,
                 onDismiss = { songActions = null },
                 preview = if (menuFromQueue) {
-                    { song -> com.music.MUZO.ui.player.QueueSongPreview(song) }
+                    { song -> com.music.ONEFLIX.ui.player.QueueSongPreview(song) }
                 } else null,
                 // Tapping the lifted track opens its album, as Apple Music's does.
                 onPreviewClick = { song ->
@@ -5538,7 +5539,7 @@ private fun MUZOApp(
                 } ?: importEditable?.let { p ->
                     { name: String ->
                         browseActions = null
-                        com.music.MUZO.data.spotify.LocalPlaylistStore.renamePlaylist(p.browseId, name.trim())
+                        com.music.ONEFLIX.data.spotify.LocalPlaylistStore.renamePlaylist(p.browseId, name.trim())
                         viewModel.retitleDetail(p.browseId, name.trim())
                     }
                 },
@@ -5585,7 +5586,7 @@ private fun MUZOApp(
                     {
                         browseActions = null
                         if (detail?.browseId == p.browseId) viewModel.closeDetail()
-                        com.music.MUZO.data.spotify.LocalPlaylistStore.deletePlaylist(p.browseId)
+                        com.music.ONEFLIX.data.spotify.LocalPlaylistStore.deletePlaylist(p.browseId)
                     }
                 },
                 onDeleteDownload = target.downloadId?.let { id ->
@@ -5985,7 +5986,7 @@ private fun MUZOApp(
                 canSubmit = { it[0].isNotBlank() },
                 testFailedRes = R.string.webdav_test_failed,
                 onTest = { (url, username, password) ->
-                    com.music.MUZO.data.webdav.WebDavRepository.testConnection(
+                    com.music.ONEFLIX.data.webdav.WebDavRepository.testConnection(
                         url.trim(),
                         username.trim(),
                         password,
@@ -6035,7 +6036,7 @@ private fun MUZOApp(
                 canSubmit = { it[0].isNotBlank() && it[1].isNotBlank() },
                 testFailedRes = R.string.smb_test_failed,
                 onTest = { (host, share, folder, username, password) ->
-                    com.music.MUZO.data.smb.SmbRepository.testConnection(
+                    com.music.ONEFLIX.data.smb.SmbRepository.testConnection(
                         host.trim(),
                         share.trim(),
                         folder.trim(),
@@ -6059,25 +6060,25 @@ private fun MUZOApp(
         // and mini player like every other alert. Backing out is a skip —
         // leaving the batch suspended on a dismissed dialog would hang the
         // upload with no way to reach the question again.
-        val uploadConflict by com.music.MUZO.data.webdav.WebDavUploads.conflict.collectAsStateWithLifecycle()
+        val uploadConflict by com.music.ONEFLIX.data.webdav.WebDavUploads.conflict.collectAsStateWithLifecycle()
         uploadConflict?.let { req ->
             var applyToAll by remember(req) { mutableStateOf(false) }
-            val answer: (com.music.MUZO.data.webdav.WebDavUploads.Choice) -> Unit = { choice ->
+            val answer: (com.music.ONEFLIX.data.webdav.WebDavUploads.Choice) -> Unit = { choice ->
                 req.answer.complete(
-                    com.music.MUZO.data.webdav.WebDavUploads.Resolution(choice, applyToAll),
+                    com.music.ONEFLIX.data.webdav.WebDavUploads.Resolution(choice, applyToAll),
                 )
             }
-            BackHandler { answer(com.music.MUZO.data.webdav.WebDavUploads.Choice.SKIP) }
+            BackHandler { answer(com.music.ONEFLIX.data.webdav.WebDavUploads.Choice.SKIP) }
             WebDavConflictAlert(
                 hazeState = hazeState,
                 fileName = req.fileName,
                 showApplyToAll = req.remaining > 0,
                 applyToAll = applyToAll,
                 onApplyToAllChange = { applyToAll = it },
-                onOverwrite = { answer(com.music.MUZO.data.webdav.WebDavUploads.Choice.OVERWRITE) },
-                onKeepBoth = { answer(com.music.MUZO.data.webdav.WebDavUploads.Choice.KEEP_BOTH) },
-                onSkip = { answer(com.music.MUZO.data.webdav.WebDavUploads.Choice.SKIP) },
-                onDismiss = { answer(com.music.MUZO.data.webdav.WebDavUploads.Choice.SKIP) },
+                onOverwrite = { answer(com.music.ONEFLIX.data.webdav.WebDavUploads.Choice.OVERWRITE) },
+                onKeepBoth = { answer(com.music.ONEFLIX.data.webdav.WebDavUploads.Choice.KEEP_BOTH) },
+                onSkip = { answer(com.music.ONEFLIX.data.webdav.WebDavUploads.Choice.SKIP) },
+                onDismiss = { answer(com.music.ONEFLIX.data.webdav.WebDavUploads.Choice.SKIP) },
             )
         }
 
@@ -6407,7 +6408,7 @@ private fun FrostedFolderMenu(
             label = stringResource(if (grid) R.string.switch_to_list_view else R.string.switch_to_grid_view),
             checked = false,
             onClick = onToggleViewType,
-            icon = if (grid) MUZOIcons.ListView else MUZOIcons.GridView,
+            icon = if (grid) ONEFLIXIcons.ListView else ONEFLIXIcons.GridView,
         )
         HorizontalDivider(
             modifier = Modifier.padding(vertical = 4.dp),

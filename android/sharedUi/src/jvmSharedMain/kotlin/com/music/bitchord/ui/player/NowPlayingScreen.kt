@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.constrainHeight
@@ -6,10 +6,10 @@ import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.offset
 import androidx.compose.ui.unit.constrain
 import androidx.compose.ui.unit.Constraints
-import com.music.MUZO.ui.graphics.FADE_CURVE_STOPS
-import com.music.MUZO.ui.graphics.smootherStep
-import com.music.MUZO.playback.PlaybackPosition
-import com.music.MUZO.sharedui.resources.*
+import com.music.ONEFLIX.ui.graphics.FADE_CURVE_STOPS
+import com.music.ONEFLIX.ui.graphics.smootherStep
+import com.music.ONEFLIX.playback.PlaybackPosition
+import com.music.ONEFLIX.sharedui.resources.*
 
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.animation.Crossfade
@@ -148,37 +148,37 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.unit.sp
-import com.music.MUZO.ui.components.ExplicitBadge
-import com.music.MUZO.ui.components.VideoThumbnails
-import com.music.MUZO.ui.components.menuAnchor
-import com.music.MUZO.ui.theme.HideStatusBar
-import com.music.MUZO.ui.theme.rememberScreenOrientation
-import com.music.MUZO.ui.theme.StatusBarIcons
-import com.music.MUZO.ui.theme.stableStatusBarInsets
-import com.music.MUZO.ui.theme.rememberArtworkTopBandLuminance
-import com.music.MUZO.ui.theme.topBandScrimAlpha
-import com.music.MUZO.ui.LyricsProviderState
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
-import com.music.MUZO.ui.icons.MUZOIcons
+import com.music.ONEFLIX.ui.components.ExplicitBadge
+import com.music.ONEFLIX.ui.components.VideoThumbnails
+import com.music.ONEFLIX.ui.components.menuAnchor
+import com.music.ONEFLIX.ui.theme.HideStatusBar
+import com.music.ONEFLIX.ui.theme.rememberScreenOrientation
+import com.music.ONEFLIX.ui.theme.StatusBarIcons
+import com.music.ONEFLIX.ui.theme.stableStatusBarInsets
+import com.music.ONEFLIX.ui.theme.rememberArtworkTopBandLuminance
+import com.music.ONEFLIX.ui.theme.topBandScrimAlpha
+import com.music.ONEFLIX.ui.LyricsProviderState
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.MUZO.data.canvas.CanvasArtwork
-import com.music.MUZO.data.canvas.CanvasSource
-import com.music.MUZO.data.lyrics.LyricLine
-import com.music.MUZO.data.lyrics.LyricsSource
-import com.music.MUZO.data.settings.LastPlayerScreen
-import com.music.MUZO.data.settings.PlayerTheme
-import com.music.MUZO.data.model.LikeStatus
-import com.music.MUZO.data.model.PlaybackSourceType
-import com.music.MUZO.data.model.PLAYER_ART_PX
-import com.music.MUZO.data.model.QueueEntryIdentity
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.playback.BACK_RESTARTS_AFTER_MS
+import com.music.ONEFLIX.data.canvas.CanvasArtwork
+import com.music.ONEFLIX.data.canvas.CanvasSource
+import com.music.ONEFLIX.data.lyrics.LyricLine
+import com.music.ONEFLIX.data.lyrics.LyricsSource
+import com.music.ONEFLIX.data.settings.LastPlayerScreen
+import com.music.ONEFLIX.data.settings.PlayerTheme
+import com.music.ONEFLIX.data.model.LikeStatus
+import com.music.ONEFLIX.data.model.PlaybackSourceType
+import com.music.ONEFLIX.data.model.PLAYER_ART_PX
+import com.music.ONEFLIX.data.model.QueueEntryIdentity
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.playback.BACK_RESTARTS_AFTER_MS
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeInputScale
 import dev.chrisbanes.haze.HazeStyle
 import dev.chrisbanes.haze.HazeTint
-import com.music.MUZO.ui.components.optimizedHazeEffect
+import com.music.ONEFLIX.ui.components.optimizedHazeEffect
 import dev.chrisbanes.haze.ExperimentalHazeApi
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
@@ -3838,7 +3838,7 @@ fun NowPlayingScreen(
                             ) {
                                 if (!coverLoaded() && (!canvasRendered || gesturePair != null)) {
                                     Icon(
-                                        imageVector = MUZOIcons.MusicNote,
+                                        imageVector = ONEFLIXIcons.MusicNote,
                                         contentDescription = null,
                                         tint = Color.White.copy(alpha = 0.35f),
                                         modifier = Modifier
@@ -4262,7 +4262,7 @@ fun NowPlayingScreen(
                                 if (signedIn || song.localUri != null) {
                                     val liked = likeStatus == LikeStatus.LIKE
                                     CircleGlyph(
-                                        icon = if (liked) MUZOIcons.StarFilled else MUZOIcons.Star,
+                                        icon = if (liked) ONEFLIXIcons.StarFilled else ONEFLIXIcons.Star,
                                         contentDescription = stringResource(
                                             if (liked) Res.string.remove_from_liked else Res.string.like,
                                         ),

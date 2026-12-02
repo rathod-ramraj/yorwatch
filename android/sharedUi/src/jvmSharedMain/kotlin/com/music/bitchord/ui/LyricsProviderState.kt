@@ -1,4 +1,4 @@
-package com.music.MUZO.ui
+package com.music.ONEFLIX.ui
 
 /** What the current track's provider picker already knows without another request. */
 enum class LyricsProviderState {

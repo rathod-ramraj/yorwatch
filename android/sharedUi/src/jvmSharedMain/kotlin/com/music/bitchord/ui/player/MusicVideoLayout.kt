@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -33,11 +33,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
-import com.music.MUZO.sharedui.resources.Res
-import com.music.MUZO.sharedui.resources.video_quality
-import com.music.MUZO.sharedui.resources.video_quality_auto
-import com.music.MUZO.ui.haptics.Haptic
-import com.music.MUZO.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.sharedui.resources.Res
+import com.music.ONEFLIX.sharedui.resources.video_quality
+import com.music.ONEFLIX.sharedui.resources.video_quality_auto
+import com.music.ONEFLIX.ui.haptics.Haptic
+import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import dev.chrisbanes.haze.HazeState
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.runtime.Composable
@@ -60,8 +60,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.ui.theme.HideSystemBars
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.ui.theme.HideSystemBars
 import kotlinx.coroutines.delay
 
 /** How long the controls stay over a playing video untouched. */

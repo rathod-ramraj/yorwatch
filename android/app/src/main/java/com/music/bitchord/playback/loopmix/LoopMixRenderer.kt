@@ -1,4 +1,4 @@
-package com.music.MUZO.playback.loopmix
+package com.music.ONEFLIX.playback.loopmix
 
 import android.util.Log
 
@@ -76,8 +76,8 @@ class LoopMixRenderer(val sampleRate: Int) : AutoCloseable {
         const val KIND_LOW_DB = 1
         const val KIND_HIGH_PASS_HZ = 2
 
-        val available: Boolean = runCatching { System.loadLibrary("MUZO_loopmix") }
-            .onFailure { Log.w("MUZOLoopMix", "Loop mix renderer unavailable", it) }
+        val available: Boolean = runCatching { System.loadLibrary("ONEFLIX_loopmix") }
+            .onFailure { Log.w("ONEFLIXLoopMix", "Loop mix renderer unavailable", it) }
             .isSuccess
 
         @JvmStatic private external fun nativeCreate(sampleRate: Int): Long

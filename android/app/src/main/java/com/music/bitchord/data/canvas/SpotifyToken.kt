@@ -1,4 +1,4 @@
-package com.music.MUZO.data.canvas
+package com.music.ONEFLIX.data.canvas
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -8,9 +8,9 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebStorage
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import com.music.MUZO.data.DebugLog as Log
-import com.music.MUZO.data.Http
-import com.music.MUZO.data.settings.AppSettings
+import com.music.ONEFLIX.data.DebugLog as Log
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.data.settings.AppSettings
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -28,7 +28,7 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.util.Base64
-import com.music.MUZO.data.web.QuietWebChromeClient
+import com.music.ONEFLIX.data.web.QuietWebChromeClient
 
 /**
  * The bearer token behind Spotify's own web player, minted from the
@@ -54,7 +54,7 @@ internal fun isAllowedSpotifyWebUrl(url: String?): Boolean {
 object SpotifyToken {
 
     private const val TAG = "SpotifyToken"
-    private const val BRIDGE_NAME = "MUZOSpotifyTokenBridge"
+    private const val BRIDGE_NAME = "ONEFLIXSpotifyTokenBridge"
     private const val HARVEST_TIMEOUT_MS = 20_000L
     private const val DEFAULT_TOKEN_LIFETIME_MS = 3_600_000L
 
@@ -242,8 +242,8 @@ object SpotifyToken {
 
     private val HOOK_SCRIPT = """
         (function () {
-          if (window.__MUZOTokenHook) return;
-          window.__MUZOTokenHook = true;
+          if (window.__ONEFLIXTokenHook) return;
+          window.__ONEFLIXTokenHook = true;
           var report = function (body) {
             try { $BRIDGE_NAME.onTokenPayload(body); } catch (e) {}
           };
@@ -267,7 +267,7 @@ object SpotifyToken {
           }
           var origOpen = XMLHttpRequest.prototype.open;
           XMLHttpRequest.prototype.open = function (method, url) {
-            this.__MUZOUrl = url;
+            this.__ONEFLIXUrl = url;
             return origOpen.apply(this, arguments);
           };
           var origSend = XMLHttpRequest.prototype.send;
@@ -275,7 +275,7 @@ object SpotifyToken {
             var xhr = this;
             try {
               xhr.addEventListener('load', function () {
-                if (isToken(xhr.__MUZOUrl)) {
+                if (isToken(xhr.__ONEFLIXUrl)) {
                   try { report(xhr.responseText); } catch (e) {}
                 }
               });

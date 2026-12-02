@@ -1,10 +1,10 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.settings.SongSort
-import com.music.MUZO.playback.contextEntryKey
-import com.music.MUZO.ui.screens.matching
-import com.music.MUZO.ui.screens.sortedForDetail
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.settings.SongSort
+import com.music.ONEFLIX.playback.contextEntryKey
+import com.music.ONEFLIX.ui.screens.matching
+import com.music.ONEFLIX.ui.screens.sortedForDetail
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

@@ -1,11 +1,11 @@
-package com.music.MUZO.data.spotify
+package com.music.ONEFLIX.data.spotify
 
-import com.music.MUZO.data.Http
-import com.music.MUZO.data.YtMusicRepository
-import com.music.MUZO.data.model.SearchFilter
-import com.music.MUZO.data.model.SearchResult
-import com.music.MUZO.data.model.Song
-import com.music.MUZO.data.sources.TrackMatcher
+import com.music.ONEFLIX.data.Http
+import com.music.ONEFLIX.data.YtMusicRepository
+import com.music.ONEFLIX.data.model.SearchFilter
+import com.music.ONEFLIX.data.model.SearchResult
+import com.music.ONEFLIX.data.model.Song
+import com.music.ONEFLIX.data.sources.TrackMatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll

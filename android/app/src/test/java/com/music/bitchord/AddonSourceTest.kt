@@ -1,20 +1,20 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.settings.AppSettings
-import com.music.MUZO.data.sources.AddonSource
-import com.music.MUZO.data.sources.DeviceCodecs
-import com.music.MUZO.data.sources.SourceConfig
-import com.music.MUZO.data.sources.SourceHealth
-import com.music.MUZO.data.sources.SourceKind
-import com.music.MUZO.data.sources.SourceRegistry
-import com.music.MUZO.data.sources.StreamRequest
-import com.music.MUZO.data.sources.TrackMatcher
-import com.music.MUZO.data.sources.addon.AddonAuth
-import com.music.MUZO.data.sources.addon.AddonClient
-import com.music.MUZO.data.sources.addon.AddonException
-import com.music.MUZO.data.sources.addon.AddonQualityOption
-import com.music.MUZO.data.sources.addon.AddonUnavailable
-import com.music.MUZO.playback.StreamContainer
+import com.music.ONEFLIX.data.settings.AppSettings
+import com.music.ONEFLIX.data.sources.AddonSource
+import com.music.ONEFLIX.data.sources.DeviceCodecs
+import com.music.ONEFLIX.data.sources.SourceConfig
+import com.music.ONEFLIX.data.sources.SourceHealth
+import com.music.ONEFLIX.data.sources.SourceKind
+import com.music.ONEFLIX.data.sources.SourceRegistry
+import com.music.ONEFLIX.data.sources.StreamRequest
+import com.music.ONEFLIX.data.sources.TrackMatcher
+import com.music.ONEFLIX.data.sources.addon.AddonAuth
+import com.music.ONEFLIX.data.sources.addon.AddonClient
+import com.music.ONEFLIX.data.sources.addon.AddonException
+import com.music.ONEFLIX.data.sources.addon.AddonQualityOption
+import com.music.ONEFLIX.data.sources.addon.AddonUnavailable
+import com.music.ONEFLIX.playback.StreamContainer
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -33,7 +33,7 @@ import org.junit.Test
  * The addon protocol, end to end, against a real HTTP server.
  *
  * Everything here is about the seam between somebody else's server and this
- * app: what MUZO puts on the wire, and what it does with what comes back.
+ * app: what ONEFLIX puts on the wire, and what it does with what comes back.
  * That is not a seam a hand-rolled fake can test honestly — a fake client
  * would encode the same assumptions the code under test makes, and the bugs
  * worth catching here all live in the gap between an assumption and an actual
@@ -64,7 +64,7 @@ class AddonSourceTest {
         // format never depends on what the machine running it can decode.
         DeviceCodecs.forced = true
         AppSettings.dolbyAtmos.value = true
-        // Every fixture manifest declares `MUZOAuth`, as an up-to-date
+        // Every fixture manifest declares `ONEFLIXAuth`, as an up-to-date
         // addon must. Attestation needs secure hardware, so this stands in.
         AddonAuth.testHeaders = { _, _ -> mapOf(AddonAuth.TOKEN_HEADER to "test-token", AddonAuth.PROOF_HEADER to "test-proof") }
     }
@@ -140,7 +140,7 @@ class AddonSourceTest {
      */
     @Test
     fun `an addon that cannot be searched is rejected, not merely unreachable`() = runBlocking {
-        route("/manifest.json", json("""{"id":"x","name":"X","MUZOAuth":true,"resources":["stream"]}"""))
+        route("/manifest.json", json("""{"id":"x","name":"X","ONEFLIXAuth":true,"resources":["stream"]}"""))
         // No search endpoint either, so the behavioural fallback cannot save it.
         val health = source().health()
         assertTrue("expected Rejected, got $health", health is SourceHealth.Rejected)
@@ -154,13 +154,13 @@ class AddonSourceTest {
      */
     @Test
     fun `an addon that declares search but not stream is accepted`() = runBlocking {
-        route("/manifest.json", json("""{"id":"x","name":"X","MUZOAuth":true,"resources":["search"]}"""))
+        route("/manifest.json", json("""{"id":"x","name":"X","ONEFLIXAuth":true,"resources":["search"]}"""))
         assertTrue(source().health() is SourceHealth.Ok)
     }
 
     /**
      * An addon that never published a manifest still answers a search, so it is
-     * healthy. It has nowhere to declare `MUZOAuth`, which the sources row
+     * healthy. It has nowhere to declare `ONEFLIXAuth`, which the sources row
      * flags on a line of its own, but that doesn't stop it working.
      */
     @Test
@@ -172,7 +172,7 @@ class AddonSourceTest {
         assertTrue("expected Ok, got $health", health is SourceHealth.Ok)
     }
 
-    // ── Out-of-date addons (no `MUZOAuth`) ────────────────────────────
+    // ── Out-of-date addons (no `ONEFLIXAuth`) ────────────────────────────
 
     private fun outdatedManifest() = json(
         """{"id":"com.test.old","name":"Old Addon","version":"1.0.0","resources":["search","stream"]}""",
@@ -180,7 +180,7 @@ class AddonSourceTest {
 
     /** Flagged on the sources row, not refused: the health line reads as for any working addon. */
     @Test
-    fun `a manifest without MUZOAuth is still healthy`() = runBlocking {
+    fun `a manifest without ONEFLIXAuth is still healthy`() = runBlocking {
         route("/manifest.json", outdatedManifest())
 
         val health = source().health()
@@ -198,7 +198,7 @@ class AddonSourceTest {
         route("/manifest.json", outdatedManifest())
         route("/search", json("""{"tracks":[{"id":"t1","title":"S","artist":"A"}]}"""))
         route("/stream/t1", json("""{"url":"https://cdn/a.flac"}"""))
-        AddonAuth.refuseForTest("MUZO couldn't verify this device: The bootloader is unlocked")
+        AddonAuth.refuseForTest("ONEFLIX couldn't verify this device: The bootloader is unlocked")
         val source = source()
 
         assertEquals(1, source.search("S", 10, false, null).size)
@@ -209,10 +209,10 @@ class AddonSourceTest {
 
     /** A manifest that says `false` is the same as one that says nothing. */
     @Test
-    fun `MUZOAuth false is out of date but still searched`() = runBlocking {
+    fun `ONEFLIXAuth false is out of date but still searched`() = runBlocking {
         route(
             "/manifest.json",
-            json("""{"id":"x","name":"X","MUZOAuth":false,"resources":["search","stream"]}"""),
+            json("""{"id":"x","name":"X","ONEFLIXAuth":false,"resources":["search","stream"]}"""),
         )
         route("/search", json("""{"tracks":[{"id":"t1","title":"S","artist":"A"}]}"""))
 
@@ -224,14 +224,14 @@ class AddonSourceTest {
     fun `a device the auth service refuses is reported in its words`() = runBlocking {
         route("/manifest.json", manifest())
         AddonAuth.testHeaders = { _, _ ->
-            throw AddonException("MUZO couldn't verify this device: The bootloader is unlocked")
+            throw AddonException("ONEFLIX couldn't verify this device: The bootloader is unlocked")
         }
 
         val health = source().health()
 
         assertTrue("expected Rejected, got $health", health is SourceHealth.Rejected)
         assertEquals(
-            "MUZO couldn't verify this device: The bootloader is unlocked",
+            "ONEFLIX couldn't verify this device: The bootloader is unlocked",
             (health as SourceHealth.Rejected).reason,
         )
     }
@@ -239,7 +239,7 @@ class AddonSourceTest {
     @Test
     fun `an auth service that can't be reached reads as unreachable`() = runBlocking {
         route("/manifest.json", manifest())
-        AddonAuth.testHeaders = { _, _ -> throw AddonUnavailable("Couldn't reach MUZO's addon verification service") }
+        AddonAuth.testHeaders = { _, _ -> throw AddonUnavailable("Couldn't reach ONEFLIX's addon verification service") }
 
         assertTrue(source().health() is SourceHealth.Unreachable)
     }
@@ -250,7 +250,7 @@ class AddonSourceTest {
         route("/manifest.json", manifest())
         route("/search", json("""{"tracks":[{"id":"t1","title":"S","artist":"A"}]}"""))
         route("/stream/t1", json("""{"url":"https://cdn/a.flac"}"""))
-        AddonAuth.refuseForTest("MUZO couldn't verify this device: revoked")
+        AddonAuth.refuseForTest("ONEFLIX couldn't verify this device: revoked")
         val source = source()
 
         assertTrue(source.search("S", 10, false, null).isEmpty())
@@ -273,22 +273,22 @@ class AddonSourceTest {
     }
 
     @Test
-    fun `identify records whether the manifest declares MUZOAuth`() = runBlocking {
+    fun `identify records whether the manifest declares ONEFLIXAuth`() = runBlocking {
         route("/manifest.json", manifest())
-        assertEquals(true, SourceRegistry.identify(config().baseUrl).getOrThrow().MUZOAuth)
+        assertEquals(true, SourceRegistry.identify(config().baseUrl).getOrThrow().ONEFLIXAuth)
 
         route("/manifest.json", outdatedManifest())
-        assertEquals(false, SourceRegistry.identify(config().baseUrl).getOrThrow().MUZOAuth)
+        assertEquals(false, SourceRegistry.identify(config().baseUrl).getOrThrow().ONEFLIXAuth)
     }
 
     @Test
-    fun `only an addon known to lack MUZOAuth counts as needing an update`() {
-        assertTrue(SourceConfig(kind = SourceKind.ADDON, MUZOAuth = false).needsAddonUpdate)
-        assertFalse(SourceConfig(kind = SourceKind.ADDON, MUZOAuth = true).needsAddonUpdate)
+    fun `only an addon known to lack ONEFLIXAuth counts as needing an update`() {
+        assertTrue(SourceConfig(kind = SourceKind.ADDON, ONEFLIXAuth = false).needsAddonUpdate)
+        assertFalse(SourceConfig(kind = SourceKind.ADDON, ONEFLIXAuth = true).needsAddonUpdate)
         // Not read yet: the manifest is checked before the first request instead.
-        assertFalse(SourceConfig(kind = SourceKind.ADDON, MUZOAuth = null).needsAddonUpdate)
+        assertFalse(SourceConfig(kind = SourceKind.ADDON, ONEFLIXAuth = null).needsAddonUpdate)
         // Module indexes are a different protocol and aren't gated.
-        assertFalse(SourceConfig(kind = SourceKind.CUSTOM_MODULE, MUZOAuth = false).needsAddonUpdate)
+        assertFalse(SourceConfig(kind = SourceKind.CUSTOM_MODULE, ONEFLIXAuth = false).needsAddonUpdate)
     }
 
     @Test
@@ -429,7 +429,7 @@ class AddonSourceTest {
             "/manifest.json",
             json(
                 """
-                {"id":"a","name":"A","MUZOAuth":true,"resources":["search","stream","settings"],
+                {"id":"a","name":"A","ONEFLIXAuth":true,"resources":["search","stream","settings"],
                  "settings":[
                    {"key":"quality","type":"select","default":"normal",
                     "options":[{"value":"lossless"},{"value":"high"},{"value":"normal"}]},
@@ -497,7 +497,7 @@ class AddonSourceTest {
     /** "lossless" on this list is CD quality, so asking for that word would never reach "max". */
     private fun qualityManifest() = json(
         """
-        {"id":"a","name":"A","MUZOAuth":true,"resources":["search","stream"],
+        {"id":"a","name":"A","ONEFLIXAuth":true,"resources":["search","stream"],
          "settings":[{"key":"quality","type":"select","default":"max","perNetwork":true,
            "options":[{"value":"max","label":"MAX"},{"value":"hires","label":"HiRes"},
                       {"value":"lossless","label":"CD"},{"value":"low","label":"Low"}]}]}
@@ -589,7 +589,7 @@ class AddonSourceTest {
         route("/stream/t1", json("""{"url":"https://cdn/a.flac"}"""))
 
         // Seen up to date before, so a manifest that is down right now doesn't shut it out.
-        AddonSource(config().copy(pickedQuality = "hires", MUZOAuth = true)).stream("t1", StreamRequest.Lossless)
+        AddonSource(config().copy(pickedQuality = "hires", ONEFLIXAuth = true)).stream("t1", StreamRequest.Lossless)
 
         assertEquals("hires", requestFor("/stream/t1").queryParameter("quality"))
     }
@@ -700,7 +700,7 @@ class AddonSourceTest {
             "/manifest.json",
             json(
                 """
-                {"id":"a","name":"A","MUZOAuth":true,"resources":["search","stream","settings"],
+                {"id":"a","name":"A","ONEFLIXAuth":true,"resources":["search","stream","settings"],
                  "settings":[{"key":"atmos","type":"select","default":"only",
                               "options":[{"value":"only"},{"value":"auto"},{"value":"off"}]}]}
                 """.trimIndent(),
@@ -896,7 +896,7 @@ class AddonSourceTest {
             "/manifest.json",
             json(
                 """
-                {"id":"a","name":"A","MUZOAuth":true,"resources":["search","stream","settings"],
+                {"id":"a","name":"A","ONEFLIXAuth":true,"resources":["search","stream","settings"],
                  "settings":[{"key":"atmos","type":"select","default":"auto",
                               "options":[{"value":"only"},{"value":"auto"},{"value":"off"}]}]}
                 """.trimIndent(),
@@ -1326,7 +1326,7 @@ class AddonSourceTest {
         .setBody(body)
 
     private fun manifest() = json(
-        """{"id":"com.test.addon","name":"Test Addon","version":"2.1.0","MUZOAuth":true,"resources":["search","stream"]}""",
+        """{"id":"com.test.addon","name":"Test Addon","version":"2.1.0","ONEFLIXAuth":true,"resources":["search","stream"]}""",
     )
 
     private fun config() = SourceConfig(

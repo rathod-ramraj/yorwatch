@@ -1,4 +1,4 @@
-package com.music.MUZO.data.smb
+package com.music.ONEFLIX.data.smb
 
 import coil3.ImageLoader
 import coil3.decode.ImageSource
@@ -15,7 +15,7 @@ import okio.source
  * kilobytes, and listings already cap what can be one — then hands Coil
  * bytes it decodes and caches exactly like any network image.
  *
- * Registered in [MUZOApplication][com.music.MUZO.MUZOApplication]
+ * Registered in [ONEFLIXApplication][com.music.ONEFLIX.ONEFLIXApplication]
  * alongside the defaults: anything that isn't `smb://` falls straight
  * through to them.
  */

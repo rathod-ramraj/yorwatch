@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.data.lyrics.LyricsSource
-import com.music.MUZO.playback.lyricsSettingChanges
+import com.music.ONEFLIX.data.lyrics.LyricsSource
+import com.music.ONEFLIX.playback.lyricsSettingChanges
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch

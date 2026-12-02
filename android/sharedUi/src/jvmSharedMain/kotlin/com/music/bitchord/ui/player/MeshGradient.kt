@@ -1,4 +1,4 @@
-package com.music.MUZO.ui.player
+package com.music.ONEFLIX.ui.player
 
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.animation.animateColorAsState
@@ -31,14 +31,14 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import coil3.compose.LocalPlatformContext
-import com.music.MUZO.ui.graphics.FADE_CURVE_STOPS
-import com.music.MUZO.ui.graphics.forPixelAccess
-import com.music.MUZO.ui.graphics.paletteSwatches
-import com.music.MUZO.ui.graphics.smootherStep
-import com.music.MUZO.ui.graphics.toImageBitmap
+import com.music.ONEFLIX.ui.graphics.FADE_CURVE_STOPS
+import com.music.ONEFLIX.ui.graphics.forPixelAccess
+import com.music.ONEFLIX.ui.graphics.paletteSwatches
+import com.music.ONEFLIX.ui.graphics.smootherStep
+import com.music.ONEFLIX.ui.graphics.toImageBitmap
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.music.MUZO.ui.graphics.ColorUtils
+import com.music.ONEFLIX.ui.graphics.ColorUtils
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.SingletonImageLoader
 import coil3.PlatformContext
@@ -288,7 +288,7 @@ private const val BLOB_ALPHA = 0.85f
 const val MESH_CYCLE_MILLIS = 3_600
 
 /**
- * MUZO's own colours, for the surfaces that have no artwork to take them
+ * ONEFLIX's own colours, for the surfaces that have no artwork to take them
  * from: the welcome pages and the sign-in card on Home. Starts on Apple
  * Music's red and wanders off from there.
  */

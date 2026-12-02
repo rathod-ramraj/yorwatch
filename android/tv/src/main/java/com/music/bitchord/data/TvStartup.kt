@@ -1,10 +1,10 @@
-package com.music.MUZO.data
+package com.music.ONEFLIX.data
 
 import android.content.Context
 import androidx.startup.Initializer
-import com.music.MUZO.data.settings.TvSettings
-import com.music.MUZO.ui.player.CanvasPlaybackLimits
-import com.music.MUZO.ui.tv.DeviceType
+import com.music.ONEFLIX.data.settings.TvSettings
+import com.music.ONEFLIX.ui.player.CanvasPlaybackLimits
+import com.music.ONEFLIX.ui.tv.DeviceType
 
 /**
  * Runs once at process start, before any activity or the playback service, so

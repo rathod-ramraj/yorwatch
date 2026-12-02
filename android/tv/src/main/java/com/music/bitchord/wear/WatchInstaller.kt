@@ -1,4 +1,4 @@
-package com.music.MUZO.wear
+package com.music.ONEFLIX.wear
 
 import android.content.Context
 import kotlinx.coroutines.flow.MutableStateFlow

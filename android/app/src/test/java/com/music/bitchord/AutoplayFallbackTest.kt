@@ -1,6 +1,6 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.playback.autoplayQueueNeedsRefresh
+import com.music.ONEFLIX.playback.autoplayQueueNeedsRefresh
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

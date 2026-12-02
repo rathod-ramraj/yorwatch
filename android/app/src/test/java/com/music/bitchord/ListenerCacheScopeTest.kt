@@ -1,7 +1,7 @@
-package com.music.MUZO
+package com.music.ONEFLIX
 
-import com.music.MUZO.ui.listenerCacheKey
-import com.music.MUZO.ui.listenerCacheKeysOf
+import com.music.ONEFLIX.ui.listenerCacheKey
+import com.music.ONEFLIX.ui.listenerCacheKeysOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
