@@ -1,0 +1,86 @@
+/* Christmas / Holiday Festive Section Styles */
+
+@keyframes xmas-drift {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(280px) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.xmas-drift {
+  animation: xmas-drift 9s linear infinite;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px currentColor);
+  }
+  50% {
+    opacity: 0.3;
+    filter: none;
+  }
+}
+
+.xmas-twinkle {
+  animation: xmas-twinkle 1.6s ease-in-out infinite;
+}
+
+.xmas-card {
+  transform: rotate(var(--r, 0deg)) translateY(var(--y, 0px));
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.xmas-card:hover {
+  transform: translateY(-12px) rotate(0deg) scale(1.05);
+  z-index: 25 !important;
+}
+
+@keyframes xmas-shuffle {
+  0% {
+    transform: rotate(var(--r, 0deg)) translate(0, var(--y, 0px));
+  }
+  20% {
+    transform: rotate(0deg) translate(var(--sx, 0px), -45px);
+    z-index: 30;
+  }
+  45% {
+    transform: rotate(calc(var(--r, 0deg) * -3)) translate(var(--sx, 0px), -20px);
+  }
+  70% {
+    transform: rotate(var(--r, 0deg)) translate(calc(var(--sx, 0px) * -0.3), var(--y, 0px));
+  }
+  100% {
+    transform: rotate(var(--r, 0deg)) translate(0, var(--y, 0px));
+  }
+}
+
+.xmas-shuffling {
+  animation: xmas-shuffle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-drift,
+  .xmas-twinkle {
+    animation: none !important;
+  }
+  .xmas-card,
+  .xmas-shuffling {
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
