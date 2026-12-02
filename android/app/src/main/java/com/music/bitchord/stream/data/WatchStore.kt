@@ -143,7 +143,7 @@ object WatchStore {
     private val _playerAutoHideMode = MutableStateFlow(PlayerAutoHideMode.SEC_4)
     val playerAutoHideMode: StateFlow<PlayerAutoHideMode> = _playerAutoHideMode.asStateFlow()
 
-    private val _playerDefaultOrientation = MutableStateFlow(PlayerOrientationMode.AUTO)
+    private val _playerDefaultOrientation = MutableStateFlow(PlayerOrientationMode.LANDSCAPE)
     val playerDefaultOrientation: StateFlow<PlayerOrientationMode> = _playerDefaultOrientation.asStateFlow()
 
     private val _playerSwipeGestures = MutableStateFlow(true)
@@ -187,7 +187,7 @@ object WatchStore {
             ?: PlayerAutoHideMode.SEC_4
         _playerDefaultOrientation.value = prefs.getString(KEY_PLAYER_ORIENTATION, null)
             ?.let { raw -> runCatching { PlayerOrientationMode.valueOf(raw) }.getOrNull() }
-            ?: PlayerOrientationMode.AUTO
+            ?: PlayerOrientationMode.LANDSCAPE
         _playerSwipeGestures.value = prefs.getBoolean(KEY_PLAYER_SWIPE_GESTURES, true)
     }
 
