@@ -10,6 +10,8 @@
   <a href="https://yorwatchh.vercel.app">View Demo</a>
 </p>
 
+[![Android Release](https://github.com/rathod-ramraj/yorwatch/actions/workflows/android-release.yml/badge.svg?branch=main)](https://github.com/rathod-ramraj/yorwatch/actions/workflows/android-release.yml)
+
 ## Preview 
 
 <img width="2928" height="1678" alt="image" src="https://github.com/user-attachments/assets/bbea4465-2cf6-47bd-84f2-7ef36743f881" />
@@ -39,6 +41,14 @@ Built with Next.js and styled with Tailwind CSS, it's fast, responsive, and look
 - **Icons:** Tabler Icons
 - **Video Player:** Plyr
 - **API:** TMDB (The Movie Database)
+
+## Android APKs
+
+Every successful push to `main` builds production APKs for Android phones and Android TV and publishes them as a uniquely versioned [GitHub Release](https://github.com/rathod-ramraj/yorwatch/releases/latest). The release includes universal APKs and ABI-specific APKs.
+
+- [Download the latest universal phone APK](https://github.com/rathod-ramraj/yorwatch/releases/latest/download/ONEFLIX-latest.apk)
+- [Download the latest universal Android TV APK](https://github.com/rathod-ramraj/yorwatch/releases/latest/download/ONEFLIXTV-latest.apk)
+- [Browse all Android releases](https://github.com/rathod-ramraj/yorwatch/releases)
 
 ## Getting Started
 
