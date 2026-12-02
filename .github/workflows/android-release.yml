@@ -29,9 +29,11 @@ jobs:
         uses: android-actions/setup-android@v4
         with:
           packages: >-
-            platforms;android-37
             build-tools;35.0.0
             cmake;3.22.1
+
+      - name: Install Android SDK 37 preview platform
+        run: sdkmanager --channel=3 "platforms;android-37"
 
       - name: Set up Gradle cache
         uses: gradle/actions/setup-gradle@v6
