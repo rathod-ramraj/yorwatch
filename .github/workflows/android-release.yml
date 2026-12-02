@@ -33,7 +33,12 @@ jobs:
             cmake;3.22.1
 
       - name: Install Android SDK 37 preview platform
-        run: sdkmanager --channel=3 "platforms;android-37"
+        run: |
+          sdkmanager --install --channel=3 "platforms;android-37.0"
+          sdk_root="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          if [[ ! -e "$sdk_root/platforms/android-37" ]]; then
+            ln -s android-37.0 "$sdk_root/platforms/android-37"
+          fi
 
       - name: Set up Gradle cache
         uses: gradle/actions/setup-gradle@v6
