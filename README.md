@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./public/logo.png" width="150" height="150" alt="YorWatch Logo" />
+  <img src="./web/public/logo.png" width="150" height="150" alt="YorWatch Logo" />
 </p>
 
 <h1 align="center">YorWatch</h1>
@@ -52,7 +52,7 @@ Built with Next.js and styled with Tailwind CSS, it's fast, responsive, and look
 1. **Clone the repo**
    ```bash
    git clone https://github.com/rishabnotfound/YorWatch.git
-   cd YorWatch
+   cd YorWatch/web
    ```
 
 2. **Install dependencies**
@@ -62,7 +62,7 @@ Built with Next.js and styled with Tailwind CSS, it's fast, responsive, and look
 
 3. **Set up environment variables**
 
-   Create a `.env.local` file in the root directory:
+   Create a `.env.local` file in the `web/` directory:
    ```env
    TMDB_API_KEY=your_tmdb_api_key_here
    ```
@@ -86,12 +86,16 @@ npm start
 ## Project Structure
 
 ```
-src/
-├── app/          # Next.js app router pages
-├── components/   # Reusable UI components
-├── contexts/     # React context providers
-├── lib/          # Utilities and API helpers
-└── types/        # TypeScript type definitions
+YorWatch/
+├── web/
+│   ├── public/       # Static assets
+│   └── src/
+│       ├── app/          # Next.js app router pages
+│       ├── components/   # Reusable UI components
+│       ├── contexts/     # React context providers
+│       ├── lib/          # Utilities and API helpers
+│       └── types/        # TypeScript type definitions
+└── android/          # Android, Android TV & Wear OS apps
 ```
 
 ## Environment Variables

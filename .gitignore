@@ -1,4 +1,4 @@
-# Dependencies
+# Web Dependencies
 node_modules/
 .pnp
 .pnp.js
@@ -13,7 +13,9 @@ build/
 
 # Misc
 .DS_Store
+Thumbs.db
 *.pem
+*.log
 
 # Debug
 npm-debug.log*
@@ -34,7 +36,32 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# IDE
+# Android / Gradle
+android/.gradle/
+android/.kotlin/
+android/**/build/
+android/local.properties
+android/gradle-app.setting
+android/keystore.properties
+android/*.jks
+android/*.keystore
+android/*.apk
+android/*.aab
+android/*.iml
+android/*.ipr
+android/*.iws
+android/*.hprof
+android/.navigation/
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+android/.shots/
+android/.tmp_verify/
+android/.debug/
+android/output/
+
+# IDE & AI tools
 .claude
+.claude/
 .idea/
 .vscode/

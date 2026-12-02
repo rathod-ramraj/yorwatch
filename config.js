@@ -1,1 +1,0 @@
-export const site_name = 'YorWatch'
