@@ -8,6 +8,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -15,6 +16,9 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
@@ -53,14 +57,17 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.music.ONEFLIX.R
 import com.music.ONEFLIX.data.model.UiState
 import com.music.ONEFLIX.data.settings.AppSettings
 import com.music.ONEFLIX.stream.data.CollectionDestination
 import com.music.ONEFLIX.stream.data.ContinueWatchingEntry
+import com.music.ONEFLIX.stream.data.FeedKind
 import com.music.ONEFLIX.stream.data.MediaItem
 import com.music.ONEFLIX.stream.data.WatchStore
 import com.music.ONEFLIX.ui.components.BottomFadeScrim
@@ -82,6 +89,7 @@ import com.music.ONEFLIX.ui.components.isGlassSupported
 import com.music.ONEFLIX.ui.components.topBarContentPadding
 import com.music.ONEFLIX.ui.haptics.Haptic
 import com.music.ONEFLIX.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.ui.theme.stableStatusBarInsets
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.launch
@@ -302,6 +310,17 @@ fun OneFlixGlassApp(
         WatchStore.recordContinueWatching(entry)
         viewModel.playFromContinueWatching(entry)
     }
+    val selectStreamCategory: (String) -> Unit = { category ->
+        when (category) {
+            "Home" -> selectedTab = TAB_HOME
+            "Movies" -> selectedTab = TAB_MOVIES
+            "TV Shows" -> selectedTab = TAB_TV
+            "New & Hot" -> viewModel.openCollection(
+                CollectionDestination.Feed(FeedKind.TRENDING_ALL, "Trending Now"),
+            )
+            "Categories" -> selectedTab = TAB_CATEGORIES
+        }
+    }
 
     val topBarPadding = topBarContentPadding()
     val bottomBarInset = floatingBarInsets.asPaddingValues().calculateBottomPadding()
@@ -470,6 +489,7 @@ fun OneFlixGlassApp(
                             )
                         },
                         onContinueRemove = { cw -> WatchStore.removeContinueWatching(cw.id, cw.mediaType) },
+                        onSelectCategory = selectStreamCategory,
                         onOpenCollection = viewModel::openCollection,
                         contentPadding = contentPadding,
                     )
@@ -488,6 +508,7 @@ fun OneFlixGlassApp(
                         onLoadMoreFiltered = viewModel::loadMoreFilteredMovies,
                         onItemClick = viewModel::openDetail,
                         onHeroPlay = playMediaDirect,
+                        onSelectCategory = selectStreamCategory,
                         onOpenCollection = viewModel::openCollection,
                         contentPadding = contentPadding,
                     )
@@ -506,6 +527,7 @@ fun OneFlixGlassApp(
                         onLoadMoreFiltered = viewModel::loadMoreFilteredTv,
                         onItemClick = viewModel::openDetail,
                         onHeroPlay = playMediaDirect,
+                        onSelectCategory = selectStreamCategory,
                         onOpenCollection = viewModel::openCollection,
                         contentPadding = contentPadding,
                     )
@@ -629,6 +651,18 @@ fun OneFlixGlassApp(
                 }
             },
         )
+
+        if (topDetail == null && collectionState == null && overlay == null && personDetails == null) {
+            Image(
+                painter = painterResource(R.drawable.oneflix_logo),
+                contentDescription = "ONEFLIX",
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .windowInsetsPadding(stableStatusBarInsets())
+                    .padding(start = 16.dp, top = 8.dp)
+                    .size(36.dp),
+            )
+        }
 
         // Bottom floating 5-tab glass dock (Home, Movies, TV Shows, Categories, My List)
         if (showBottomDock) {

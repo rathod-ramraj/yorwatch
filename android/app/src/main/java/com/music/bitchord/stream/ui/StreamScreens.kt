@@ -1,6 +1,7 @@
 package com.music.ONEFLIX.stream.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,6 +51,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -89,6 +91,7 @@ fun StreamHomeScreen(
     onContinuePlay: (ContinueWatchingEntry) -> Unit,
     onContinueDetail: (ContinueWatchingEntry) -> Unit,
     onContinueRemove: (ContinueWatchingEntry) -> Unit,
+    onSelectCategory: (String) -> Unit,
     onOpenCollection: (CollectionDestination) -> Unit,
     contentPadding: PaddingValues,
 ) {
@@ -122,13 +125,23 @@ fun StreamHomeScreen(
                 }
                 is UiState.Success -> {
                     val data = state.data
+                    val newOnOneFlix = (data.popularMovies + data.popularTv)
+                        .distinctBy { it.resolvedMediaType to it.id }
+                        .sortedByDescending { it.displayDate.orEmpty() }
+                        .take(20)
+                    item(key = "home_categories") {
+                        StreamCategoryNavigation(
+                            selectedCategory = "Home",
+                            onSelectCategory = onSelectCategory,
+                            modifier = Modifier.padding(top = contentPadding.calculateTopPadding()),
+                        )
+                    }
                     item(key = "home_hero") {
-                        GlassHeroCarousel(
+                        HomeFeaturedCarousel(
                             items = data.heroItems,
                             onPlayClick = onHeroPlay,
                             onInfoClick = onItemClick,
                             fullScreenHeight = viewportHeight,
-                            bottomSafePadding = contentPadding.calculateBottomPadding(),
                         )
                     }
                     if (showContinueWatching && continueWatching.isNotEmpty()) {
@@ -149,6 +162,13 @@ fun StreamHomeScreen(
                                 onItemClick = onItemClick,
                             )
                         }
+                    }
+                    item(key = "home_new_on_oneflix") {
+                        MediaPosterShelf(
+                            title = "New on OneFlix",
+                            items = newOnOneFlix,
+                            onItemClick = onItemClick,
+                        )
                     }
                     item(key = "home_trending") {
                         MediaPosterShelf(
@@ -289,6 +309,47 @@ fun StreamHomeScreen(
     }
 }
 
+@Composable
+private fun StreamCategoryNavigation(
+    selectedCategory: String,
+    onSelectCategory: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val categories = listOf("Home", "Movies", "TV Shows", "New & Hot", "Categories")
+    val pillShape = RoundedCornerShape(12.dp)
+    LazyRow(
+        modifier = modifier,
+        contentPadding = PaddingValues(horizontal = PAGE_GUTTER, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        items(categories, key = { it }) { category ->
+            val selected = category == selectedCategory
+            Box(
+                modifier = Modifier
+                    .clip(pillShape)
+                    .then(
+                        if (selected) {
+                            Modifier.background(MaterialTheme.colorScheme.primary, pillShape)
+                        } else {
+                            Modifier
+                                .background(Color.White.copy(alpha = 0.08f), pillShape)
+                                .border(0.7.dp, Color.White.copy(alpha = 0.14f), pillShape)
+                        },
+                    )
+                    .clickable { onSelectCategory(category) }
+                    .padding(horizontal = 16.dp, vertical = 10.dp),
+            ) {
+                Text(
+                    text = category,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (selected) MaterialTheme.colorScheme.onPrimary else Color.White,
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                )
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StreamMoviesScreen(
@@ -305,6 +366,7 @@ fun StreamMoviesScreen(
     onLoadMoreFiltered: () -> Unit,
     onItemClick: (MediaItem) -> Unit,
     onHeroPlay: (MediaItem) -> Unit,
+    onSelectCategory: (String) -> Unit,
     onOpenCollection: (CollectionDestination) -> Unit,
     contentPadding: PaddingValues,
 ) {
@@ -337,13 +399,19 @@ fun StreamMoviesScreen(
                 }
                 is UiState.Success -> {
                     val data = state.data
+                    item(key = "movies_categories") {
+                        StreamCategoryNavigation(
+                            selectedCategory = "Movies",
+                            onSelectCategory = onSelectCategory,
+                            modifier = Modifier.padding(top = contentPadding.calculateTopPadding()),
+                        )
+                    }
                     item(key = "movies_hero") {
-                        GlassHeroCarousel(
+                        HomeFeaturedCarousel(
                             items = data.heroItems,
                             onPlayClick = onHeroPlay,
                             onInfoClick = onItemClick,
                             fullScreenHeight = viewportHeight,
-                            bottomSafePadding = contentPadding.calculateBottomPadding(),
                         )
                     }
                     item(key = "movies_genre_bar") {
@@ -449,6 +517,7 @@ fun StreamTvScreen(
     onLoadMoreFiltered: () -> Unit,
     onItemClick: (MediaItem) -> Unit,
     onHeroPlay: (MediaItem) -> Unit,
+    onSelectCategory: (String) -> Unit,
     onOpenCollection: (CollectionDestination) -> Unit,
     contentPadding: PaddingValues,
 ) {
@@ -481,13 +550,19 @@ fun StreamTvScreen(
                 }
                 is UiState.Success -> {
                     val data = state.data
+                    item(key = "tv_categories") {
+                        StreamCategoryNavigation(
+                            selectedCategory = "TV Shows",
+                            onSelectCategory = onSelectCategory,
+                            modifier = Modifier.padding(top = contentPadding.calculateTopPadding()),
+                        )
+                    }
                     item(key = "tv_hero") {
-                        GlassHeroCarousel(
+                        HomeFeaturedCarousel(
                             items = data.heroItems,
                             onPlayClick = onHeroPlay,
                             onInfoClick = onItemClick,
                             fullScreenHeight = viewportHeight,
-                            bottomSafePadding = contentPadding.calculateBottomPadding(),
                         )
                     }
                     item(key = "tv_genre_bar") {

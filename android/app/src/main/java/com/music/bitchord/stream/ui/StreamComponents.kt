@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -63,6 +64,7 @@ import com.music.ONEFLIX.stream.data.ContinueWatchingEntry
 import com.music.ONEFLIX.stream.data.Genre
 import com.music.ONEFLIX.stream.data.MediaItem
 import com.music.ONEFLIX.stream.data.PosterCardSize
+import com.music.ONEFLIX.stream.data.StreamCatalog
 import com.music.ONEFLIX.stream.data.StudioItem
 import com.music.ONEFLIX.stream.data.TmdbClient
 import com.music.ONEFLIX.stream.data.WatchStore
@@ -74,6 +76,7 @@ import com.music.ONEFLIX.ui.components.liquidGlassRim
 import com.music.ONEFLIX.ui.components.thumbnailBorder
 import com.music.ONEFLIX.ui.haptics.Haptic
 import com.music.ONEFLIX.ui.haptics.rememberHaptics
+import com.music.ONEFLIX.ui.theme.rememberArtworkPalette
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -319,6 +322,223 @@ fun GlassHeroCarousel(
 }
 
 @Composable
+fun HomeFeaturedCarousel(
+    items: List<MediaItem>,
+    onPlayClick: (MediaItem) -> Unit,
+    onInfoClick: (MediaItem) -> Unit,
+    modifier: Modifier = Modifier,
+    fullScreenHeight: Dp = 760.dp,
+) {
+    if (items.isEmpty()) return
+    val slideCount by WatchStore.heroSlideCount.collectAsStateWithLifecycle()
+    val display = remember(items, slideCount) { items.take(slideCount.coerceIn(1, 8)) }
+    val pagerState = rememberPagerState(initialPage = 0) { display.size }
+    val scope = rememberCoroutineScope()
+    val haptics = rememberHaptics()
+    val heroAutoSlide by WatchStore.heroAutoSlide.collectAsStateWithLifecycle()
+    val heroSlideSeconds by WatchStore.heroSlideSeconds.collectAsStateWithLifecycle()
+    val heroFullScreen by WatchStore.heroFullScreen.collectAsStateWithLifecycle()
+    val heroShowLogos by WatchStore.heroShowLogos.collectAsStateWithLifecycle()
+    val pageBackground = MaterialTheme.colorScheme.background
+    val cardShape = RoundedCornerShape(22.dp)
+    val cardHeight = if (heroFullScreen) {
+        maxOf(520.dp, fullScreenHeight * 0.72f)
+    } else {
+        minOf(520.dp, maxOf(430.dp, fullScreenHeight * 0.62f))
+    }
+
+    LaunchedEffect(display.size) {
+        if (pagerState.currentPage >= display.size && display.isNotEmpty()) {
+            pagerState.scrollToPage(0)
+        }
+    }
+    LaunchedEffect(display, pagerState.currentPage, pagerState.isScrollInProgress, heroAutoSlide, heroSlideSeconds) {
+        if (heroAutoSlide && display.size > 1 && !pagerState.isScrollInProgress) {
+            delay(heroSlideSeconds.coerceAtLeast(3) * 1000L)
+            pagerState.animateScrollToPage((pagerState.currentPage + 1) % display.size)
+        }
+    }
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(cardHeight)
+            .padding(horizontal = PAGE_GUTTER)
+            .clip(cardShape)
+            .thumbnailBorder(cardShape),
+    ) {
+        HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
+            val current = display[page]
+            val mediaType = current.resolvedMediaType
+            val backdropUrl = TmdbClient.imageUrl(current.posterPath ?: current.backdropPath, "w780")
+            val artworkPalette = rememberArtworkPalette(imageUrl = backdropUrl, dark = true)
+            val fadeIntoPage = lerp(Color.Black, artworkPalette.wash, 0.45f)
+            val logoUrl = remember(current.logoPath) {
+                current.logoPath?.takeIf { it.isNotBlank() }?.let { TmdbClient.imageUrl(it, "w500") }
+            }
+            var logoLoadFailed by remember(logoUrl) { mutableStateOf(false) }
+
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(artworkPalette.background)
+                    .clickable {
+                        haptics.play(Haptic.Tap)
+                        onInfoClick(current)
+                    },
+            ) {
+                AsyncImage(
+                    model = backdropUrl,
+                    contentDescription = current.displayTitle,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.verticalGradient(
+                                colorStops = arrayOf(
+                                    0.0f to artworkPalette.background.copy(alpha = 0.18f),
+                                    0.34f to artworkPalette.background.copy(alpha = 0.08f),
+                                    0.62f to artworkPalette.background.copy(alpha = 0.46f),
+                                    0.78f to artworkPalette.wash.copy(alpha = 0.72f),
+                                    0.94f to fadeIntoPage.copy(alpha = 0.98f),
+                                    0.985f to lerp(fadeIntoPage, pageBackground, 0.55f),
+                                    1.0f to pageBackground,
+                                ),
+                            ),
+                        ),
+                )
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .fillMaxWidth()
+                        .padding(horizontal = 18.dp, vertical = 18.dp),
+                    verticalArrangement = Arrangement.spacedBy(9.dp),
+                ) {
+                    if (heroShowLogos && !logoUrl.isNullOrBlank() && !logoLoadFailed) {
+                        AsyncImage(
+                            model = logoUrl,
+                            contentDescription = current.displayTitle,
+                            contentScale = ContentScale.Fit,
+                            alignment = Alignment.CenterStart,
+                            onError = { logoLoadFailed = true },
+                            modifier = Modifier
+                                .fillMaxWidth(0.82f)
+                                .height(58.dp),
+                        )
+                    } else {
+                        Text(
+                            text = current.displayTitle,
+                            style = MaterialTheme.typography.headlineLarge,
+                            color = Color.White,
+                            fontWeight = FontWeight.ExtraBold,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    val genres = current.genreIds
+                        .mapNotNull { StreamCatalog.genreNameFor(it) }
+                        .distinct()
+                        .take(3)
+                    Text(
+                        text = genres.takeIf { it.isNotEmpty() }?.joinToString("  •  ")
+                            ?: if (mediaType == "tv") "TV Series" else "Movie",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White.copy(alpha = 0.92f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Color.White)
+                                .clickable {
+                                    haptics.play(Haptic.Select)
+                                    onPlayClick(current)
+                                },
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.PlayArrow,
+                                contentDescription = null,
+                                tint = Color.Black,
+                                modifier = Modifier.size(22.dp),
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = "Play",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = Color.Black,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                        Row(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .lightweightLiquidGlass(
+                                    shape = RoundedCornerShape(10.dp),
+                                    fallbackColor = Color.White.copy(alpha = 0.18f),
+                                )
+                                .clickable {
+                                    haptics.play(Haptic.Tap)
+                                    onInfoClick(current)
+                                },
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Info,
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(20.dp),
+                            )
+                            Spacer(Modifier.width(5.dp))
+                            Text(
+                                text = "Info",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = Color.White,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        if (display.size > 1) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(14.dp),
+            ) {
+                display.forEachIndexed { index, _ ->
+                    val active = index == pagerState.currentPage
+                    Box(
+                        modifier = Modifier
+                            .height(6.dp)
+                            .width(if (active) 18.dp else 6.dp)
+                            .clip(CircleShape)
+                            .background(if (active) Color.White else Color.White.copy(alpha = 0.45f))
+                            .clickable { scope.launch { pagerState.animateScrollToPage(index) } },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun GlassBadge(
     text: String,
     accent: Boolean = false,
@@ -530,7 +750,6 @@ fun PosterCard(
     val shape = RoundedCornerShape(posterCornerStyle.radiusDp.dp)
     Column(
         modifier = modifier
-            .clip(shape)
             .clickable {
                 haptics.play(Haptic.Tap)
                 onClick()
@@ -705,7 +924,7 @@ fun ContinueWatchingShelf(
                             modifier = Modifier.size(22.dp),
                         )
                     }
-                    // Title + Episode pill + progress bar
+                    // Title + Episode pill
                     Column(
                         modifier = Modifier
                             .align(Alignment.BottomStart)
@@ -733,21 +952,6 @@ fun ContinueWatchingShelf(
                                     text = String.format(Locale.US, "S%02d E%02d", entry.season, entry.episode),
                                 )
                             }
-                        }
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(3.dp)
-                                .clip(CircleShape)
-                                .background(Color.White.copy(alpha = 0.25f)),
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth((entry.progressPercent.coerceIn(5, 100)) / 100f)
-                                    .height(3.dp)
-                                    .clip(CircleShape)
-                                    .background(Color.White),
-                            )
                         }
                     }
                 }
