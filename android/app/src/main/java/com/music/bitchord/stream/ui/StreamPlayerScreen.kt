@@ -325,8 +325,8 @@ fun StreamPlayerScreen(
                         }
                         webViewClient = object : WebViewClient() {
                             private fun signalFailure() {
-                                if (currentIsAnime && currentAnimeServer != null) {
-                                    currentFailureCallback(currentAnimeServer.id)
+                                if (currentIsAnime) {
+                                    currentAnimeServer?.let { server -> currentFailureCallback(server.id) }
                                 }
                             }
 
