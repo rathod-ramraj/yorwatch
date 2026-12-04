@@ -72,7 +72,7 @@ import androidx.compose.ui.unit.sp
 import com.music.ONEFLIX.R
 import com.music.ONEFLIX.sharedui.resources.Res
 import com.music.ONEFLIX.sharedui.resources.ic_google_g
-import com.music.ONEFLIX.sharedui.resources.ic_logo
+import com.music.ONEFLIX.sharedui.resources.oneflix_logo
 import org.jetbrains.compose.resources.painterResource
 import com.music.ONEFLIX.ui.icons.ONEFLIXIcons
 import com.music.ONEFLIX.ui.player.MeshGradientBackground
@@ -220,9 +220,11 @@ private fun ColumnScope.NamePage(
         Column {
             Spacer(Modifier.height(56.dp))
             Image(
-                painter = painterResource(Res.drawable.ic_logo),
+                painter = painterResource(Res.drawable.oneflix_logo),
                 contentDescription = null,
-                modifier = Modifier.size(width = 46.dp, height = 30.dp),
+                modifier = Modifier
+                    .size(width = 46.dp, height = 30.dp)
+                    .align(Alignment.CenterHorizontally),
             )
         }
     }

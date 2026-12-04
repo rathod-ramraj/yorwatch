@@ -251,7 +251,7 @@ private fun layoutStory(
     if (showLogo) {
         baseline += lineH
         val brand = type.body(30f, 0x99FFFFFF.toInt(), bold = true)
-        val mark = runCatching { ResourcesCompat.getDrawable(context.resources, R.drawable.ic_logo, null) }.getOrNull()
+        val mark = runCatching { ResourcesCompat.getDrawable(context.resources, R.drawable.oneflix_logo, null) }.getOrNull()
         var brandX = textX
         if (mark != null) {
             val markH = 22f
