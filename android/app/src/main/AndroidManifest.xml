@@ -931,12 +931,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherDefault_BitChord"
+            android:name=".LauncherDefault_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -945,12 +945,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherMonochrome_BitChord"
+            android:name=".LauncherMonochrome_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_monochrome"
             android:roundIcon="@mipmap/ic_monochrome"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -959,12 +959,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherGlassLight_BitChord"
+            android:name=".LauncherGlassLight_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_liquid_glass"
             android:roundIcon="@mipmap/ic_liquid_glass"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -973,12 +973,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherGlassDark_BitChord"
+            android:name=".LauncherGlassDark_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_liquid_glass_dark"
             android:roundIcon="@mipmap/ic_liquid_glass_dark"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -987,12 +987,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherGlassClear_BitChord"
+            android:name=".LauncherGlassClear_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_liquid_glass_clear"
             android:roundIcon="@mipmap/ic_liquid_glass_clear"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1001,12 +1001,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherGlassClearDark_BitChord"
+            android:name=".LauncherGlassClearDark_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_liquid_glass_clear_dark"
             android:roundIcon="@mipmap/ic_liquid_glass_clear_dark"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1015,12 +1015,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherSamsungGlass_BitChord"
+            android:name=".LauncherSamsungGlass_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_samsung_glass"
             android:roundIcon="@mipmap/ic_samsung_glass"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1029,12 +1029,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherSamsungGlassDark_BitChord"
+            android:name=".LauncherSamsungGlassDark_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_samsung_glass_dark"
             android:roundIcon="@mipmap/ic_samsung_glass_dark"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1043,12 +1043,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherSamsungGlassClear_BitChord"
+            android:name=".LauncherSamsungGlassClear_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_samsung_glass_clear"
             android:roundIcon="@mipmap/ic_samsung_glass_clear"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1057,12 +1057,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherSamsungGlassClearDark_BitChord"
+            android:name=".LauncherSamsungGlassClearDark_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_samsung_glass_clear_dark"
             android:roundIcon="@mipmap/ic_samsung_glass_clear_dark"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1071,12 +1071,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherPixelGlass_BitChord"
+            android:name=".LauncherPixelGlass_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_pixel_glass"
             android:roundIcon="@mipmap/ic_pixel_glass"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1085,12 +1085,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherPixelGlassDark_BitChord"
+            android:name=".LauncherPixelGlassDark_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_pixel_glass_dark"
             android:roundIcon="@mipmap/ic_pixel_glass_dark"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1099,12 +1099,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherPixelGlassClear_BitChord"
+            android:name=".LauncherPixelGlassClear_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_pixel_glass_clear"
             android:roundIcon="@mipmap/ic_pixel_glass_clear"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1113,12 +1113,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherPixelGlassClearDark_BitChord"
+            android:name=".LauncherPixelGlassClearDark_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_pixel_glass_clear_dark"
             android:roundIcon="@mipmap/ic_pixel_glass_clear_dark"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1127,12 +1127,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherNeonSilver_BitChord"
+            android:name=".LauncherNeonSilver_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_neon_silver"
             android:roundIcon="@mipmap/ic_neon_silver"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1141,12 +1141,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherNeonCyan_BitChord"
+            android:name=".LauncherNeonCyan_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_neon_cyan"
             android:roundIcon="@mipmap/ic_neon_cyan"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1155,12 +1155,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherNeonViolet_BitChord"
+            android:name=".LauncherNeonViolet_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_neon_violet"
             android:roundIcon="@mipmap/ic_neon_violet"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1169,12 +1169,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherSamsungNeonSilver_BitChord"
+            android:name=".LauncherSamsungNeonSilver_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_samsung_neon_silver"
             android:roundIcon="@mipmap/ic_samsung_neon_silver"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1183,12 +1183,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherSamsungNeonCyan_BitChord"
+            android:name=".LauncherSamsungNeonCyan_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_samsung_neon_cyan"
             android:roundIcon="@mipmap/ic_samsung_neon_cyan"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1197,12 +1197,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherSamsungNeonViolet_BitChord"
+            android:name=".LauncherSamsungNeonViolet_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_samsung_neon_violet"
             android:roundIcon="@mipmap/ic_samsung_neon_violet"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1211,12 +1211,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherPixelNeonSilver_BitChord"
+            android:name=".LauncherPixelNeonSilver_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_pixel_neon_silver"
             android:roundIcon="@mipmap/ic_pixel_neon_silver"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1225,12 +1225,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherPixelNeonCyan_BitChord"
+            android:name=".LauncherPixelNeonCyan_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_pixel_neon_cyan"
             android:roundIcon="@mipmap/ic_pixel_neon_cyan"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -1239,12 +1239,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".LauncherPixelNeonViolet_BitChord"
+            android:name=".LauncherPixelNeonViolet_OneFlix"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_pixel_neon_violet"
             android:roundIcon="@mipmap/ic_pixel_neon_violet"
-            android:label="@string/app_name_bitchord"
+            android:label="@string/app_name_oneflix"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

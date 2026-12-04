@@ -486,7 +486,7 @@ dependencies {
 
     // ---- Google Drive backup ----
     // The TV compiles the phone's sources, which include
-    // com.music.bitchord.data.backup.DriveAuth; same dependency as the phone.
+    // com.music.ONEFLIX.data.backup.DriveAuth; same dependency as the phone.
     implementation("com.google.android.gms:play-services-auth:21.3.0")
 
     testImplementation("junit:junit:4.13.2")

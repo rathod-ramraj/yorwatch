@@ -400,9 +400,14 @@ class StreamViewModel : ViewModel() {
                 val data = coroutineScope {
                     val series = async { TmdbClient.discoverTv(genreId = 16, language = "ja") }
                     val movies = async { TmdbClient.discoverMovies(genreId = 16, language = "ja") }
+                    val trendingSeries = async { TmdbClient.getTrending("tv", "day") }
+                    val trendingMovies = async { TmdbClient.getTrending("movie", "day") }
                     val animeSeries = series.await().results.map { it.copy(mediaType = "tv", isAnime = true) }
                     val animeMovies = movies.await().results.map { it.copy(mediaType = "movie", isAnime = true) }
-                    val heroItems = (animeSeries + animeMovies)
+                    val heroItems = (trendingSeries.await().results.map { it.copy(mediaType = "tv") } +
+                        trendingMovies.await().results.map { it.copy(mediaType = "movie") })
+                        .filter { 16 in it.genreIds && it.originalLanguage == "ja" }
+                        .map { it.copy(isAnime = true) }
                         .distinctBy { it.id to it.resolvedMediaType }
                         .sortedByDescending { it.popularity }
                         .take(8)

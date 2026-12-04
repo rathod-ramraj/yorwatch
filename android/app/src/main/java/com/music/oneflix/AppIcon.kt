@@ -126,7 +126,7 @@ enum class AppIcon(val alias: String, val iconRes: Int, val labelRes: Int, val p
 enum class AppName(val aliasSuffix: String, val labelRes: Int) {
     ONEFLIX("", R.string.app_name),
     MOZO("MOZO", R.string.app_name_mozo),
-    BitChord("BitChord", R.string.app_name_bitchord),
+    OneFlix("OneFlix", R.string.app_name_oneflix),
     Spotify("Spotify", R.string.app_name_spotify),
     AppleMusic("AppleMusic", R.string.app_name_apple_music),
     YouTubeMusic("YouTubeMusic", R.string.app_name_youtube_music),

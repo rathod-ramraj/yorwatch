@@ -19,6 +19,7 @@ import okhttp3.OkHttpClient
 import com.music.ONEFLIX.auth.AuthStore
 import com.music.ONEFLIX.data.DebugLog
 import com.music.ONEFLIX.data.YouTubeThumbnailFallback
+import com.music.ONEFLIX.data.WsrvImageProxy
 import com.music.ONEFLIX.data.lyrics.LyricsTranslation
 import androidx.appcompat.app.AppCompatDelegate
 import com.music.ONEFLIX.ui.player.AndroidPlayerHost
@@ -294,6 +295,9 @@ class ONEFLIXApplication : Application(), SingletonImageLoader.Factory, Configur
                 // A larger YouTube cover than the video has 404s; this
                 // falls back to the size every video has. See the class.
                 add(YouTubeThumbnailFallback())
+                // Optimize public artwork through wsrv.nl; failed proxy loads
+                // fall back to the original source. See WsrvImageProxy.
+                add(WsrvImageProxy())
                 // Covers filed on the SMB share; anything else falls
                 // through to Coil's own fetchers. See SmbCoverFetcher.
                 add(SmbCoverFetcher.Factory())
