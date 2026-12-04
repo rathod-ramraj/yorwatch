@@ -1,6 +1,8 @@
 package com.music.ONEFLIX.stream.ui
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -41,10 +43,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.BlurredEdgeTreatment
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -78,6 +84,7 @@ import com.music.ONEFLIX.ui.haptics.Haptic
 import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import com.music.ONEFLIX.ui.theme.rememberArtworkPalette
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -115,7 +122,7 @@ fun GlassHeroCarousel(
     val overlayBottomPadding = if (heroFullScreen) bottomSafePadding + 12.dp else 14.dp
 
     LaunchedEffect(display, pagerState.currentPage, pagerState.isScrollInProgress, heroAutoSlide, heroSlideSeconds) {
-        if (heroAutoSlide && display.size > 1 && !pagerState.isScrollInProgress) {
+        if (heroAutoSlide && display.size > 1) {
             delay(heroSlideSeconds.coerceAtLeast(3) * 1000L)
             pagerState.animateScrollToPage((pagerState.currentPage + 1) % display.size)
         }
@@ -332,7 +339,12 @@ fun HomeFeaturedCarousel(
     if (items.isEmpty()) return
     val slideCount by WatchStore.heroSlideCount.collectAsStateWithLifecycle()
     val display = remember(items, slideCount) { items.take(slideCount.coerceIn(1, 8)) }
-    val pagerState = rememberPagerState(initialPage = 0) { display.size }
+    val centeredStartPage = remember(display.size) {
+        val middlePage = Int.MAX_VALUE / 2
+        middlePage - (middlePage % display.size)
+    }
+    val pagerState = rememberPagerState(initialPage = centeredStartPage) { Int.MAX_VALUE }
+    val currentDisplayIndex = pagerState.currentPage % display.size
     val scope = rememberCoroutineScope()
     val haptics = rememberHaptics()
     val heroAutoSlide by WatchStore.heroAutoSlide.collectAsStateWithLifecycle()
@@ -341,6 +353,26 @@ fun HomeFeaturedCarousel(
     val heroShowLogos by WatchStore.heroShowLogos.collectAsStateWithLifecycle()
     val pageBackground = MaterialTheme.colorScheme.background
     val cardShape = RoundedCornerShape(22.dp)
+    val featuredItem = display[currentDisplayIndex]
+    val featuredArtworkUrl = remember(featuredItem.posterPath, featuredItem.backdropPath) {
+        TmdbClient.imageUrl(featuredItem.posterPath ?: featuredItem.backdropPath, "w780")
+    }
+    val ambientPalette = rememberArtworkPalette(imageUrl = featuredArtworkUrl, dark = true)
+    val ambientAccent by animateColorAsState(
+        targetValue = ambientPalette.accent,
+        animationSpec = tween(durationMillis = 650),
+        label = "heroAmbientAccent",
+    )
+    val ambientWash by animateColorAsState(
+        targetValue = ambientPalette.wash,
+        animationSpec = tween(durationMillis = 650),
+        label = "heroAmbientWash",
+    )
+    val ambientBackground by animateColorAsState(
+        targetValue = ambientPalette.background,
+        animationSpec = tween(durationMillis = 650),
+        label = "heroAmbientBackground",
+    )
     val cardHeight = if (heroFullScreen) {
         maxOf(520.dp, fullScreenHeight * 0.72f)
     } else {
@@ -348,14 +380,21 @@ fun HomeFeaturedCarousel(
     }
 
     LaunchedEffect(display.size) {
-        if (pagerState.currentPage >= display.size && display.isNotEmpty()) {
-            pagerState.scrollToPage(0)
+        val logicalIndex = pagerState.currentPage % display.size
+        val centeredPage = centeredStartPage + logicalIndex
+        if (pagerState.currentPage != centeredPage) {
+            pagerState.scrollToPage(centeredPage)
         }
     }
-    LaunchedEffect(display, pagerState.currentPage, pagerState.isScrollInProgress, heroAutoSlide, heroSlideSeconds) {
+    LaunchedEffect(display, heroAutoSlide, heroSlideSeconds) {
         if (heroAutoSlide && display.size > 1 && !pagerState.isScrollInProgress) {
-            delay(heroSlideSeconds.coerceAtLeast(3) * 1000L)
-            pagerState.animateScrollToPage((pagerState.currentPage + 1) % display.size)
+            while (true) {
+                snapshotFlow { pagerState.isScrollInProgress }.first { !it }
+                delay(heroSlideSeconds.coerceAtLeast(3) * 1000L)
+                if (!pagerState.isScrollInProgress) {
+                    pagerState.animateScrollToPage(pagerState.currentPage + 1)
+                }
+            }
         }
     }
 
@@ -363,12 +402,49 @@ fun HomeFeaturedCarousel(
         modifier = modifier
             .fillMaxWidth()
             .height(cardHeight)
-            .padding(horizontal = PAGE_GUTTER)
-            .clip(cardShape)
-            .thumbnailBorder(cardShape),
+            .clipToBounds(),
     ) {
-        HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-            val current = display[page]
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth(0.84f)
+                .height(cardHeight * 0.62f)
+                .blur(64.dp, BlurredEdgeTreatment.Unbounded)
+                .background(
+                    Brush.radialGradient(
+                        colors = listOf(
+                            ambientAccent.copy(alpha = 0.24f),
+                            ambientWash.copy(alpha = 0.20f),
+                            Color.Transparent,
+                        ),
+                    ),
+                ),
+        )
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth(0.94f)
+                .height(cardHeight * 0.46f)
+                .blur(72.dp, BlurredEdgeTreatment.Unbounded)
+                .background(
+                    Brush.radialGradient(
+                        colors = listOf(
+                            ambientWash.copy(alpha = 0.30f),
+                            ambientBackground.copy(alpha = 0.20f),
+                            Color.Transparent,
+                        ),
+                    ),
+                ),
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = PAGE_GUTTER)
+                .clip(cardShape)
+                .thumbnailBorder(cardShape),
+        ) {
+            HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
+            val current = display[page % display.size]
             val mediaType = current.resolvedMediaType
             val backdropUrl = TmdbClient.imageUrl(current.posterPath ?: current.backdropPath, "w780")
             val artworkPalette = rememberArtworkPalette(imageUrl = backdropUrl, dark = true)
@@ -513,25 +589,36 @@ fun HomeFeaturedCarousel(
                     }
                 }
             }
-        }
-        if (display.size > 1) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(14.dp),
-            ) {
-                display.forEachIndexed { index, _ ->
-                    val active = index == pagerState.currentPage
-                    Box(
-                        modifier = Modifier
-                            .height(6.dp)
-                            .width(if (active) 18.dp else 6.dp)
-                            .clip(CircleShape)
-                            .background(if (active) Color.White else Color.White.copy(alpha = 0.45f))
-                            .clickable { scope.launch { pagerState.animateScrollToPage(index) } },
-                    )
+            }
+            if (display.size > 1) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(14.dp),
+                ) {
+                    display.forEachIndexed { index, _ ->
+                        val active = index == currentDisplayIndex
+                        Box(
+                            modifier = Modifier
+                                .height(6.dp)
+                                .width(if (active) 18.dp else 6.dp)
+                                .clip(CircleShape)
+                                .background(if (active) Color.White else Color.White.copy(alpha = 0.45f))
+                                .clickable {
+                                    val forwardDistance = (index - currentDisplayIndex + display.size) % display.size
+                                    val pageDelta = if (forwardDistance > display.size / 2) {
+                                        forwardDistance - display.size
+                                    } else {
+                                        forwardDistance
+                                    }
+                                    scope.launch {
+                                        pagerState.animateScrollToPage(pagerState.currentPage + pageDelta)
+                                    }
+                                },
+                        )
+                    }
                 }
             }
         }

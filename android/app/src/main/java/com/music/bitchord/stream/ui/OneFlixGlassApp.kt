@@ -310,18 +310,6 @@ fun OneFlixGlassApp(
         WatchStore.recordContinueWatching(entry)
         viewModel.playFromContinueWatching(entry)
     }
-    val selectStreamCategory: (String) -> Unit = { category ->
-        when (category) {
-            "Home" -> selectedTab = TAB_HOME
-            "Movies" -> selectedTab = TAB_MOVIES
-            "TV Shows" -> selectedTab = TAB_TV
-            "New & Hot" -> viewModel.openCollection(
-                CollectionDestination.Feed(FeedKind.TRENDING_ALL, "Trending Now"),
-            )
-            "Categories" -> selectedTab = TAB_CATEGORIES
-        }
-    }
-
     val topBarPadding = topBarContentPadding()
     val bottomBarInset = floatingBarInsets.asPaddingValues().calculateBottomPadding()
     val showBottomDock = topDetail == null && collectionState == null && overlay == null
@@ -489,7 +477,6 @@ fun OneFlixGlassApp(
                             )
                         },
                         onContinueRemove = { cw -> WatchStore.removeContinueWatching(cw.id, cw.mediaType) },
-                        onSelectCategory = selectStreamCategory,
                         onOpenCollection = viewModel::openCollection,
                         contentPadding = contentPadding,
                     )
@@ -508,7 +495,6 @@ fun OneFlixGlassApp(
                         onLoadMoreFiltered = viewModel::loadMoreFilteredMovies,
                         onItemClick = viewModel::openDetail,
                         onHeroPlay = playMediaDirect,
-                        onSelectCategory = selectStreamCategory,
                         onOpenCollection = viewModel::openCollection,
                         contentPadding = contentPadding,
                     )
@@ -527,7 +513,6 @@ fun OneFlixGlassApp(
                         onLoadMoreFiltered = viewModel::loadMoreFilteredTv,
                         onItemClick = viewModel::openDetail,
                         onHeroPlay = playMediaDirect,
-                        onSelectCategory = selectStreamCategory,
                         onOpenCollection = viewModel::openCollection,
                         contentPadding = contentPadding,
                     )
