@@ -100,6 +100,7 @@ object WatchStore {
     val preferredServerName: StateFlow<String> = _preferredServerName.asStateFlow()
 
     private val _preferredAnimeServerId = MutableStateFlow<String?>(null)
+    val preferredAnimeServerId: StateFlow<String?> = _preferredAnimeServerId.asStateFlow()
 
     private val _tmdbApiKey = MutableStateFlow(BuildConfig.TMDB_API_KEY)
     val tmdbApiKey: StateFlow<String> = _tmdbApiKey.asStateFlow()
