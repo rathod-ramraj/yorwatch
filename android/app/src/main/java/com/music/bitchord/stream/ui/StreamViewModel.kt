@@ -4,6 +4,8 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.music.ONEFLIX.data.model.UiState
+import com.music.ONEFLIX.stream.data.AniListClient
+import com.music.ONEFLIX.stream.data.AnimeStreamingServer
 import com.music.ONEFLIX.stream.data.CollectionDestination
 import com.music.ONEFLIX.stream.data.ContinueWatchingEntry
 import com.music.ONEFLIX.stream.data.EpisodeItem
@@ -18,6 +20,7 @@ import com.music.ONEFLIX.stream.data.TvShowDetails
 import com.music.ONEFLIX.stream.data.WatchProviderCountry
 import com.music.ONEFLIX.stream.data.WatchStore
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -61,6 +64,13 @@ data class TvFeedData(
 )
 
 @Immutable
+data class AnimeFeedData(
+    val heroItems: List<MediaItem> = emptyList(),
+    val series: List<MediaItem> = emptyList(),
+    val movies: List<MediaItem> = emptyList(),
+)
+
+@Immutable
 data class MediaDetailData(
     val mediaId: Int,
     val mediaType: String,
@@ -81,6 +91,9 @@ data class MediaDetailData(
     val tvDetails: TvShowDetails? = null,
     val watchProviders: WatchProviderCountry? = null,
     val recommendations: List<MediaItem> = emptyList(),
+    val isAnime: Boolean = false,
+    val aniListId: Int? = null,
+    val animeEpisodeOffsets: Map<Int, Int> = emptyMap(),
 )
 
 @Immutable
@@ -91,6 +104,7 @@ data class DetailStackEntry(
     val initialPosterPath: String?,
     val initialBackdropPath: String?,
     val state: UiState<MediaDetailData> = UiState.Loading,
+    val isAnime: Boolean = false,
     val selectedSeason: Int = 1,
     val episodes: List<EpisodeItem> = emptyList(),
     val loadingEpisodes: Boolean = false,
@@ -122,6 +136,13 @@ data class StreamPlayerRequest(
     val totalSeasons: Int = 1,
     val isTrailerOnly: Boolean = false,
     val trailerKey: String? = null,
+    val isAnime: Boolean = false,
+    val aniListId: Int? = null,
+    val animeLanguage: String = "sub",
+    val animeServer: AnimeStreamingServer? = null,
+    val animeEpisodeOffsets: Map<Int, Int> = emptyMap(),
+    val failedAnimeServerIds: Set<String> = emptySet(),
+    val animeProviderError: String? = null,
 )
 
 class StreamViewModel : ViewModel() {
@@ -134,6 +155,9 @@ class StreamViewModel : ViewModel() {
 
     private val _tvState = MutableStateFlow<UiState<TvFeedData>>(UiState.Loading)
     val tvState: StateFlow<UiState<TvFeedData>> = _tvState.asStateFlow()
+
+    private val _animeState = MutableStateFlow<UiState<AnimeFeedData>>(UiState.Loading)
+    val animeState: StateFlow<UiState<AnimeFeedData>> = _animeState.asStateFlow()
 
     private val _refreshing = MutableStateFlow<Set<String>>(emptySet())
     val refreshing: StateFlow<Set<String>> = _refreshing.asStateFlow()
@@ -367,6 +391,38 @@ class StreamViewModel : ViewModel() {
         }
     }
 
+    fun ensureAnimeLoaded(isRefresh: Boolean = false) {
+        if (!isRefresh && _animeState.value is UiState.Success) return
+        viewModelScope.launch {
+            if (isRefresh) _refreshing.value = _refreshing.value + "anime"
+            else if (_animeState.value !is UiState.Success) _animeState.value = UiState.Loading
+            try {
+                val data = coroutineScope {
+                    val series = async { TmdbClient.discoverTv(genreId = 16, language = "ja") }
+                    val movies = async { TmdbClient.discoverMovies(genreId = 16, language = "ja") }
+                    val animeSeries = series.await().results.map { it.copy(mediaType = "tv", isAnime = true) }
+                    val animeMovies = movies.await().results.map { it.copy(mediaType = "movie", isAnime = true) }
+                    val heroItems = (animeSeries + animeMovies)
+                        .distinctBy { it.id to it.resolvedMediaType }
+                        .sortedByDescending { it.popularity }
+                        .take(8)
+                    AnimeFeedData(
+                        heroItems = enrichHeroLogos(heroItems),
+                        series = animeSeries,
+                        movies = animeMovies,
+                    )
+                }
+                _animeState.value = UiState.Success(data)
+            } catch (e: Exception) {
+                if (_animeState.value !is UiState.Success) {
+                    _animeState.value = UiState.Error(e.message ?: "Failed to load Anime")
+                }
+            } finally {
+                _refreshing.value = _refreshing.value - "anime"
+            }
+        }
+    }
+
     fun selectTvGenre(genreId: Int?) {
         _selectedTvGenreId.value = genreId
         if (genreId == null) {
@@ -428,13 +484,40 @@ class StreamViewModel : ViewModel() {
     private suspend fun executeSearch(query: String, recordHistory: Boolean) {
         _searchResults.value = UiState.Loading
         try {
-            val res = TmdbClient.searchMulti(query, page = 1)
+            val (res, animeResults) = coroutineScope {
+                val tmdb = async { TmdbClient.searchMulti(query, page = 1) }
+                val anime = async { AniListClient.searchAnime(query) }
+                tmdb.await() to anime.await()
+            }
+            val normalizedAnime = animeResults.flatMap { anime ->
+                anime.alternateTitles.map { normalizeSearchTitle(it) to anime }
+            }.toMap()
+            val results = res.results.map { item ->
+                if (item.mediaType != "movie" && item.mediaType != "tv") return@map item
+                val title = item.title?.takeIf { it.isNotBlank() } ?: item.name.orEmpty()
+                val anime = normalizedAnime[normalizeSearchTitle(title)]
+                    ?.takeIf { candidate -> (candidate.format == "MOVIE") == (item.mediaType == "movie") }
+                    ?: return@map item
+                item.copy(
+                    overview = item.overview.ifBlank { anime.description.orEmpty() },
+                    posterPath = anime.coverUrl ?: item.posterPath,
+                    voteAverage = anime.score?.div(10.0) ?: item.voteAverage,
+                    isAnime = true,
+                    aniListId = anime.id,
+                )
+            }
             if (recordHistory) WatchStore.recordSearch(query)
-            _searchResults.value = UiState.Success(res.results)
+            _searchResults.value = UiState.Success(results)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             _searchResults.value = UiState.Error(e.message ?: "Search failed")
         }
     }
+
+    private fun normalizeSearchTitle(value: String): String = value
+        .lowercase()
+        .filter(Char::isLetterOrDigit)
 
     fun openCollection(destination: CollectionDestination) {
         _collectionState.value = CollectionState(destination = destination, isLoading = true)
@@ -481,9 +564,21 @@ class StreamViewModel : ViewModel() {
 
     private suspend fun fetchCollectionPage(dest: CollectionDestination, page: Int) = when (dest) {
         is CollectionDestination.Genre -> if (dest.mediaType == "tv") {
-            TmdbClient.discoverTv(genreId = dest.genreId, page = page)
+            TmdbClient.discoverTv(genreId = dest.genreId, page = page).let { response ->
+                if (dest.genreId == 16) {
+                    response.copy(results = response.results.map { it.copy(isAnime = true) })
+                } else {
+                    response
+                }
+            }
         } else {
-            TmdbClient.discoverMovies(genreId = dest.genreId, page = page)
+            TmdbClient.discoverMovies(genreId = dest.genreId, page = page).let { response ->
+                if (dest.genreId == 16) {
+                    response.copy(results = response.results.map { it.copy(isAnime = true) })
+                } else {
+                    response
+                }
+            }
         }
         is CollectionDestination.StudioOrNetwork -> TmdbClient.getNetworkOrCompanyMedia(dest.id, page)
         is CollectionDestination.Language -> TmdbClient.getMediaByLanguage(dest.code, page)
@@ -506,6 +601,8 @@ class StreamViewModel : ViewModel() {
             title = item.displayTitle,
             posterPath = item.posterPath,
             backdropPath = item.backdropPath,
+            isAnime = item.isAnime,
+            aniListId = item.aniListId,
         )
     }
 
@@ -515,6 +612,8 @@ class StreamViewModel : ViewModel() {
         title: String,
         posterPath: String? = null,
         backdropPath: String? = null,
+        isAnime: Boolean = false,
+        aniListId: Int? = null,
     ) {
         val entry = DetailStackEntry(
             mediaId = mediaId,
@@ -522,9 +621,10 @@ class StreamViewModel : ViewModel() {
             initialTitle = title,
             initialPosterPath = posterPath,
             initialBackdropPath = backdropPath,
+            isAnime = isAnime,
         )
         _detailStack.value = _detailStack.value + entry
-        loadDetailAt(_detailStack.value.lastIndex, mediaId, mediaType)
+        loadDetailAt(_detailStack.value.lastIndex, mediaId, mediaType, isAnime, aniListId)
     }
 
     fun popDetail(): Boolean {
@@ -538,7 +638,7 @@ class StreamViewModel : ViewModel() {
         _detailStack.value = emptyList()
     }
 
-    private fun loadDetailAt(index: Int, mediaId: Int, mediaType: String) {
+    private fun loadDetailAt(index: Int, mediaId: Int, mediaType: String, isAnime: Boolean, aniListIdOverride: Int?) {
         viewModelScope.launch {
             try {
                 val data = coroutineScope {
@@ -547,6 +647,15 @@ class StreamViewModel : ViewModel() {
                     }
                     if (mediaType == "movie") {
                         val movie = TmdbClient.getMovieDetails(mediaId)
+                        val aniListId = aniListIdOverride ?: if (isAnime) {
+                            AniListClient.resolveAnimeId(
+                                title = movie.title,
+                                year = movie.releaseDate?.take(4)?.toIntOrNull(),
+                                isTv = false,
+                            )
+                        } else {
+                            null
+                        }
                         val recs = ((movie.recommendations?.results.orEmpty()) + (movie.similar?.results.orEmpty()))
                             .map { it.copy(mediaType = it.mediaType ?: "movie") }
                             .distinctBy { it.id }
@@ -570,6 +679,8 @@ class StreamViewModel : ViewModel() {
                             movieDetails = movie,
                             watchProviders = providersDeferred.await(),
                             recommendations = recs,
+                            isAnime = isAnime,
+                            aniListId = aniListId,
                         )
                     } else {
                         val tv = TmdbClient.getTvDetails(mediaId)
@@ -583,11 +694,24 @@ class StreamViewModel : ViewModel() {
                         val seasonDeferred = async {
                             runCatching { TmdbClient.getTvSeasonDetails(mediaId, initialSeason) }.getOrNull()
                         }
+                        val aniListIdDeferred = async {
+                            if (isAnime && aniListIdOverride == null) {
+                                AniListClient.resolveAnimeId(
+                                    title = tv.name,
+                                    year = tv.firstAirDate?.take(4)?.toIntOrNull(),
+                                    isTv = true,
+                                )
+                            } else {
+                                aniListIdOverride
+                            }
+                        }
                         val recs = ((tv.recommendations?.results.orEmpty()) + (tv.similar?.results.orEmpty()))
                             .map { it.copy(mediaType = it.mediaType ?: "tv") }
                             .distinctBy { it.id }
                             .take(18)
                         val seasonDetails = seasonDeferred.await()
+                        val aniListId = aniListIdDeferred.await()
+                        val animeEpisodeOffsets = buildAnimeEpisodeOffsets(tv.seasons)
                         updateEntryAt(index, mediaId) { current ->
                             current.copy(
                                 selectedSeason = initialSeason,
@@ -613,6 +737,9 @@ class StreamViewModel : ViewModel() {
                             tvDetails = tv,
                             watchProviders = providersDeferred.await(),
                             recommendations = recs,
+                            isAnime = isAnime,
+                            aniListId = aniListId,
+                            animeEpisodeOffsets = animeEpisodeOffsets,
                         )
                     }
                 }
@@ -622,6 +749,19 @@ class StreamViewModel : ViewModel() {
                     it.copy(state = UiState.Error(e.message ?: "Failed to load details"))
                 }
             }
+        }
+    }
+
+    private fun buildAnimeEpisodeOffsets(seasons: List<com.music.ONEFLIX.stream.data.SeasonSummary>): Map<Int, Int> {
+        var previousEpisodeCount = 0
+        return buildMap {
+            seasons.asSequence()
+                .filter { it.seasonNumber > 0 }
+                .sortedBy { it.seasonNumber }
+                .forEach { season ->
+                    put(season.seasonNumber, previousEpisodeCount)
+                    previousEpisodeCount += season.episodeCount
+                }
         }
     }
 
@@ -671,7 +811,12 @@ class StreamViewModel : ViewModel() {
         server: StreamingServer? = null,
         episodes: List<EpisodeItem> = emptyList(),
     ) {
-        val chosenServer = server ?: WatchStore.defaultServerFor(detail.mediaType)
+        val isAnime = detail.isAnime
+        val chosenServer = if (isAnime) null else server ?: WatchStore.defaultServerFor(detail.mediaType)
+        val animeServer = if (isAnime) WatchStore.defaultAnimeServer() else null
+        val animeLanguage = animeServer?.supportedLanguages?.firstOrNull { it == "sub" }
+            ?: animeServer?.supportedLanguages?.firstOrNull()
+            ?: "sub"
         WatchStore.recordContinueWatching(
             ContinueWatchingEntry(
                 id = detail.mediaId,
@@ -684,6 +829,9 @@ class StreamViewModel : ViewModel() {
                 serverName = chosenServer?.name,
                 serverLabel = chosenServer?.label,
                 progressPercent = 18,
+                isAnime = isAnime,
+                aniListId = detail.aniListId,
+                animeLanguage = if (isAnime) animeLanguage else null,
             ),
         )
         _playerRequest.value = StreamPlayerRequest(
@@ -698,15 +846,34 @@ class StreamViewModel : ViewModel() {
             server = chosenServer,
             episodes = episodes,
             totalSeasons = detail.tvDetails?.seasons?.count { it.seasonNumber > 0 } ?: 1,
+            isAnime = isAnime,
+            aniListId = detail.aniListId,
+            animeLanguage = animeLanguage,
+            animeServer = animeServer,
+            animeEpisodeOffsets = detail.animeEpisodeOffsets,
+            animeProviderError = when {
+                !isAnime -> null
+                detail.aniListId == null -> "Could not match this title to AniList."
+                animeServer == null -> "No verified anime provider is enabled."
+                else -> null
+            },
         )
     }
 
     fun playFromContinueWatching(entry: ContinueWatchingEntry) {
-        val server = WatchStore.defaultServerFor(entry.mediaType)
+        val animeServer = if (entry.isAnime) WatchStore.defaultAnimeServer() else null
+        val server = if (entry.isAnime) null else WatchStore.defaultServerFor(entry.mediaType)
+        val animeLanguage = entry.animeLanguage?.takeIf { it in animeServer?.supportedLanguages.orEmpty() }
+            ?: animeServer?.supportedLanguages?.firstOrNull { it == "sub" }
+            ?: animeServer?.supportedLanguages?.firstOrNull()
+            ?: "sub"
         WatchStore.recordContinueWatching(
             entry.copy(
                 serverName = server?.name,
                 serverLabel = server?.label,
+                isAnime = entry.isAnime,
+                aniListId = entry.aniListId,
+                animeLanguage = if (entry.isAnime) animeLanguage else null,
             ),
         )
         _playerRequest.value = StreamPlayerRequest(
@@ -719,7 +886,35 @@ class StreamViewModel : ViewModel() {
             season = entry.season ?: 1,
             episode = entry.episode ?: 1,
             server = server,
+            isAnime = entry.isAnime,
+            aniListId = entry.aniListId,
+            animeLanguage = animeLanguage,
+            animeServer = animeServer,
+            animeProviderError = when {
+                !entry.isAnime -> null
+                entry.aniListId == null -> "Could not match this title to AniList."
+                animeServer == null -> "No verified anime provider is enabled."
+                else -> null
+            },
         )
+        if (entry.isAnime && entry.mediaType == "tv") {
+            viewModelScope.launch {
+                runCatching {
+                    val details = TmdbClient.getTvDetails(entry.id)
+                    val episodes = TmdbClient.getTvSeasonDetails(entry.id, entry.season ?: 1).episodes
+                    details to episodes
+                }.onSuccess { (details, episodes) ->
+                    val current = _playerRequest.value
+                    if (current?.mediaId == entry.id && current.isAnime) {
+                        _playerRequest.value = current.copy(
+                            episodes = episodes,
+                            totalSeasons = details.seasons.count { it.seasonNumber > 0 }.coerceAtLeast(1),
+                            animeEpisodeOffsets = buildAnimeEpisodeOffsets(details.seasons),
+                        )
+                    }
+                }
+            }
+        }
     }
 
     fun playTrailer(detail: MediaDetailData) {
@@ -750,11 +945,23 @@ class StreamViewModel : ViewModel() {
                 backdropPath = req.backdropPath,
                 season = season,
                 episode = episode,
-                serverName = req.server?.name,
-                serverLabel = req.server?.label,
+                serverName = if (req.isAnime) req.animeServer?.id else req.server?.name,
+                serverLabel = if (req.isAnime) req.animeServer?.label else req.server?.label,
                 progressPercent = 18,
+                isAnime = req.isAnime,
+                aniListId = req.aniListId,
+                animeLanguage = req.animeLanguage.takeIf { req.isAnime },
             ),
         )
+        if (req.mediaType == "tv" && season != req.season) {
+            viewModelScope.launch {
+                val episodes = runCatching { TmdbClient.getTvSeasonDetails(req.mediaId, season).episodes }.getOrNull()
+                val current = _playerRequest.value
+                if (episodes != null && current?.mediaId == req.mediaId && current.season == season) {
+                    _playerRequest.value = current.copy(episodes = episodes)
+                }
+            }
+        }
     }
 
     fun updatePlayerServer(server: StreamingServer) {
@@ -777,6 +984,81 @@ class StreamViewModel : ViewModel() {
             )
         }
         _playerRequest.value = req.copy(server = server)
+    }
+
+    fun updatePlayerAnimeServer(server: AnimeStreamingServer) {
+        val req = _playerRequest.value?.takeIf { it.isAnime } ?: return
+        if (server !in WatchStore.availableAnimeServers()) return
+        WatchStore.setPreferredAnimeServer(server.id)
+        val language = req.animeLanguage.takeIf { it in server.supportedLanguages }
+            ?: server.supportedLanguages.firstOrNull()
+            ?: return
+        _playerRequest.value = req.copy(
+            animeServer = server,
+            animeLanguage = language,
+            failedAnimeServerIds = emptySet(),
+            animeProviderError = null,
+        )
+        WatchStore.recordContinueWatching(
+            ContinueWatchingEntry(
+                id = req.mediaId,
+                mediaType = req.mediaType,
+                title = req.title,
+                posterPath = req.posterPath,
+                backdropPath = req.backdropPath,
+                season = req.season,
+                episode = req.episode,
+                serverName = server.id,
+                serverLabel = server.label,
+                progressPercent = 18,
+                isAnime = true,
+                aniListId = req.aniListId,
+                animeLanguage = language,
+            ),
+        )
+    }
+
+    fun updatePlayerAnimeLanguage(language: String) {
+        val req = _playerRequest.value?.takeIf { it.isAnime } ?: return
+        if (req.animeServer?.supportedLanguages?.contains(language) != true) return
+        _playerRequest.value = req.copy(animeLanguage = language, failedAnimeServerIds = emptySet())
+        WatchStore.recordContinueWatching(
+            ContinueWatchingEntry(
+                id = req.mediaId,
+                mediaType = req.mediaType,
+                title = req.title,
+                posterPath = req.posterPath,
+                backdropPath = req.backdropPath,
+                season = req.season,
+                episode = req.episode,
+                serverName = req.animeServer.id,
+                serverLabel = req.animeServer.label,
+                progressPercent = 18,
+                isAnime = true,
+                aniListId = req.aniListId,
+                animeLanguage = language,
+            ),
+        )
+    }
+
+    fun failoverAnimeServer(failedId: String) {
+        val req = _playerRequest.value?.takeIf { it.isAnime } ?: return
+        val failed = req.failedAnimeServerIds + failedId
+        val next = WatchStore.availableAnimeServers().firstOrNull {
+            it.id !in failed && req.animeLanguage in it.supportedLanguages
+        }
+        _playerRequest.value = if (next == null) {
+            req.copy(
+                failedAnimeServerIds = failed,
+                animeProviderError = "This provider failed to load. No other verified anime provider is available.",
+            )
+        } else {
+            req.copy(
+                animeServer = next,
+                failedAnimeServerIds = failed,
+                animeProviderError = null,
+            )
+        }
     }
 
     fun closePlayer() {

@@ -24,7 +24,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Movie
@@ -97,8 +97,8 @@ import kotlinx.coroutines.launch
 private const val TAB_HOME = 0
 private const val TAB_MOVIES = 1
 private const val TAB_TV = 2
-private const val TAB_CATEGORIES = 3
-private const val TAB_MY_LIST = 4
+private const val TAB_ANIME = 3
+private const val TAB_CATEGORIES = 4
 
 private enum class StreamOverlay {
     SEARCH,
@@ -156,6 +156,7 @@ fun OneFlixGlassApp(
     val homeState by viewModel.homeState.collectAsStateWithLifecycle()
     val moviesState by viewModel.moviesState.collectAsStateWithLifecycle()
     val tvState by viewModel.tvState.collectAsStateWithLifecycle()
+    val animeState by viewModel.animeState.collectAsStateWithLifecycle()
     val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
 
     val selectedMovieGenreId by viewModel.selectedMovieGenreId.collectAsStateWithLifecycle()
@@ -183,6 +184,7 @@ fun OneFlixGlassApp(
     val homeListState = rememberLazyListState()
     val moviesListState = rememberLazyListState()
     val tvListState = rememberLazyListState()
+    val animeListState = rememberLazyListState()
     val categoriesListState = rememberLazyListState()
     val myListState = rememberLazyListState()
     val searchListState = rememberLazyListState()
@@ -202,36 +204,41 @@ fun OneFlixGlassApp(
     val homePull = rememberPullToRefreshState()
     val moviesPull = rememberPullToRefreshState()
     val tvPull = rememberPullToRefreshState()
+    val animePull = rememberPullToRefreshState()
 
     val tabs = remember {
         listOf(
             BottomTab("Home", Icons.Rounded.Home),
             BottomTab("Movies", Icons.Rounded.Movie),
             BottomTab("TV Shows", Icons.Rounded.Tv),
+            BottomTab("Anime", Icons.Rounded.AutoAwesome),
             BottomTab("Categories", Icons.Rounded.GridView),
-            BottomTab("My List", Icons.Rounded.Bookmark),
         )
     }
+    val currentTab = selectedTab.coerceIn(tabs.indices)
 
-    LaunchedEffect(selectedTab) {
-        when (selectedTab) {
+    LaunchedEffect(currentTab) {
+        when (currentTab) {
             TAB_MOVIES -> viewModel.ensureMoviesLoaded()
             TAB_TV -> viewModel.ensureTvLoaded()
+            TAB_ANIME -> viewModel.ensureAnimeLoaded()
         }
     }
 
     val currentPull = when {
         topDetail != null || collectionState != null || overlay != null -> null
-        selectedTab == TAB_HOME -> homePull
-        selectedTab == TAB_MOVIES -> moviesPull
-        selectedTab == TAB_TV -> tvPull
+        currentTab == TAB_HOME -> homePull
+        currentTab == TAB_MOVIES -> moviesPull
+        currentTab == TAB_TV -> tvPull
+        currentTab == TAB_ANIME -> animePull
         else -> null
     }
     val currentRefreshing = when {
         topDetail != null || collectionState != null || overlay != null -> false
-        selectedTab == TAB_HOME -> "home" in refreshing
-        selectedTab == TAB_MOVIES -> "movies" in refreshing
-        selectedTab == TAB_TV -> "tv" in refreshing
+        currentTab == TAB_HOME -> "home" in refreshing
+        currentTab == TAB_MOVIES -> "movies" in refreshing
+        currentTab == TAB_TV -> "tv" in refreshing
+        currentTab == TAB_ANIME -> "anime" in refreshing
         else -> false
     }
 
@@ -240,12 +247,13 @@ fun OneFlixGlassApp(
         collectionState != null -> null
         overlay == StreamOverlay.SEARCH -> searchListState
         overlay == StreamOverlay.SETTINGS -> settingsListState
-        else -> when (selectedTab) {
+        else -> when (currentTab) {
             TAB_HOME -> homeListState
             TAB_MOVIES -> moviesListState
             TAB_TV -> tvListState
+            TAB_ANIME -> animeListState
             TAB_CATEGORIES -> categoriesListState
-            else -> myListState
+            else -> categoriesListState
         }
     }
 
@@ -262,7 +270,8 @@ fun OneFlixGlassApp(
     }
 
     val hasHeroHeader = topDetail != null ||
-        (collectionState == null && overlay == null && (selectedTab == TAB_HOME || selectedTab == TAB_MOVIES || selectedTab == TAB_TV))
+        (collectionState == null && overlay == null &&
+            (currentTab == TAB_HOME || currentTab == TAB_MOVIES || currentTab == TAB_TV || currentTab == TAB_ANIME))
 
     val topFadeAlpha by remember(activeListState, hasHeroHeader, scrolled) {
         derivedStateOf {
@@ -329,7 +338,7 @@ fun OneFlixGlassApp(
         }
         overlay == StreamOverlay.SEARCH -> "Search"
         overlay == StreamOverlay.SETTINGS -> "Settings"
-        else -> tabs[selectedTab].label
+        else -> tabs[currentTab].label
     }
 
     val pageTarget: StreamPageTarget = when {
@@ -339,7 +348,7 @@ fun OneFlixGlassApp(
             destHash = collectionState!!.destination.hashCode(),
         )
         overlay != null -> StreamPageTarget.Overlay(overlay!!)
-        else -> StreamPageTarget.Tab(selectedTab)
+        else -> StreamPageTarget.Tab(currentTab)
     }
 
     val pageColor = MaterialTheme.colorScheme.background
@@ -450,6 +459,7 @@ fun OneFlixGlassApp(
                             viewModel.loadHome(isRefresh = true)
                             viewModel.ensureMoviesLoaded(isRefresh = true)
                             viewModel.ensureTvLoaded(isRefresh = true)
+                            viewModel.ensureAnimeLoaded(isRefresh = true)
                         },
                         contentPadding = contentPadding,
                     )
@@ -511,6 +521,19 @@ fun OneFlixGlassApp(
                         onRetry = { viewModel.ensureTvLoaded(isRefresh = false) },
                         onSelectGenre = viewModel::selectTvGenre,
                         onLoadMoreFiltered = viewModel::loadMoreFilteredTv,
+                        onItemClick = viewModel::openDetail,
+                        onHeroPlay = playMediaDirect,
+                        onOpenCollection = viewModel::openCollection,
+                        contentPadding = contentPadding,
+                    )
+
+                    TAB_ANIME -> StreamAnimeScreen(
+                        state = animeState,
+                        listState = animeListState,
+                        refreshing = currentRefreshing,
+                        pullState = animePull,
+                        onRefresh = { viewModel.ensureAnimeLoaded(isRefresh = true) },
+                        onRetry = { viewModel.ensureAnimeLoaded(isRefresh = false) },
                         onItemClick = viewModel::openDetail,
                         onHeroPlay = playMediaDirect,
                         onOpenCollection = viewModel::openCollection,
@@ -649,7 +672,7 @@ fun OneFlixGlassApp(
             )
         }
 
-        // Bottom floating 5-tab glass dock (Home, Movies, TV Shows, Categories, My List)
+        // Bottom floating 5-tab glass dock (Home, Movies, TV Shows, Anime, Categories)
         if (showBottomDock) {
             BottomFadeScrim(
                 withMiniPlayer = false,
@@ -668,12 +691,13 @@ fun OneFlixGlassApp(
             val onActiveTabTap: () -> Unit = {
                 haptics.play(Haptic.Tick)
                 scope.launch {
-                    val state = when (selectedTab) {
+                    val state = when (currentTab) {
                         TAB_HOME -> homeListState
                         TAB_MOVIES -> moviesListState
                         TAB_TV -> tvListState
+                        TAB_ANIME -> animeListState
                         TAB_CATEGORIES -> categoriesListState
-                        else -> myListState
+                        else -> categoriesListState
                     }
                     state.animateScrollToItem(0)
                 }
@@ -689,7 +713,7 @@ fun OneFlixGlassApp(
                 ) {
                     GlassNavBar(
                         tabs = tabs,
-                        selectedIndex = selectedTab,
+                        selectedIndex = currentTab,
                         onTabSelected = onTabSelected,
                         scrollConnection = navBarScroll,
                         song = null,
@@ -714,7 +738,7 @@ fun OneFlixGlassApp(
                 ) {
                     FloatingBottomBar(
                         tabs = tabs,
-                        selectedIndex = selectedTab,
+                        selectedIndex = currentTab,
                         hazeState = hazeState,
                         onTabSelected = onTabSelected,
                         onActiveTabTap = onActiveTabTap,
@@ -740,6 +764,9 @@ fun OneFlixGlassApp(
             StreamPlayerScreen(
                 request = req,
                 onSelectServer = viewModel::updatePlayerServer,
+                onSelectAnimeServer = viewModel::updatePlayerAnimeServer,
+                onAnimeLanguageChange = viewModel::updatePlayerAnimeLanguage,
+                onAnimeProviderFailure = viewModel::failoverAnimeServer,
                 onEpisodeChange = viewModel::updatePlayerEpisode,
                 onClose = viewModel::closePlayer,
             )

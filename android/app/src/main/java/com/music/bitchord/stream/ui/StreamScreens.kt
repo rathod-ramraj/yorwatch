@@ -591,6 +591,88 @@ fun StreamTvScreen(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun StreamAnimeScreen(
+    state: UiState<AnimeFeedData>,
+    listState: LazyListState,
+    refreshing: Boolean,
+    pullState: PullToRefreshState,
+    onRefresh: () -> Unit,
+    onRetry: () -> Unit,
+    onItemClick: (MediaItem) -> Unit,
+    onHeroPlay: (MediaItem) -> Unit,
+    onOpenCollection: (CollectionDestination) -> Unit,
+    contentPadding: PaddingValues,
+) {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val viewportHeight = maxHeight
+        PullToRefresh(refreshing = refreshing, onRefresh = onRefresh, state = pullState) {
+            LazyColumn(
+                state = listState,
+                contentPadding = PaddingValues(bottom = contentPadding.calculateBottomPadding()),
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                when (state) {
+                    UiState.Loading -> item {
+                        Box(Modifier.padding(top = contentPadding.calculateTopPadding())) {
+                            StreamHomeSkeleton()
+                        }
+                    }
+
+                    is UiState.Error -> item {
+                        Box(Modifier.padding(top = contentPadding.calculateTopPadding())) {
+                            MessageState(state.message, actionLabel = "Retry", onAction = onRetry)
+                        }
+                    }
+
+                    is UiState.Success -> {
+                        val data = state.data
+                        item(key = "anime_hero") {
+                            HomeFeaturedCarousel(
+                                items = data.heroItems,
+                                onPlayClick = onHeroPlay,
+                                onInfoClick = onItemClick,
+                                modifier = Modifier.padding(top = contentPadding.calculateTopPadding()),
+                                fullScreenHeight = viewportHeight,
+                            )
+                        }
+                        item(key = "anime_top10") {
+                            Top10PosterShelf(
+                                "Top Anime Today",
+                                (data.series + data.movies)
+                                    .distinctBy { it.id to it.resolvedMediaType }
+                                    .sortedByDescending { it.popularity },
+                                onItemClick,
+                            )
+                        }
+                        item(key = "anime_series") {
+                            MediaPosterShelf(
+                                title = "Popular Anime Series",
+                                items = data.series,
+                                onItemClick = onItemClick,
+                                onSeeAll = {
+                                    onOpenCollection(CollectionDestination.Genre(16, "Anime Series", "tv"))
+                                },
+                            )
+                        }
+                        item(key = "anime_movies") {
+                            MediaPosterShelf(
+                                title = "Anime Movies",
+                                items = data.movies,
+                                onItemClick = onItemClick,
+                                onSeeAll = {
+                                    onOpenCollection(CollectionDestination.Genre(16, "Anime Movies", "movie"))
+                                },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 fun StreamCategoriesScreen(
     listState: LazyListState,
@@ -799,7 +881,7 @@ fun StreamSearchScreen(
                 }
             } else {
                 item(key = "search_empty_prompt") {
-                    MessageState("Search movies, TV shows, or actors.")
+                    MessageState("Search movies, TV shows, anime, or actors.")
                 }
             }
         } else {
@@ -880,7 +962,7 @@ fun StreamSearchScreen(
                         }
                         if (media.isNotEmpty()) {
                             item(key = "search_media_hdr") {
-                                StreamSectionHeader(title = "Movies & TV Shows")
+                                StreamSectionHeader(title = "Movies, TV Shows & Anime")
                             }
                             item(key = "search_media_grid") {
                                 MediaGridChunkedRows(

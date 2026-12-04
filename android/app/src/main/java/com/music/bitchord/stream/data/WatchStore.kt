@@ -51,6 +51,7 @@ object WatchStore {
     private const val KEY_FAVORITES = "favorites"
     private const val KEY_SEARCH_HISTORY = "search_history"
     private const val KEY_PREFERRED_SERVER = "preferred_server"
+    private const val KEY_PREFERRED_ANIME_SERVER = "preferred_anime_server"
     private const val KEY_TMDB_API_KEY = "tmdb_api_key"
     private const val KEY_TMDB_BASE_URL = "tmdb_base_url"
     private const val KEY_HERO_FULLSCREEN = "hero_fullscreen"
@@ -80,6 +81,9 @@ object WatchStore {
     private val _servers = MutableStateFlow<List<StreamingServer>>(emptyList())
     val servers: StateFlow<List<StreamingServer>> = _servers.asStateFlow()
 
+    private val _animeServers = MutableStateFlow<List<AnimeStreamingServer>>(emptyList())
+    val animeServers: StateFlow<List<AnimeStreamingServer>> = _animeServers.asStateFlow()
+
     private val _continueWatching = MutableStateFlow<List<ContinueWatchingEntry>>(emptyList())
     val continueWatching: StateFlow<List<ContinueWatchingEntry>> = _continueWatching.asStateFlow()
 
@@ -94,6 +98,8 @@ object WatchStore {
 
     private val _preferredServerName = MutableStateFlow("vidrift")
     val preferredServerName: StateFlow<String> = _preferredServerName.asStateFlow()
+
+    private val _preferredAnimeServerId = MutableStateFlow<String?>(null)
 
     private val _tmdbApiKey = MutableStateFlow(BuildConfig.TMDB_API_KEY)
     val tmdbApiKey: StateFlow<String> = _tmdbApiKey.asStateFlow()
@@ -153,6 +159,7 @@ object WatchStore {
         if (::prefs.isInitialized) return
         prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         loadServers(context.applicationContext)
+        loadAnimeServers(context.applicationContext)
         _continueWatching.value = decodeList(KEY_CONTINUE)
         _watchlist.value = decodeList(KEY_WATCHLIST)
         _favorites.value = decodeList(KEY_FAVORITES)
@@ -281,6 +288,16 @@ object WatchStore {
         _servers.value = parsed
     }
 
+    private fun loadAnimeServers(context: Context) {
+        val parsed = runCatching {
+            val raw = context.assets.open("animeServers.json").bufferedReader().use { it.readText() }
+            json.decodeFromString<AnimeServersFile>(raw).providers.sortedBy { it.priority }
+        }.getOrDefault(emptyList())
+        _animeServers.value = parsed
+        _preferredAnimeServerId.value = prefs.getString(KEY_PREFERRED_ANIME_SERVER, null)
+            ?: parsed.firstOrNull { it.canPlay }?.id
+    }
+
     fun currentApiKey(): String = _tmdbApiKey.value.ifBlank { BuildConfig.TMDB_API_KEY }
     fun currentBaseUrl(): String = _tmdbBaseUrl.value.ifBlank { BuildConfig.TMDB_BASE_URL }
 
@@ -313,6 +330,34 @@ object WatchStore {
         if (::prefs.isInitialized) {
             prefs.edit().putString(KEY_PREFERRED_SERVER, serverName).apply()
         }
+    }
+
+    fun availableAnimeServers(): List<AnimeStreamingServer> = _animeServers.value.filter { it.canPlay }
+
+    fun defaultAnimeServer(): AnimeStreamingServer? {
+        val enabled = availableAnimeServers()
+        return enabled.firstOrNull { it.id == _preferredAnimeServerId.value } ?: enabled.firstOrNull()
+    }
+
+    fun setPreferredAnimeServer(serverId: String) {
+        _preferredAnimeServerId.value = serverId
+        if (::prefs.isInitialized) prefs.edit().putString(KEY_PREFERRED_ANIME_SERVER, serverId).apply()
+    }
+
+    fun buildAnimeEmbedUrl(
+        server: AnimeStreamingServer,
+        aniListId: Int,
+        episode: Int,
+        language: String,
+    ): String? {
+        if (!server.canPlay || aniListId <= 0 || episode <= 0) return null
+        val selectedLanguage = language.lowercase().takeIf { it in server.supportedLanguages } ?: return null
+        val url = server.urlTemplate
+            .replace("{anilistId}", aniListId.toString())
+            .replace("{episode}", episode.toString())
+            .replace("{language}", selectedLanguage)
+        if ("{anilistId}" in url || "{episode}" in url || "{language}" in url) return null
+        return url.takeIf { it.startsWith("https://") }
     }
 
     fun buildEmbedUrl(

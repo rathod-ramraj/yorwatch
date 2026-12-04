@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    {
+      "id": "novuscloud_hd1",
+      "label": "Main 1",
+      "priority": 1,
+      "urlTemplate": "https://novuscloud.buzz/embed/hd-1/ani/{anilistId}/{episode}/{language}?k=1&autoPlay=1&skipIntro=0&skipOutro=0",
+      "supportedLanguages": [
+        "dub"
+      ],
+      "parameters": {
+        "k": "1",
+        "autoPlay": "1",
+        "skipIntro": "0",
+        "skipOutro": "0"
+      },
+      "embedding": {
+        "mode": "iframe",
+        "directNavigationAllowed": false,
+        "notes": "Template taken from the supplied sample. First-party embedding and language documentation was not verified.",
+        "requiresParentSite": null,
+        "allowAttributes": [
+          "autoplay",
+          "fullscreen",
+          "picture-in-picture",
+          "encrypted-media"
+        ]
+      },
+      "verification": {
+        "documentation": "unverified",
+        "playbackTested": false,
+        "permissions": "unverified"
+      },
+      "active": false
+    },
+    {
+      "id": "megaplay_tcdn",
+      "label": "Main 2",
+      "priority": 2,
+      "urlTemplate": "https://megaplay.buzz/stream/ani/{anilistId}/{episode}/{language}?s=tcdn&k=1&autoPlay=true",
+      "supportedLanguages": [
+        "sub",
+        "dub"
+      ],
+      "parameters": {
+        "s": "tcdn",
+        "k": "1",
+        "autoPlay": "true"
+      },
+      "embedding": {
+        "mode": "iframe",
+        "directNavigationAllowed": false,
+        "notes": "Provider documentation says direct access to embed links is disabled and links work as website embeds.",
+        "requiresParentSite": true,
+        "allowAttributes": [
+          "autoplay",
+          "fullscreen",
+          "picture-in-picture",
+          "encrypted-media"
+        ]
+      },
+      "verification": {
+        "documentation": "documented-iframe",
+        "playbackTested": false,
+        "permissions": "unverified"
+      },
+      "active": false
+    },
+    {
+      "id": "tryembed",
+      "label": "Main 3",
+      "priority": 3,
+      "urlTemplate": "https://tryembed.us.cc/embed/anime/{anilistId}/{episode}/{language}?lang-type=false&autoNext=false&autoplay=true&autoSkip=false",
+      "supportedLanguages": [
+        "dub"
+      ],
+      "parameters": {
+        "lang-type": "false",
+        "autoNext": "false",
+        "autoplay": "true",
+        "autoSkip": "false"
+      },
+      "embedding": {
+        "mode": "iframe",
+        "directNavigationAllowed": false,
+        "notes": "Template taken from the supplied sample. First-party embedding and language documentation was not verified.",
+        "requiresParentSite": null,
+        "allowAttributes": [
+          "autoplay",
+          "fullscreen",
+          "picture-in-picture",
+          "encrypted-media"
+        ]
+      },
+      "verification": {
+        "documentation": "unverified",
+        "playbackTested": false,
+        "permissions": "unverified"
+      },
+      "active": false
+    },
+    {
+      "id": "megaplay_default",
+      "label": "Main 4",
+      "priority": 4,
+      "urlTemplate": "https://megaplay.buzz/stream/ani/{anilistId}/{episode}/{language}?k=1&autoPlay=true",
+      "supportedLanguages": [
+        "sub",
+        "dub"
+      ],
+      "parameters": {
+        "k": "1",
+        "autoPlay": "true"
+      },
+      "embedding": {
+        "mode": "iframe",
+        "directNavigationAllowed": false,
+        "notes": "Provider documentation says direct access to embed links is disabled and links work as website embeds.",
+        "requiresParentSite": true,
+        "allowAttributes": [
+          "autoplay",
+          "fullscreen",
+          "picture-in-picture",
+          "encrypted-media"
+        ]
+      },
+      "verification": {
+        "documentation": "documented-iframe",
+        "playbackTested": false,
+        "permissions": "unverified"
+      },
+      "active": false
+    },
+    {
+      "id": "megaplay_bcdn",
+      "label": "Main 5",
+      "priority": 5,
+      "urlTemplate": "https://megaplay.buzz/stream/ani/{anilistId}/{episode}/{language}?s=bcdn&k=1&autoPlay=true",
+      "supportedLanguages": [
+        "sub",
+        "dub"
+      ],
+      "parameters": {
+        "s": "bcdn",
+        "k": "1",
+        "autoPlay": "true"
+      },
+      "embedding": {
+        "mode": "iframe",
+        "directNavigationAllowed": false,
+        "notes": "Provider documentation says direct access to embed links is disabled and links work as website embeds.",
+        "requiresParentSite": true,
+        "allowAttributes": [
+          "autoplay",
+          "fullscreen",
+          "picture-in-picture",
+          "encrypted-media"
+        ]
+      },
+      "verification": {
+        "documentation": "documented-iframe",
+        "playbackTested": false,
+        "permissions": "unverified"
+      },
+      "active": false
+    }
+  ]
+}

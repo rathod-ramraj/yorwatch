@@ -29,6 +29,8 @@ data class MediaItem(
     @SerialName("original_language") val originalLanguage: String? = null,
     val status: String? = null,
     @SerialName("logo_path") val logoPath: String? = null,
+    val isAnime: Boolean = false,
+    val aniListId: Int? = null,
 ) {
     val displayTitle: String
         get() = title?.takeIf { it.isNotBlank() } ?: name.orEmpty()
@@ -239,6 +241,8 @@ data class SearchMultiItem(
     @SerialName("release_date") val releaseDate: String? = null,
     @SerialName("first_air_date") val firstAirDate: String? = null,
     @SerialName("known_for_department") val knownForDepartment: String? = null,
+    val isAnime: Boolean = false,
+    val aniListId: Int? = null,
 ) {
     val displayTitle: String
         get() = title?.takeIf { it.isNotBlank() } ?: name.orEmpty()
@@ -257,6 +261,8 @@ data class SearchMultiItem(
         releaseDate = releaseDate,
         firstAirDate = firstAirDate,
         mediaType = mediaType,
+        isAnime = isAnime,
+        aniListId = aniListId,
     )
 }
 
@@ -310,6 +316,45 @@ data class ServersFile(
 )
 
 @Serializable
+data class AnimeProviderVerification(
+    val documentation: String = "unverified",
+    val playbackTested: Boolean = false,
+    val permissions: String = "unverified",
+)
+
+@Serializable
+data class AnimeEmbeddingRequirements(
+    val mode: String = "iframe",
+    val directNavigationAllowed: Boolean = false,
+    val requiresParentSite: Boolean? = null,
+    val allowAttributes: List<String> = listOf("autoplay", "fullscreen", "picture-in-picture"),
+    val notes: String = "",
+)
+
+@Serializable
+data class AnimeStreamingServer(
+    val id: String,
+    val label: String,
+    val priority: Int,
+    val urlTemplate: String,
+    val supportedLanguages: List<String> = listOf("sub", "dub"),
+    val parameters: Map<String, String> = emptyMap(),
+    val embedding: AnimeEmbeddingRequirements = AnimeEmbeddingRequirements(),
+    val verification: AnimeProviderVerification = AnimeProviderVerification(),
+    val active: Boolean = false,
+) {
+    val canPlay: Boolean
+        get() = active && verification.permissions == "verified" &&
+            verification.playbackTested && supportedLanguages.isNotEmpty()
+}
+
+@Serializable
+data class AnimeServersFile(
+    val schemaVersion: Int = 1,
+    val providers: List<AnimeStreamingServer> = emptyList(),
+)
+
+@Serializable
 data class ContinueWatchingEntry(
     val id: Int,
     val mediaType: String,
@@ -322,6 +367,9 @@ data class ContinueWatchingEntry(
     val serverName: String? = null,
     val serverLabel: String? = null,
     val progressPercent: Int = 15,
+    val isAnime: Boolean = false,
+    val aniListId: Int? = null,
+    val animeLanguage: String? = null,
 )
 
 @Serializable

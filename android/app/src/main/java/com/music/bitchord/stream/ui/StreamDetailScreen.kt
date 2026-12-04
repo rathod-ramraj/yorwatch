@@ -407,7 +407,7 @@ fun StreamDetailScreen(
                                         .liquidGlassRim(pillShape)
                                         .clickable {
                                             haptics.play(Haptic.Select)
-                                            onPlay(data, entry.selectedSeason, selectedEpisode, activeServer, entry.episodes)
+                                            onPlay(data, entry.selectedSeason, selectedEpisode, if (data.isAnime) null else activeServer, entry.episodes)
                                         }
                                         .padding(vertical = 12.dp),
                                 ) {
@@ -538,7 +538,7 @@ fun StreamDetailScreen(
                     }
 
                     // Streaming Server Picker
-                    if (availableServers.isNotEmpty()) {
+                    if (!data.isAnime && availableServers.isNotEmpty()) {
                         item(key = "detail_servers") {
                             Column(modifier = Modifier.padding(vertical = 6.dp)) {
                                 StreamSectionHeader(title = "Streaming Server")
@@ -646,7 +646,7 @@ fun StreamDetailScreen(
                                     selected = selectedEpisode == ep.episodeNumber,
                                     onClick = {
                                         selectedEpisode = ep.episodeNumber
-                                        onPlay(data, entry.selectedSeason, ep.episodeNumber, activeServer, entry.episodes)
+                                        onPlay(data, entry.selectedSeason, ep.episodeNumber, if (data.isAnime) null else activeServer, entry.episodes)
                                     },
                                 )
                             }

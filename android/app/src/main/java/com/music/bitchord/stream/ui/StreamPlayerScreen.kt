@@ -11,6 +11,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
+import android.webkit.WebResourceResponse
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -69,6 +71,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -86,6 +89,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import kotlinx.coroutines.delay
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.ONEFLIX.stream.data.PlayerOrientationMode
+import com.music.ONEFLIX.stream.data.AnimeStreamingServer
 import com.music.ONEFLIX.stream.data.StreamingServer
 import com.music.ONEFLIX.stream.data.WatchStore
 import com.music.ONEFLIX.ui.components.MessageState
@@ -111,11 +115,46 @@ private val AD_BLOCK_HOST_FRAGMENTS = listOf(
     "1xbet",
 )
 
+@Composable
+private fun ServerMenuRow(label: String, selected: Boolean, onClick: () -> Unit) {
+    val rowShape = RoundedCornerShape(12.dp)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(rowShape)
+            .then(
+                if (selected) {
+                    Modifier.background(Color.White.copy(alpha = 0.18f), rowShape)
+                        .border(0.8.dp, Color.White.copy(alpha = 0.7f), rowShape)
+                } else {
+                    Modifier.background(Color.White.copy(alpha = 0.05f), rowShape)
+                },
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            color = Color.White,
+        )
+        if (selected) {
+            Icon(Icons.Rounded.Check, contentDescription = "Selected", tint = Color.White, modifier = Modifier.size(18.dp))
+        }
+    }
+}
+
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun StreamPlayerScreen(
     request: StreamPlayerRequest,
     onSelectServer: (StreamingServer) -> Unit,
+    onSelectAnimeServer: (AnimeStreamingServer) -> Unit,
+    onAnimeLanguageChange: (String) -> Unit,
+    onAnimeProviderFailure: (String) -> Unit,
     onEpisodeChange: (Int, Int) -> Unit,
     onClose: () -> Unit,
 ) {
@@ -124,6 +163,7 @@ fun StreamPlayerScreen(
     val view = LocalView.current
     val window = activity?.window
     val servers by WatchStore.servers.collectAsStateWithLifecycle()
+    val configuredAnimeServers by WatchStore.animeServers.collectAsStateWithLifecycle()
     val autoHideMode by WatchStore.playerAutoHideMode.collectAsStateWithLifecycle()
     val defaultOrientation by WatchStore.playerDefaultOrientation.collectAsStateWithLifecycle()
     val swipeGesturesEnabled by WatchStore.playerSwipeGestures.collectAsStateWithLifecycle()
@@ -134,12 +174,28 @@ fun StreamPlayerScreen(
         }
     }
     val activeServer = request.server ?: availableServers.firstOrNull()
+    val availableAnimeServers = remember(configuredAnimeServers) {
+        configuredAnimeServers.filter { it.canPlay }.sortedBy { it.priority }
+    }
+    val activeAnimeServer = request.animeServer?.takeIf { it in availableAnimeServers }
+        ?: availableAnimeServers.firstOrNull()
+    val currentIsAnime by rememberUpdatedState(request.isAnime)
+    val currentAnimeServer by rememberUpdatedState(activeAnimeServer)
+    val currentFailureCallback by rememberUpdatedState(onAnimeProviderFailure)
 
-    val streamUrl = remember(request, activeServer) {
+    val streamUrl = remember(request, activeServer, activeAnimeServer) {
         if (request.isTrailerOnly) {
             request.trailerKey?.let { key ->
                 "https://www.youtube.com/embed/$key?autoplay=1&playsinline=1&rel=0&modestbranding=1"
             }
+        } else if (request.isAnime) {
+            val absoluteEpisode = (request.animeEpisodeOffsets[request.season] ?: 0) + request.episode
+            if (request.aniListId == null || activeAnimeServer == null) null else WatchStore.buildAnimeEmbedUrl(
+                server = activeAnimeServer,
+                aniListId = request.aniListId,
+                episode = absoluteEpisode,
+                language = request.animeLanguage,
+            )
         } else {
             activeServer?.let { srv ->
                 WatchStore.buildEmbedUrl(
@@ -153,6 +209,9 @@ fun StreamPlayerScreen(
             }
         }
     }
+    val currentStreamUrl by rememberUpdatedState(streamUrl)
+    val currentAllowedHost by rememberUpdatedState(Uri.parse(streamUrl.orEmpty()).host.orEmpty())
+    var animeFrameLoading by remember(streamUrl) { mutableStateOf(request.isAnime && !streamUrl.isNullOrBlank()) }
 
     var isLandscape by remember(defaultOrientation) {
         mutableStateOf(defaultOrientation == PlayerOrientationMode.LANDSCAPE)
@@ -233,13 +292,16 @@ fun StreamPlayerScreen(
     ) {
         if (streamUrl.isNullOrBlank()) {
             MessageState(
-                message = if (request.isTrailerOnly) "No trailer available for this title." else "No active streaming server available.",
+                message = when {
+                    request.isTrailerOnly -> "No trailer available for this title."
+                    request.isAnime -> request.animeProviderError ?: "No verified anime provider is enabled."
+                    else -> "No active streaming server available."
+                },
                 actionLabel = "Close",
                 onAction = onClose,
                 modifier = Modifier.align(Alignment.Center),
             )
         } else {
-            val allowedHost = remember(streamUrl) { Uri.parse(streamUrl).host.orEmpty() }
             AndroidView(
                 factory = { ctx ->
                     WebView(ctx).apply {
@@ -262,6 +324,35 @@ fun StreamPlayerScreen(
                                 "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36"
                         }
                         webViewClient = object : WebViewClient() {
+                            private fun signalFailure() {
+                                if (currentIsAnime && currentAnimeServer != null) {
+                                    currentFailureCallback(currentAnimeServer.id)
+                                }
+                            }
+
+                            override fun onReceivedError(
+                                view: WebView?,
+                                req: WebResourceRequest?,
+                                error: WebResourceError?,
+                            ) {
+                                if (currentIsAnime && req != null &&
+                                    (req.isForMainFrame || req.url.toString() == currentStreamUrl)
+                                ) signalFailure()
+                            }
+
+                            override fun onReceivedHttpError(
+                                view: WebView?,
+                                req: WebResourceRequest?,
+                                response: WebResourceResponse?,
+                            ) {
+                                if (currentIsAnime && req != null &&
+                                    (req.isForMainFrame || req.url.toString() == currentStreamUrl) &&
+                                    (response?.statusCode ?: 200) >= 400
+                                ) {
+                                    signalFailure()
+                                }
+                            }
+
                             override fun shouldOverrideUrlLoading(
                                 view: WebView?,
                                 req: WebResourceRequest?,
@@ -271,13 +362,24 @@ fun StreamPlayerScreen(
                                 if (uri.scheme != "http" && uri.scheme != "https") return true
                                 if (AD_BLOCK_HOST_FRAGMENTS.any { host.contains(it) }) return true
                                 // Block main-frame popup redirects away from the embed host
-                                if (req.isForMainFrame && allowedHost.isNotBlank() && !host.endsWith(allowedHost)) {
+                                if (req.isForMainFrame && currentAllowedHost.isNotBlank() && !host.endsWith(currentAllowedHost)) {
                                     return true
                                 }
                                 return false
                             }
                         }
                         webChromeClient = object : WebChromeClient() {
+                            override fun onReceivedTitle(view: WebView?, title: String?) {
+                                if (currentIsAnime) {
+                                    when {
+                                        title == "ONEFLIX_FRAME_LOADED" -> animeFrameLoading = false
+                                        title?.startsWith("ONEFLIX_PROVIDER_ERROR:") == true -> {
+                                            currentFailureCallback(title.substringAfter(':'))
+                                        }
+                                    }
+                                }
+                            }
+
                             override fun onShowCustomView(view: View?, callback: CustomViewCallback?) {
                                 customFullscreenView = view
                             }
@@ -291,7 +393,36 @@ fun StreamPlayerScreen(
                 update = { webView ->
                     if (webView.tag != streamUrl) {
                         webView.tag = streamUrl
-                        webView.loadUrl(streamUrl)
+                        if (request.isAnime && activeAnimeServer?.embedding?.mode == "iframe") {
+                            val frameUrl = streamUrl.replace("&", "&amp;").replace("\"", "&quot;")
+                            val allow = activeAnimeServer.embedding.allowAttributes.joinToString("; ")
+                            val providerOrigin = Uri.parse(streamUrl).let { "${it.scheme}://${it.host}" }
+                            val providerId = org.json.JSONObject.quote(activeAnimeServer.id)
+                            val html = """
+                                <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+                                <style>html,body,iframe{margin:0;width:100%;height:100%;border:0;background:#000;overflow:hidden}</style></head>
+                                <body><iframe id="player" src="$frameUrl" allow="$allow" allowfullscreen></iframe>
+                                <script>
+                                  const frame = document.getElementById('player');
+                                  let frameLoaded = false;
+                                  frame.onload = function() { frameLoaded = true; document.title = 'ONEFLIX_FRAME_LOADED'; };
+                                  const providerId = $providerId;
+                                  frame.onerror = function() { document.title = 'ONEFLIX_PROVIDER_ERROR:' + providerId; };
+                                  setTimeout(function() { if (!frameLoaded) document.title = 'ONEFLIX_PROVIDER_ERROR:' + providerId; }, 25000);
+                                  const providerOrigin = ${org.json.JSONObject.quote(providerOrigin)};
+                                  window.addEventListener('message', function(event) {
+                                    if (event.origin !== providerOrigin) return;
+                                    const data = event.data;
+                                    if (data === 'error' || (data && (data.type === 'error' || data.event === 'error'))) {
+                                      document.title = 'ONEFLIX_PROVIDER_ERROR:' + providerId;
+                                    }
+                                  });
+                                </script></body></html>
+                            """.trimIndent()
+                            webView.loadDataWithBaseURL("https://appassets.androidplatform.net/", html, "text/html", "UTF-8", null)
+                        } else {
+                            webView.loadUrl(streamUrl)
+                        }
                     }
                 },
                 onRelease = { webView ->
@@ -300,6 +431,29 @@ fun StreamPlayerScreen(
                 },
                 modifier = Modifier.fillMaxSize(),
             )
+
+            if (request.isAnime && animeFrameLoading && streamUrl != null) {
+                Text(
+                    text = "Loading anime provider…",
+                    color = Color.White,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .background(Color.Black.copy(alpha = 0.72f), RoundedCornerShape(12.dp))
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                )
+            }
+            if (request.isAnime && request.animeProviderError != null && streamUrl != null) {
+                Text(
+                    text = request.animeProviderError,
+                    color = Color.White,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .background(Color.Black.copy(alpha = 0.82f), RoundedCornerShape(12.dp))
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                )
+            }
 
             customFullscreenView?.let { fsView ->
                 AndroidView(
@@ -458,11 +612,26 @@ fun StreamPlayerScreen(
 
                     if (!request.isTrailerOnly && request.mediaType == "tv") {
                         val maxEp = request.episodes.maxOfOrNull { it.episodeNumber } ?: 99
-                        if (request.episode > 1) {
+                        val previousEpisode = when {
+                            request.episode > 1 -> request.season to request.episode - 1
+                            request.isAnime && request.season > 1 -> {
+                                val previousSeason = request.season - 1
+                                val offset = request.animeEpisodeOffsets[request.season] ?: 0
+                                val previousOffset = request.animeEpisodeOffsets[previousSeason]
+                                previousOffset?.let { previousSeason to (offset - it) }
+                            }
+                            else -> null
+                        }
+                        val nextEpisode = when {
+                            request.episode < maxEp -> request.season to request.episode + 1
+                            request.isAnime && request.animeEpisodeOffsets.containsKey(request.season + 1) -> (request.season + 1) to 1
+                            else -> null
+                        }
+                        if (previousEpisode != null) {
                             IconButton(
                                 onClick = {
                                     interactionTick++
-                                    onEpisodeChange(request.season, request.episode - 1)
+                                    onEpisodeChange(previousEpisode.first, previousEpisode.second)
                                 },
                                 modifier = Modifier
                                     .size(38.dp)
@@ -471,11 +640,11 @@ fun StreamPlayerScreen(
                                 Icon(Icons.Rounded.SkipPrevious, contentDescription = "Previous Episode", tint = Color.White)
                             }
                         }
-                        if (request.episode < maxEp) {
+                        if (nextEpisode != null) {
                             IconButton(
                                 onClick = {
                                     interactionTick++
-                                    onEpisodeChange(request.season, request.episode + 1)
+                                    onEpisodeChange(nextEpisode.first, nextEpisode.second)
                                 },
                                 modifier = Modifier
                                     .size(38.dp)
@@ -486,7 +655,7 @@ fun StreamPlayerScreen(
                         }
                     }
 
-                    if (!request.isTrailerOnly && availableServers.isNotEmpty()) {
+                    if (!request.isTrailerOnly && (if (request.isAnime) availableAnimeServers.isNotEmpty() else availableServers.isNotEmpty())) {
                         val serverBtnShape = RoundedCornerShape(12.dp)
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -508,7 +677,7 @@ fun StreamPlayerScreen(
                                 modifier = Modifier.size(16.dp),
                             )
                             Text(
-                                text = activeServer?.label ?: "Server",
+                                text = if (request.isAnime) activeAnimeServer?.label ?: "Server" else activeServer?.label ?: "Server",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = Color.White,
@@ -545,6 +714,29 @@ fun StreamPlayerScreen(
                     }
                 }
 
+                if (request.isAnime && activeAnimeServer != null && activeAnimeServer.supportedLanguages.size > 1) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        activeAnimeServer.supportedLanguages.forEach { language ->
+                            val selected = request.animeLanguage == language
+                            val shape = RoundedCornerShape(50)
+                            Text(
+                                text = language.uppercase(Locale.US),
+                                color = Color.White,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                modifier = Modifier
+                                    .clip(shape)
+                                    .background(if (selected) Color.White.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.08f), shape)
+                                    .clickable {
+                                        interactionTick++
+                                        onAnimeLanguageChange(language)
+                                    }
+                                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                            )
+                        }
+                    }
+                }
+
                 // Compact handle to tuck top bar away early
                 Box(
                     contentAlignment = Alignment.Center,
@@ -577,7 +769,8 @@ fun StreamPlayerScreen(
 
         // All-servers glass selector popup
         AnimatedVisibility(
-            visible = showServerMenu && !request.isTrailerOnly && availableServers.isNotEmpty(),
+            visible = showServerMenu && !request.isTrailerOnly &&
+                (if (request.isAnime) availableAnimeServers.isNotEmpty() else availableServers.isNotEmpty()),
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier.fillMaxSize(),
@@ -619,44 +812,29 @@ fun StreamPlayerScreen(
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        items(availableServers, key = { it.name }) { srv ->
-                            val selected = activeServer?.name == srv.name
-                            val rowShape = RoundedCornerShape(12.dp)
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(rowShape)
-                                    .then(
-                                        if (selected) {
-                                            Modifier.background(Color.White.copy(alpha = 0.18f), rowShape)
-                                                .border(0.8.dp, Color.White.copy(alpha = 0.7f), rowShape)
-                                        } else {
-                                            Modifier.background(Color.White.copy(alpha = 0.05f), rowShape)
-                                        },
-                                    )
-                                    .clickable {
+                        if (request.isAnime) {
+                            items(availableAnimeServers, key = { it.id }) { srv ->
+                                ServerMenuRow(
+                                    label = srv.label,
+                                    selected = activeAnimeServer?.id == srv.id,
+                                    onClick = {
+                                        onSelectAnimeServer(srv)
+                                        showServerMenu = false
+                                        showOverlay = false
+                                    },
+                                )
+                            }
+                        } else {
+                            items(availableServers, key = { it.name }) { srv ->
+                                ServerMenuRow(
+                                    label = srv.label,
+                                    selected = activeServer?.name == srv.name,
+                                    onClick = {
                                         onSelectServer(srv)
                                         showServerMenu = false
                                         showOverlay = false
-                                    }
-                                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                            ) {
-                                Text(
-                                    text = srv.label,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                    color = Color.White,
+                                    },
                                 )
-                                if (selected) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Check,
-                                        contentDescription = "Selected",
-                                        tint = Color.White,
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                }
                             }
                         }
                     }
