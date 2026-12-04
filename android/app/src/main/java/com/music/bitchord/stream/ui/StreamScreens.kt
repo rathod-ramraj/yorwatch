@@ -304,7 +304,6 @@ fun StreamHomeScreen(
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable
 fun StreamMoviesScreen(
     state: UiState<MoviesFeedData>,
     selectedGenreId: Int?,
