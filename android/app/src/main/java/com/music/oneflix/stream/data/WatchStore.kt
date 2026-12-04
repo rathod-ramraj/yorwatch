@@ -294,8 +294,10 @@ object WatchStore {
             json.decodeFromString<AnimeServersFile>(raw).providers.sortedBy { it.priority }
         }.getOrDefault(emptyList())
         _animeServers.value = parsed
-        _preferredAnimeServerId.value = prefs.getString(KEY_PREFERRED_ANIME_SERVER, null)
-            ?: parsed.firstOrNull { it.canPlay }?.id
+        val active = parsed.filter { it.canPlay }
+        val saved = prefs.getString(KEY_PREFERRED_ANIME_SERVER, null)
+        _preferredAnimeServerId.value = saved?.takeIf { id -> active.any { it.id == id } }
+            ?: active.firstOrNull()?.id
     }
 
     fun currentApiKey(): String = _tmdbApiKey.value.ifBlank { BuildConfig.TMDB_API_KEY }

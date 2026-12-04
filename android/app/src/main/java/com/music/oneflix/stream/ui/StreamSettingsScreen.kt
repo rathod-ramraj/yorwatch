@@ -117,6 +117,11 @@ fun StreamSettingsScreen(
 
     val servers by WatchStore.servers.collectAsStateWithLifecycle()
     val preferredServer by WatchStore.preferredServerName.collectAsStateWithLifecycle()
+    val animeServers by WatchStore.animeServers.collectAsStateWithLifecycle()
+    val preferredAnimeServer by WatchStore.preferredAnimeServerId.collectAsStateWithLifecycle()
+    val activeAnimeServers = remember(animeServers) {
+        animeServers.filter { it.canPlay }.sortedBy { it.priority }
+    }
     val continueCount by WatchStore.continueWatching.collectAsStateWithLifecycle()
     val searchCount by WatchStore.searchHistory.collectAsStateWithLifecycle()
     val heroFullScreen by WatchStore.heroFullScreen.collectAsStateWithLifecycle()
@@ -585,63 +590,22 @@ fun StreamSettingsScreen(
                 footer = "Selected server is used automatically when you tap Watch Now.",
             ) {
                 Column(modifier = Modifier.padding(ROW_INSET)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Movie,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onBackground,
-                            modifier = Modifier.size(20.dp),
+                    ServerSourceSection(
+                        title = "Movies & TV Embed Source",
+                        options = servers.map { it.name to it.label },
+                        selectedId = preferredServer,
+                        onSelect = WatchStore::setPreferredServer,
+                    )
+                    if (activeAnimeServers.isNotEmpty()) {
+                        Spacer(Modifier.height(16.dp))
+                        RowDivider()
+                        Spacer(Modifier.height(14.dp))
+                        ServerSourceSection(
+                            title = "Anime Provider (AniList)",
+                            options = activeAnimeServers.map { it.id to it.label },
+                            selectedId = preferredAnimeServer,
+                            onSelect = WatchStore::setPreferredAnimeServer,
                         )
-                        Text(
-                            text = "Preferred Embed Source",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onBackground,
-                        )
-                    }
-                    Spacer(Modifier.height(12.dp))
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        servers.forEach { server ->
-                            val selected = server.name == preferredServer
-                            val pillShape = RoundedCornerShape(percent = 50)
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                modifier = Modifier
-                                    .clip(pillShape)
-                                    .background(
-                                        if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
-                                    )
-                                    .border(
-                                        0.7.dp,
-                                        if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-                                        pillShape,
-                                    )
-                                    .clickable { WatchStore.setPreferredServer(server.name) }
-                                    .padding(horizontal = 12.dp, vertical = 7.dp),
-                            ) {
-                                if (selected) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Check,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onPrimary,
-                                        modifier = Modifier.size(14.dp),
-                                    )
-                                }
-                                Text(
-                                    text = server.label,
-                                    style = MaterialTheme.typography.labelMedium.copy(
-                                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                                    ),
-                                    color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                                )
-                            }
-                        }
                     }
                 }
             }
@@ -707,5 +671,73 @@ fun StreamSettingsScreen(
                 }
             },
         )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ServerSourceSection(
+    title: String,
+    options: List<Pair<String, String>>,
+    selectedId: String?,
+    onSelect: (String) -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Movie,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.size(20.dp),
+        )
+        Text(
+            text = title,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+    }
+    Spacer(Modifier.height(12.dp))
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        options.forEach { (id, label) ->
+            val selected = id == selectedId
+            val pillShape = RoundedCornerShape(percent = 50)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                modifier = Modifier
+                    .clip(pillShape)
+                    .background(
+                        if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
+                    )
+                    .border(
+                        0.7.dp,
+                        if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
+                        pillShape,
+                    )
+                    .clickable { onSelect(id) }
+                    .padding(horizontal = 12.dp, vertical = 7.dp),
+            ) {
+                if (selected) {
+                    Icon(
+                        imageVector = Icons.Rounded.Check,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier.size(14.dp),
+                    )
+                }
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                    ),
+                    color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
     }
 }

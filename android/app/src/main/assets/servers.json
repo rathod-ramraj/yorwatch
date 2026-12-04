@@ -43,7 +43,6 @@
       "tmdbSupported": true,
       "moviePattern": "https://vidy.st/movie/{tmdbId}?color=FF0000&autoplay=true",
       "tvPattern": "https://www.vidy.st/tv/{tmdbId}/{season}/{episode}?color=DC2626&nextEpisode=true&episodeSelector=true&autoplayNextEpisode=true&autoplay=true",
-      "animePattern": "https://www.vidy.st/anime/{anilistId}/{episode}",
       "active": true
     },
     {

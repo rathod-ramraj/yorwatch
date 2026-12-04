@@ -831,8 +831,8 @@ class StreamViewModel : ViewModel() {
                 backdropPath = detail.backdropPath,
                 season = if (detail.mediaType == "tv") season else null,
                 episode = if (detail.mediaType == "tv") episode else null,
-                serverName = chosenServer?.name,
-                serverLabel = chosenServer?.label,
+                serverName = animeServer?.id ?: chosenServer?.name,
+                serverLabel = animeServer?.label ?: chosenServer?.label,
                 progressPercent = 18,
                 isAnime = isAnime,
                 aniListId = detail.aniListId,
@@ -859,7 +859,7 @@ class StreamViewModel : ViewModel() {
             animeProviderError = when {
                 !isAnime -> null
                 detail.aniListId == null -> "Could not match this title to AniList."
-                animeServer == null -> "No verified anime provider is enabled."
+                animeServer == null -> "No active anime provider is enabled."
                 else -> null
             },
         )
@@ -874,8 +874,8 @@ class StreamViewModel : ViewModel() {
             ?: "sub"
         WatchStore.recordContinueWatching(
             entry.copy(
-                serverName = server?.name,
-                serverLabel = server?.label,
+                serverName = animeServer?.id ?: server?.name,
+                serverLabel = animeServer?.label ?: server?.label,
                 isAnime = entry.isAnime,
                 aniListId = entry.aniListId,
                 animeLanguage = if (entry.isAnime) animeLanguage else null,
@@ -897,26 +897,43 @@ class StreamViewModel : ViewModel() {
             animeServer = animeServer,
             animeProviderError = when {
                 !entry.isAnime -> null
-                entry.aniListId == null -> "Could not match this title to AniList."
-                animeServer == null -> "No verified anime provider is enabled."
+                animeServer == null -> "No active anime provider is enabled."
                 else -> null
             },
         )
-        if (entry.isAnime && entry.mediaType == "tv") {
+        if (entry.isAnime) {
             viewModelScope.launch {
-                runCatching {
-                    val details = TmdbClient.getTvDetails(entry.id)
-                    val episodes = TmdbClient.getTvSeasonDetails(entry.id, entry.season ?: 1).episodes
-                    details to episodes
-                }.onSuccess { (details, episodes) ->
-                    val current = _playerRequest.value
-                    if (current?.mediaId == entry.id && current.isAnime) {
-                        _playerRequest.value = current.copy(
-                            episodes = episodes,
-                            totalSeasons = details.seasons.count { it.seasonNumber > 0 }.coerceAtLeast(1),
-                            animeEpisodeOffsets = buildAnimeEpisodeOffsets(details.seasons),
+                val resolvedAniListId = entry.aniListId ?: AniListClient.resolveAnimeId(
+                    title = entry.title,
+                    year = null,
+                    isTv = entry.mediaType == "tv",
+                )
+                val (episodes, totalSeasons, offsets) = if (entry.mediaType == "tv") {
+                    runCatching {
+                        val details = TmdbClient.getTvDetails(entry.id)
+                        val eps = TmdbClient.getTvSeasonDetails(entry.id, entry.season ?: 1).episodes
+                        Triple(
+                            eps,
+                            details.seasons.count { it.seasonNumber > 0 }.coerceAtLeast(1),
+                            buildAnimeEpisodeOffsets(details.seasons),
                         )
-                    }
+                    }.getOrDefault(Triple(emptyList(), 1, emptyMap()))
+                } else {
+                    Triple(emptyList(), 1, emptyMap())
+                }
+                val current = _playerRequest.value
+                if (current?.mediaId == entry.id && current.isAnime) {
+                    _playerRequest.value = current.copy(
+                        aniListId = resolvedAniListId,
+                        episodes = episodes,
+                        totalSeasons = totalSeasons,
+                        animeEpisodeOffsets = offsets,
+                        animeProviderError = when {
+                            resolvedAniListId == null -> "Could not match this title to AniList."
+                            animeServer == null -> "No active anime provider is enabled."
+                            else -> null
+                        },
+                    )
                 }
             }
         }
@@ -1055,7 +1072,7 @@ class StreamViewModel : ViewModel() {
         _playerRequest.value = if (next == null) {
             req.copy(
                 failedAnimeServerIds = failed,
-                animeProviderError = "This provider failed to load. No other verified anime provider is available.",
+                animeProviderError = "This provider failed to load. No other active anime provider is available.",
             )
         } else {
             req.copy(

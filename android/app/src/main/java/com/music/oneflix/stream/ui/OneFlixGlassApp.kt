@@ -303,7 +303,10 @@ fun OneFlixGlassApp(
 
     val playMediaDirect: (MediaItem) -> Unit = { item ->
         val type = item.resolvedMediaType
-        val srv = WatchStore.defaultServerFor(type)
+        val animeServer = if (item.isAnime) WatchStore.defaultAnimeServer() else null
+        val srv = if (item.isAnime) null else WatchStore.defaultServerFor(type)
+        val animeLanguage = animeServer?.supportedLanguages?.firstOrNull { it == "sub" }
+            ?: animeServer?.supportedLanguages?.firstOrNull()
         val entry = ContinueWatchingEntry(
             id = item.id,
             mediaType = type,
@@ -312,9 +315,12 @@ fun OneFlixGlassApp(
             backdropPath = item.backdropPath,
             season = if (type == "tv") 1 else null,
             episode = if (type == "tv") 1 else null,
-            serverName = srv?.name,
-            serverLabel = srv?.label,
+            serverName = animeServer?.id ?: srv?.name,
+            serverLabel = animeServer?.label ?: srv?.label,
             progressPercent = 12,
+            isAnime = item.isAnime,
+            aniListId = item.aniListId,
+            animeLanguage = if (item.isAnime) animeLanguage else null,
         )
         WatchStore.recordContinueWatching(entry)
         viewModel.playFromContinueWatching(entry)

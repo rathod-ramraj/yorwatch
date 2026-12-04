@@ -115,17 +115,28 @@ fun StreamDetailScreen(
     val continueWatching by WatchStore.continueWatching.collectAsStateWithLifecycle()
     val preferredServerName by WatchStore.preferredServerName.collectAsStateWithLifecycle()
     val servers by WatchStore.servers.collectAsStateWithLifecycle()
+    val preferredAnimeServerId by WatchStore.preferredAnimeServerId.collectAsStateWithLifecycle()
+    val animeServers by WatchStore.animeServers.collectAsStateWithLifecycle()
 
     val availableServers = remember(servers, entry.mediaType) {
         servers.filter {
             if (entry.mediaType == "movie") it.moviePattern.isNotBlank() else it.tvPattern.isNotBlank()
         }
     }
+    val availableAnimeServers = remember(animeServers) {
+        animeServers.filter { it.canPlay }.sortedBy { it.priority }
+    }
     var activeServer by remember(availableServers, preferredServerName) {
         mutableStateOf(
             availableServers.firstOrNull { it.name == preferredServerName }
                 ?: availableServers.firstOrNull { it.label == "Main 1" }
                 ?: availableServers.firstOrNull(),
+        )
+    }
+    var activeAnimeServer by remember(availableAnimeServers, preferredAnimeServerId) {
+        mutableStateOf(
+            availableAnimeServers.firstOrNull { it.id == preferredAnimeServerId }
+                ?: availableAnimeServers.firstOrNull(),
         )
     }
 
@@ -537,8 +548,48 @@ fun StreamDetailScreen(
                         }
                     }
 
-                    // Streaming Server Picker
-                    if (!data.isAnime && availableServers.isNotEmpty()) {
+                    // Streaming Server Picker (Movies & TV separate from Anime providers)
+                    if (data.isAnime && availableAnimeServers.isNotEmpty()) {
+                        item(key = "detail_anime_servers") {
+                            Column(modifier = Modifier.padding(vertical = 6.dp)) {
+                                StreamSectionHeader(title = "Anime Provider")
+                                LazyRow(
+                                    contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    items(availableAnimeServers, key = { it.id }) { srv ->
+                                        val selected = activeAnimeServer?.id == srv.id
+                                        val pillShape = CircleShape
+                                        Box(
+                                            modifier = Modifier
+                                                .clip(pillShape)
+                                                .then(
+                                                    if (selected) {
+                                                        Modifier.background(MaterialTheme.colorScheme.primary, pillShape).liquidGlassRim(pillShape)
+                                                    } else {
+                                                        Modifier.lightweightLiquidGlass(
+                                                            shape = pillShape,
+                                                            fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                        )
+                                                    },
+                                                )
+                                                .clickable {
+                                                    activeAnimeServer = srv
+                                                    WatchStore.setPreferredAnimeServer(srv.id)
+                                                }
+                                                .padding(horizontal = 14.dp, vertical = 8.dp),
+                                        ) {
+                                            Text(
+                                                text = srv.label,
+                                                style = MaterialTheme.typography.labelMedium,
+                                                color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } else if (!data.isAnime && availableServers.isNotEmpty()) {
                         item(key = "detail_servers") {
                             Column(modifier = Modifier.padding(vertical = 6.dp)) {
                                 StreamSectionHeader(title = "Streaming Server")

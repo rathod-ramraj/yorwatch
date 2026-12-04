@@ -319,7 +319,6 @@ data class ServersFile(
 data class AnimeProviderVerification(
     val documentation: String = "unverified",
     val playbackTested: Boolean = false,
-    val permissions: String = "unverified",
 )
 
 @Serializable
@@ -344,8 +343,7 @@ data class AnimeStreamingServer(
     val active: Boolean = false,
 ) {
     val canPlay: Boolean
-        get() = active && verification.permissions == "verified" &&
-            verification.playbackTested && supportedLanguages.isNotEmpty()
+        get() = active && supportedLanguages.isNotEmpty()
 }
 
 @Serializable

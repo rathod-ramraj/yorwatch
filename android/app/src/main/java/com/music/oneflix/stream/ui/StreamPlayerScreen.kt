@@ -294,7 +294,7 @@ fun StreamPlayerScreen(
             MessageState(
                 message = when {
                     request.isTrailerOnly -> "No trailer available for this title."
-                    request.isAnime -> request.animeProviderError ?: "No verified anime provider is enabled."
+                    request.isAnime -> request.animeProviderError ?: "No active anime provider is enabled."
                     else -> "No active streaming server available."
                 },
                 actionLabel = "Close",
