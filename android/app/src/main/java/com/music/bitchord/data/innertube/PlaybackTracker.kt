@@ -262,6 +262,10 @@ object PlaybackTracker {
         }
         val fresh = Session(videoId, Innertube.newCpn(), tracking)
         val status = Innertube.pingPlayback(tracking.playbackUrl, fresh.cpn)
+        if (status !in 200..299) {
+            TrackLog.w(TAG, "history registration returned HTTP $status for $videoId")
+            return@withLock false
+        }
         session = fresh
         _registeredPlays.value++
         TrackLog.d(TAG, "history entry created for $videoId (HTTP $status)")
@@ -276,6 +280,9 @@ object PlaybackTracker {
         target.flushingTo = maxOf(target.flushingTo, positionSeconds)
         lock.withLock {
             val status = Innertube.pingWatchtime(url, target.cpn, positionSeconds, final)
+            if (status !in 200..299) {
+                throw IllegalStateException("watchtime ping returned HTTP $status")
+            }
             target.reportedSeconds = maxOf(target.reportedSeconds, positionSeconds)
             TrackLog.d(
                 TAG,
