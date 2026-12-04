@@ -1,24 +1,38 @@
-<p align="center">
-  <img src="./web/public/logo.png" width="150" height="150" alt="YorWatch Logo" />
-</p>
-
-<h1 align="center">YorWatch</h1>
+<h1 align="center"><img src="android/app/src/main/res/drawable-nodpi/oneflix_logo.png" alt="" width="42" height="42" /> OneFlix</h1>
 
 <p align="center">
-  A beautiful movie and TV show discovery app powered by TMDB.
-  <br />
-  <a href="https://yorwatchh.vercel.app">View Demo</a>
+  Discover movies, TV shows, and more on the web, Android, and Android TV.
 </p>
 
-[![Android Release](https://github.com/rathod-ramraj/yorwatch/actions/workflows/android-release.yml/badge.svg?branch=main)](https://github.com/rathod-ramraj/yorwatch/actions/workflows/android-release.yml)
+## Preview
 
-## Preview 
+<p align="center">
+  <img src="web/public/oneflix.png" alt="OneFlix app preview" width="100%" />
+</p>
 
-<img width="2928" height="1678" alt="image" src="https://github.com/user-attachments/assets/bbea4465-2cf6-47bd-84f2-7ef36743f881" />
+## Get OneFlix
 
-## What is YorWatch?
+### Web App
 
-YorWatch is a sleek, modern web app for browsing movies and TV shows. Think of it as your personal entertainment guide — discover trending content, explore by genres, check out what your favorite studios are making, and keep track of what you want to watch.
+<p>
+  <a href="https://yorwatchh.vercel.app"><strong>Open OneFlix Web App</strong></a>
+</p>
+
+### Android Apps
+
+Download the latest APKs from the [GitHub Releases page](https://github.com/rathod-ramraj/yorwatch/releases/latest):
+
+<p>
+  <a href="https://github.com/rathod-ramraj/yorwatch/releases/latest/download/ONEFLIX-latest.apk"><strong>⬇ Download Android APK</strong></a>
+  &nbsp;|&nbsp;
+  <a href="https://github.com/rathod-ramraj/yorwatch/releases/latest/download/ONEFLIXTV-latest.apk"><strong>⬇ Download Android TV APK</strong></a>
+  &nbsp;|&nbsp;
+  <a href="https://github.com/rathod-ramraj/yorwatch/releases"><strong>All Releases</strong></a>
+</p>
+
+## What is OneFlix?
+
+OneFlix is a movie and TV discovery and streaming app available on the web, Android phones, and Android TV. Discover trending content, explore genres, and keep track of what you want to watch.
 
 Built with Next.js and styled with Tailwind CSS, it's fast, responsive, and looks great on any device.
 
@@ -42,13 +56,9 @@ Built with Next.js and styled with Tailwind CSS, it's fast, responsive, and look
 - **Video Player:** Plyr
 - **API:** TMDB (The Movie Database)
 
-## Android APKs
+## Android Releases
 
-Every successful push to `main` builds production APKs for Android phones and Android TV and publishes them as a uniquely versioned [GitHub Release](https://github.com/rathod-ramraj/yorwatch/releases/latest). The release includes universal APKs and ABI-specific APKs.
-
-- [Download the latest universal phone APK](https://github.com/rathod-ramraj/yorwatch/releases/latest/download/ONEFLIX-latest.apk)
-- [Download the latest universal Android TV APK](https://github.com/rathod-ramraj/yorwatch/releases/latest/download/ONEFLIXTV-latest.apk)
-- [Browse all Android releases](https://github.com/rathod-ramraj/yorwatch/releases)
+Every successful push to `main` builds production APKs for Android phones and Android TV and publishes them as a uniquely versioned GitHub Release. Releases include universal APKs and ABI-specific APKs.
 
 ## Getting Started
 
@@ -61,8 +71,8 @@ Every successful push to `main` builds production APKs for Android phones and An
 
 1. **Clone the repo**
    ```bash
-   git clone https://github.com/rishabnotfound/YorWatch.git
-   cd YorWatch/web
+   git clone https://github.com/rathod-ramraj/yorwatch.git
+   cd yorwatch/web
    ```
 
 2. **Install dependencies**
