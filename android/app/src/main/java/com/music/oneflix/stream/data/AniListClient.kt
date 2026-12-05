@@ -33,49 +33,60 @@ object AniListClient {
         }
     }
 
-    suspend fun resolveAnimeId(title: String, year: Int?, isTv: Boolean): Int? {
+    suspend fun resolveAnimeId(
+        title: String,
+        year: Int?,
+        isTv: Boolean,
+        alternateTitle: String? = null,
+    ): Int? {
         val cleanTitle = title.trim()
+        val cleanAlt = alternateTitle?.trim()?.takeIf { it.isNotEmpty() && !it.equals(cleanTitle, ignoreCase = true) }
         if (cleanTitle.isBlank()) return null
-        val cacheKey = "${cleanTitle.lowercase(Locale.ROOT)}|$year|$isTv"
+        val cacheKey = "${cleanTitle.lowercase(Locale.ROOT)}|${cleanAlt?.lowercase(Locale.ROOT).orEmpty()}|$year|$isTv"
         idCache[cacheKey]?.let { return it }
         return runCatching {
             withContext(Dispatchers.IO) {
-                val response: AniListResponse = client.post(ENDPOINT) {
-                    contentType(ContentType.Application.Json)
-                    setBody(
-                        AniListRequest(
-                            query = """
-                                query (${ '$' }search: String!) {
-                                  Page(page: 1, perPage: 10) {
-                                    media(search: ${ '$' }search, type: ANIME, isAdult: false) {
-                                      id
-                                      format
-                                      startDate { year }
-                                      title { romaji english native }
+                val candidateNorms = listOfNotNull(cleanTitle, cleanAlt).map(::normalize).toSet()
+                suspend fun queryAndMatch(searchTerm: String): Int? {
+                    val response: AniListResponse = client.post(ENDPOINT) {
+                        contentType(ContentType.Application.Json)
+                        setBody(
+                            AniListRequest(
+                                query = """
+                                    query (${ '$' }search: String!) {
+                                      Page(page: 1, perPage: 10) {
+                                        media(search: ${ '$' }search, type: ANIME, isAdult: false) {
+                                          id
+                                          format
+                                          startDate { year }
+                                          title { romaji english native }
+                                        }
+                                      }
                                     }
-                                  }
-                                }
-                            """.trimIndent(),
-                            variables = mapOf("search" to cleanTitle),
-                        ),
-                    )
-                }.body()
+                                """.trimIndent(),
+                                variables = mapOf("search" to searchTerm),
+                            ),
+                        )
+                    }.body()
 
-                val exactMatches = response.data?.page?.media.orEmpty().filter { media ->
-                    val formatMatches = if (isTv) media.format != "MOVIE" else media.format == "MOVIE"
-                    formatMatches && listOfNotNull(
-                        media.title.english,
-                        media.title.romaji,
-                        media.title.native,
-                    ).any { normalize(it) == normalize(cleanTitle) }
+                    val exactMatches = response.data?.page?.media.orEmpty().filter { media ->
+                        val formatMatches = if (isTv) media.format != "MOVIE" else media.format == "MOVIE"
+                        formatMatches && listOfNotNull(
+                            media.title.english,
+                            media.title.romaji,
+                            media.title.native,
+                        ).any { normalize(it) in candidateNorms }
+                    }
+                    val yearMatches = exactMatches.filter { it.startDate.year == year }
+                    return when {
+                        year != null && yearMatches.size == 1 -> yearMatches.single().id
+                        exactMatches.size == 1 -> exactMatches.single().id
+                        else -> null
+                    }
                 }
-                val yearMatches = exactMatches.filter { it.startDate.year == year }
-                val match = when {
-                    year != null && yearMatches.size == 1 -> yearMatches.single()
-                    exactMatches.size == 1 -> exactMatches.single()
-                    else -> null
-                }
-                match?.id?.also { idCache[cacheKey] = it }
+
+                (queryAndMatch(cleanTitle) ?: cleanAlt?.let { queryAndMatch(it) })
+                    ?.also { idCache[cacheKey] = it }
             }
         }.getOrElse { error ->
             if (error is CancellationException) throw error

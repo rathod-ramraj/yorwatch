@@ -359,8 +359,9 @@ fun OneFlixGlassApp(
 
     val playMediaDirect: (MediaItem) -> Unit = { item ->
         val type = item.resolvedMediaType
-        val animeServer = if (item.isAnime) WatchStore.defaultAnimeServer() else null
-        val srv = if (item.isAnime) null else WatchStore.defaultServerFor(type)
+        val isAnime = item.isDetectedAnime
+        val animeServer = if (isAnime) WatchStore.defaultAnimeServer() else null
+        val srv = if (isAnime) null else WatchStore.defaultServerFor(type)
         val animeLanguage = animeServer?.supportedLanguages?.firstOrNull { it == "sub" }
             ?: animeServer?.supportedLanguages?.firstOrNull()
         val entry = ContinueWatchingEntry(
@@ -374,9 +375,9 @@ fun OneFlixGlassApp(
             serverName = animeServer?.id ?: srv?.name,
             serverLabel = animeServer?.label ?: srv?.label,
             progressPercent = 12,
-            isAnime = item.isAnime,
+            isAnime = isAnime,
             aniListId = item.aniListId,
-            animeLanguage = if (item.isAnime) animeLanguage else null,
+            animeLanguage = if (isAnime) animeLanguage else null,
         )
         WatchStore.recordContinueWatching(entry)
         viewModel.playFromContinueWatching(entry)
@@ -542,6 +543,8 @@ fun OneFlixGlassApp(
                                 title = cw.title,
                                 posterPath = cw.posterPath,
                                 backdropPath = cw.backdropPath,
+                                isAnime = cw.isAnime,
+                                aniListId = cw.aniListId,
                             )
                         },
                         onContinueRemove = { cw -> WatchStore.removeContinueWatching(cw.id, cw.mediaType) },
@@ -568,6 +571,8 @@ fun OneFlixGlassApp(
                                 title = cw.title,
                                 posterPath = cw.posterPath,
                                 backdropPath = cw.backdropPath,
+                                isAnime = cw.isAnime,
+                                aniListId = cw.aniListId,
                             )
                         },
                         onContinueRemove = { cw -> WatchStore.removeContinueWatching(cw.id, cw.mediaType) },

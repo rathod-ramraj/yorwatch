@@ -77,6 +77,7 @@ import com.music.ONEFLIX.stream.data.StreamingServer
 import com.music.ONEFLIX.stream.data.TmdbClient
 import com.music.ONEFLIX.stream.data.WatchProviderCountry
 import com.music.ONEFLIX.stream.data.WatchStore
+import com.music.ONEFLIX.stream.data.formatUpcomingReleaseDate
 import com.music.ONEFLIX.ui.components.MessageState
 import com.music.ONEFLIX.ui.components.PAGE_GUTTER
 import com.music.ONEFLIX.ui.components.PillSegmentedControl
@@ -329,8 +330,13 @@ fun StreamDetailScreen(
                                 )
                             }
                             if (detailData != null) {
+                                val upcomingReleaseDate = formatUpcomingReleaseDate(detailData.releaseDate)
                                 val metaParts = buildList {
-                                    detailData.releaseDate?.takeIf { it.isNotBlank() }?.let { add(it.take(4)) }
+                                    if (upcomingReleaseDate != null) {
+                                        add("Releases $upcomingReleaseDate")
+                                    } else {
+                                        detailData.releaseDate?.takeIf { it.isNotBlank() }?.let { add(it.take(4)) }
+                                    }
                                     detailData.runtime?.takeIf { it > 0 }?.let { mins ->
                                         val h = mins / 60
                                         val m = mins % 60
@@ -379,6 +385,8 @@ fun StreamDetailScreen(
                         backdropPath = data.backdropPath,
                         voteAverage = data.voteAverage,
                         releaseDate = data.releaseDate,
+                        isAnime = data.isAnime,
+                        aniListId = data.aniListId,
                     )
 
                     if (!data.tagline.isNullOrBlank()) {

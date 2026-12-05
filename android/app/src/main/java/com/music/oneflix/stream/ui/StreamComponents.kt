@@ -189,6 +189,7 @@ fun GlassHeroCarousel(
                         ),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
+                    val upcomingReleaseDate = current.upcomingReleaseDateText()
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -197,7 +198,9 @@ fun GlassHeroCarousel(
                             text = if (current.resolvedMediaType == "tv") "SERIES" else "MOVIE",
                             accent = true,
                         )
-                        if (current.displayYear.isNotBlank()) {
+                        if (upcomingReleaseDate != null) {
+                            GlassBadge(text = "Releases $upcomingReleaseDate")
+                        } else if (current.displayYear.isNotBlank()) {
                             GlassBadge(text = current.displayYear)
                         }
                         if (showRatingBadges && current.voteAverage > 0.0) {
@@ -498,6 +501,13 @@ fun HomeFeaturedCarousel(
                         .padding(horizontal = 18.dp, vertical = 18.dp),
                     verticalArrangement = Arrangement.spacedBy(9.dp),
                 ) {
+                    val upcomingReleaseDate = current.upcomingReleaseDateText()
+                    if (upcomingReleaseDate != null) {
+                        GlassBadge(
+                            text = "Releases $upcomingReleaseDate",
+                            accent = true,
+                        )
+                    }
                     if (heroShowLogos && !logoUrl.isNullOrBlank() && !logoLoadFailed) {
                         AsyncImage(
                             model = logoUrl,

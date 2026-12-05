@@ -227,7 +227,10 @@ object TmdbClient {
 
     suspend fun getTrailerKey(mediaType: String, id: Int): String? {
         val videos: VideosResponse = runCatching {
-            get<VideosResponse>("/$mediaType/$id/videos")
+            get<VideosResponse>(
+                "/$mediaType/$id/videos",
+                mapOf("include_video_language" to "en,ja,null"),
+            )
         }.getOrNull() ?: return null
 
         val yt = videos.results.filter { it.site.equals("YouTube", ignoreCase = true) && it.key.isNotBlank() }

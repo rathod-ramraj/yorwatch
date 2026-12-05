@@ -2,6 +2,42 @@ package com.music.ONEFLIX.stream.data
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+private val TMDB_DATE_PARSER: DateTimeFormatter = DateTimeFormatter.ISO_LOCAL_DATE
+private val DISPLAY_RELEASE_DATE_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US)
+
+/**
+ * Formats [releaseDate] (expected `yyyy-MM-dd`) as `"MMM d, yyyy"` only when it is strictly
+ * after [today], returning `null` for already-released, missing, or unparseable dates.
+ */
+fun formatUpcomingReleaseDate(
+    releaseDate: String?,
+    today: LocalDate = LocalDate.now(),
+): String? {
+    val raw = releaseDate?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    val parsed = runCatching { LocalDate.parse(raw, TMDB_DATE_PARSER) }.getOrNull() ?: return null
+    if (!parsed.isAfter(today)) return null
+    return parsed.format(DISPLAY_RELEASE_DATE_FORMATTER)
+}
+
+/**
+ * Identifies Japanese animation titles (TMDB genre 16 with Japanese original language or origin
+ * country), or items already tagged explicitly from an Anime feed.
+ */
+fun isAnimeEntry(
+    explicitFlag: Boolean,
+    genreIds: List<Int>,
+    originalLanguage: String?,
+    originCountries: List<String> = emptyList(),
+): Boolean = explicitFlag || (
+    16 in genreIds && (
+        originalLanguage.equals("ja", ignoreCase = true) ||
+            originCountries.any { it.equals("JP", ignoreCase = true) }
+        )
+    )
 
 @Serializable
 data class TmdbResponse<T>(
@@ -40,6 +76,12 @@ data class MediaItem(
 
     val displayYear: String
         get() = displayDate?.take(4).orEmpty()
+
+    fun upcomingReleaseDateText(today: LocalDate = LocalDate.now()): String? =
+        formatUpcomingReleaseDate(displayDate, today)
+
+    val isDetectedAnime: Boolean
+        get() = isAnimeEntry(isAnime, genreIds, originalLanguage)
 
     val resolvedMediaType: String
         get() = when {
@@ -104,6 +146,9 @@ data class ExternalIds(
 data class MovieDetails(
     val id: Int,
     val title: String = "",
+    @SerialName("original_title") val originalTitle: String? = null,
+    @SerialName("original_language") val originalLanguage: String? = null,
+    @SerialName("origin_country") val originCountry: List<String> = emptyList(),
     val tagline: String? = null,
     val overview: String = "",
     @SerialName("poster_path") val posterPath: String? = null,
@@ -160,6 +205,9 @@ data class SeasonDetails(
 data class TvShowDetails(
     val id: Int,
     val name: String = "",
+    @SerialName("original_name") val originalName: String? = null,
+    @SerialName("original_language") val originalLanguage: String? = null,
+    @SerialName("origin_country") val originCountry: List<String> = emptyList(),
     val tagline: String? = null,
     val overview: String = "",
     @SerialName("poster_path") val posterPath: String? = null,
@@ -241,6 +289,8 @@ data class SearchMultiItem(
     @SerialName("release_date") val releaseDate: String? = null,
     @SerialName("first_air_date") val firstAirDate: String? = null,
     @SerialName("known_for_department") val knownForDepartment: String? = null,
+    @SerialName("genre_ids") val genreIds: List<Int> = emptyList(),
+    @SerialName("original_language") val originalLanguage: String? = null,
     val isAnime: Boolean = false,
     val aniListId: Int? = null,
 ) {
@@ -261,7 +311,9 @@ data class SearchMultiItem(
         releaseDate = releaseDate,
         firstAirDate = firstAirDate,
         mediaType = mediaType,
-        isAnime = isAnime,
+        genreIds = genreIds,
+        originalLanguage = originalLanguage,
+        isAnime = isAnimeEntry(isAnime, genreIds, originalLanguage),
         aniListId = aniListId,
     )
 }
@@ -380,6 +432,8 @@ data class MyListEntry(
     val voteAverage: Double = 0.0,
     val releaseDate: String? = null,
     val addedAt: Long = System.currentTimeMillis(),
+    val isAnime: Boolean = false,
+    val aniListId: Int? = null,
 ) {
     fun toMediaItem(): MediaItem = MediaItem(
         id = id,
@@ -391,6 +445,8 @@ data class MyListEntry(
         releaseDate = if (mediaType == "movie") releaseDate else null,
         firstAirDate = if (mediaType == "tv") releaseDate else null,
         mediaType = mediaType,
+        isAnime = isAnime,
+        aniListId = aniListId,
     )
 }
 

@@ -183,10 +183,12 @@ fun StreamPlayerScreen(
     val currentAnimeServer by rememberUpdatedState(activeAnimeServer)
     val currentFailureCallback by rememberUpdatedState(onAnimeProviderFailure)
 
-    val streamUrl = remember(request, activeServer, activeAnimeServer) {
+    val trailerOrigin = remember(context) { "https://${context.packageName.lowercase(Locale.US)}" }
+
+    val streamUrl = remember(request, activeServer, activeAnimeServer, trailerOrigin) {
         if (request.isTrailerOnly) {
             request.trailerKey?.let { key ->
-                "https://www.youtube.com/embed/$key?autoplay=1&playsinline=1&rel=0&modestbranding=1"
+                "https://www.youtube-nocookie.com/embed/$key?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=${Uri.encode(trailerOrigin)}"
             }
         } else if (request.isAnime) {
             val absoluteEpisode = (request.animeEpisodeOffsets[request.season] ?: 0) + request.episode
@@ -212,6 +214,13 @@ fun StreamPlayerScreen(
     val currentStreamUrl by rememberUpdatedState(streamUrl)
     val currentAllowedHost by rememberUpdatedState(Uri.parse(streamUrl.orEmpty()).host.orEmpty())
     var animeFrameLoading by remember(streamUrl) { mutableStateOf(request.isAnime && !streamUrl.isNullOrBlank()) }
+
+    LaunchedEffect(streamUrl, animeFrameLoading) {
+        if (animeFrameLoading) {
+            delay(5_000L)
+            animeFrameLoading = false
+        }
+    }
 
     var isLandscape by remember(defaultOrientation) {
         mutableStateOf(defaultOrientation == PlayerOrientationMode.LANDSCAPE)
@@ -325,8 +334,16 @@ fun StreamPlayerScreen(
                         }
                         webViewClient = object : WebViewClient() {
                             private fun signalFailure() {
+                                animeFrameLoading = false
                                 if (currentIsAnime) {
                                     currentAnimeServer?.let { server -> currentFailureCallback(server.id) }
+                                }
+                            }
+
+                            override fun onPageFinished(view: WebView?, url: String?) {
+                                if (currentIsAnime) {
+                                    animeFrameLoading = false
+                                    view?.evaluateJavascript("window.__oneflixMarkLoaded && window.__oneflixMarkLoaded()", null)
                                 }
                             }
 
@@ -369,11 +386,19 @@ fun StreamPlayerScreen(
                             }
                         }
                         webChromeClient = object : WebChromeClient() {
+                            override fun onProgressChanged(view: WebView?, newProgress: Int) {
+                                if (currentIsAnime && newProgress >= 80) {
+                                    animeFrameLoading = false
+                                    view?.evaluateJavascript("window.__oneflixMarkLoaded && window.__oneflixMarkLoaded()", null)
+                                }
+                            }
+
                             override fun onReceivedTitle(view: WebView?, title: String?) {
                                 if (currentIsAnime) {
                                     when {
                                         title == "ONEFLIX_FRAME_LOADED" -> animeFrameLoading = false
                                         title?.startsWith("ONEFLIX_PROVIDER_ERROR:") == true -> {
+                                            animeFrameLoading = false
                                             currentFailureCallback(title.substringAfter(':'))
                                         }
                                     }
@@ -381,6 +406,7 @@ fun StreamPlayerScreen(
                             }
 
                             override fun onShowCustomView(view: View?, callback: CustomViewCallback?) {
+                                animeFrameLoading = false
                                 customFullscreenView = view
                             }
 
@@ -393,21 +419,39 @@ fun StreamPlayerScreen(
                 update = { webView ->
                     if (webView.tag != streamUrl) {
                         webView.tag = streamUrl
-                        if (request.isAnime && activeAnimeServer?.embedding?.mode == "iframe") {
-                            val frameUrl = streamUrl.replace("&", "&amp;").replace("\"", "&quot;")
+                        if (request.isTrailerOnly) {
+                            val quotedUrl = org.json.JSONObject.quote(streamUrl)
+                            val html = """
+                                <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+                                <style>html,body,iframe{margin:0;width:100%;height:100%;border:0;background:#000;overflow:hidden}</style></head>
+                                <body><iframe id="player" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                                <script>document.getElementById('player').src = $quotedUrl;</script></body></html>
+                            """.trimIndent()
+                            webView.loadDataWithBaseURL("$trailerOrigin/", html, "text/html", "UTF-8", null)
+                        } else if (request.isAnime && activeAnimeServer?.embedding?.mode == "iframe") {
+                            val quotedFrameUrl = org.json.JSONObject.quote(streamUrl)
                             val allow = activeAnimeServer.embedding.allowAttributes.joinToString("; ")
                             val providerOrigin = Uri.parse(streamUrl).let { "${it.scheme}://${it.host}" }
                             val providerId = org.json.JSONObject.quote(activeAnimeServer.id)
                             val html = """
                                 <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
                                 <style>html,body,iframe{margin:0;width:100%;height:100%;border:0;background:#000;overflow:hidden}</style></head>
-                                <body><iframe id="player" src="$frameUrl" allow="$allow" allowfullscreen></iframe>
+                                <body><iframe id="player" allow="$allow" allowfullscreen></iframe>
                                 <script>
                                   const frame = document.getElementById('player');
                                   let frameLoaded = false;
-                                  frame.onload = function() { frameLoaded = true; document.title = 'ONEFLIX_FRAME_LOADED'; };
+                                  function markLoaded() {
+                                    if (!frameLoaded) {
+                                      frameLoaded = true;
+                                      document.title = 'ONEFLIX_FRAME_LOADED';
+                                    }
+                                  }
+                                  window.__oneflixMarkLoaded = markLoaded;
                                   const providerId = $providerId;
+                                  frame.onload = markLoaded;
                                   frame.onerror = function() { document.title = 'ONEFLIX_PROVIDER_ERROR:' + providerId; };
+                                  frame.src = $quotedFrameUrl;
+                                  window.addEventListener('blur', markLoaded);
                                   setTimeout(function() { if (!frameLoaded) document.title = 'ONEFLIX_PROVIDER_ERROR:' + providerId; }, 25000);
                                   const providerOrigin = ${org.json.JSONObject.quote(providerOrigin)};
                                   window.addEventListener('message', function(event) {
@@ -415,6 +459,8 @@ fun StreamPlayerScreen(
                                     const data = event.data;
                                     if (data === 'error' || (data && (data.type === 'error' || data.event === 'error'))) {
                                       document.title = 'ONEFLIX_PROVIDER_ERROR:' + providerId;
+                                    } else {
+                                      markLoaded();
                                     }
                                   });
                                 </script></body></html>
@@ -432,7 +478,7 @@ fun StreamPlayerScreen(
                 modifier = Modifier.fillMaxSize(),
             )
 
-            if (request.isAnime && animeFrameLoading && streamUrl != null) {
+            if (request.isAnime && animeFrameLoading && request.animeProviderError == null && streamUrl != null) {
                 Text(
                     text = "Loading anime provider…",
                     color = Color.White,
