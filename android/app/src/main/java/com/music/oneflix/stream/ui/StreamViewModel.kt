@@ -195,6 +195,7 @@ class StreamViewModel : ViewModel() {
     val searchResults: StateFlow<UiState<List<SearchMultiItem>>?> = _searchResults.asStateFlow()
 
     private var searchJob: Job? = null
+    private var searchRequestId = 0L
 
     // Detail stack
     private val _detailStack = MutableStateFlow<List<DetailStackEntry>>(emptyList())
@@ -404,12 +405,16 @@ class StreamViewModel : ViewModel() {
                     val trendingMovies = async { TmdbClient.getTrending("movie", "day") }
                     val animeSeries = series.await().results.map { it.copy(mediaType = "tv", isAnime = true) }
                     val animeMovies = movies.await().results.map { it.copy(mediaType = "movie", isAnime = true) }
-                    val heroItems = (trendingSeries.await().results.map { it.copy(mediaType = "tv") } +
+                    val trendingAnime = (trendingSeries.await().results.map { it.copy(mediaType = "tv") } +
                         trendingMovies.await().results.map { it.copy(mediaType = "movie") })
                         .filter { 16 in it.genreIds && it.originalLanguage == "ja" }
                         .map { it.copy(isAnime = true) }
-                        .distinctBy { it.id to it.resolvedMediaType }
                         .sortedByDescending { it.popularity }
+                    val fallbackAnime = (animeSeries + animeMovies)
+                        .filter { !it.posterPath.isNullOrBlank() || !it.backdropPath.isNullOrBlank() }
+                        .sortedByDescending { it.popularity }
+                    val heroItems = (trendingAnime + fallbackAnime)
+                        .distinctBy { it.id to it.resolvedMediaType }
                         .take(8)
                     AnimeFeedData(
                         heroItems = enrichHeroLogos(heroItems),
@@ -463,37 +468,53 @@ class StreamViewModel : ViewModel() {
         }
     }
 
+    fun clearSearch() {
+        searchRequestId++
+        searchJob?.cancel()
+        _searchQuery.value = ""
+        _searchResults.value = null
+    }
+
     fun onSearchQueryChange(newQuery: String) {
         _searchQuery.value = newQuery
+        val token = ++searchRequestId
         searchJob?.cancel()
-        if (newQuery.isBlank()) {
+        val cleanQuery = newQuery.trim()
+        if (cleanQuery.isEmpty()) {
             _searchResults.value = null
             return
         }
+        _searchResults.value = UiState.Loading
         searchJob = viewModelScope.launch {
             delay(320)
-            executeSearch(newQuery, recordHistory = false)
+            executeSearch(cleanQuery, token, recordHistory = false)
         }
     }
 
     fun submitSearch(query: String = _searchQuery.value) {
         val q = query.trim()
-        if (q.isBlank()) return
-        _searchQuery.value = q
+        val token = ++searchRequestId
         searchJob?.cancel()
+        if (q.isEmpty()) {
+            _searchQuery.value = ""
+            _searchResults.value = null
+            return
+        }
+        _searchQuery.value = q
+        _searchResults.value = UiState.Loading
         searchJob = viewModelScope.launch {
-            executeSearch(q, recordHistory = true)
+            executeSearch(q, token, recordHistory = true)
         }
     }
 
-    private suspend fun executeSearch(query: String, recordHistory: Boolean) {
-        _searchResults.value = UiState.Loading
+    private suspend fun executeSearch(query: String, token: Long, recordHistory: Boolean) {
         try {
             val (res, animeResults) = coroutineScope {
                 val tmdb = async { TmdbClient.searchMulti(query, page = 1) }
                 val anime = async { AniListClient.searchAnime(query) }
                 tmdb.await() to anime.await()
             }
+            if (token != searchRequestId || !_searchQuery.value.trim().equals(query, ignoreCase = true)) return
             val normalizedAnime = animeResults.flatMap { anime ->
                 anime.alternateTitles.map { normalizeSearchTitle(it) to anime }
             }.toMap()
@@ -511,12 +532,15 @@ class StreamViewModel : ViewModel() {
                     aniListId = anime.id,
                 )
             }
+            if (token != searchRequestId || !_searchQuery.value.trim().equals(query, ignoreCase = true)) return
             if (recordHistory) WatchStore.recordSearch(query)
             _searchResults.value = UiState.Success(results)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            _searchResults.value = UiState.Error(e.message ?: "Search failed")
+            if (token == searchRequestId) {
+                _searchResults.value = UiState.Error(e.message ?: "Search failed")
+            }
         }
     }
 

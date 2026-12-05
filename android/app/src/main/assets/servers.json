@@ -19,12 +19,12 @@
       "active": true
     },
     {
-      "name": "viduki_1",
+      "name": "vidy",
       "label": "Main 3",
       "imdbSupported": false,
       "tmdbSupported": true,
-      "moviePattern": "https://www.viduki.net/1/movie/{tmdbId}?color=FF0000",
-      "tvPattern": "https://www.viduki.net/1/tv/{tmdbId}/{season}/{episode}?color=FF0000",
+      "moviePattern": "https://vidy.st/movie/{tmdbId}?color=FF0000&autoplay=true",
+      "tvPattern": "https://www.vidy.st/tv/{tmdbId}/{season}/{episode}?color=DC2626&nextEpisode=true&episodeSelector=true&autoplayNextEpisode=true&autoplay=true",
       "active": true
     },
     {
@@ -37,12 +37,12 @@
       "active": true
     },
     {
-      "name": "vidy",
+      "name": "viduki_1",
       "label": "Main 5",
       "imdbSupported": false,
       "tmdbSupported": true,
-      "moviePattern": "https://vidy.st/movie/{tmdbId}?color=FF0000&autoplay=true",
-      "tvPattern": "https://www.vidy.st/tv/{tmdbId}/{season}/{episode}?color=DC2626&nextEpisode=true&episodeSelector=true&autoplayNextEpisode=true&autoplay=true",
+      "moviePattern": "https://www.viduki.net/1/movie/{tmdbId}?color=FF0000",
+      "tvPattern": "https://www.viduki.net/1/tv/{tmdbId}/{season}/{episode}?color=FF0000",
       "active": true
     },
     {

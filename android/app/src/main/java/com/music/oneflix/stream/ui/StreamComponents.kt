@@ -87,6 +87,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.util.Locale
+import kotlin.random.Random
 
 @Composable
 fun GlassHeroCarousel(
@@ -100,7 +101,8 @@ fun GlassHeroCarousel(
     if (items.isEmpty()) return
     val heroSlideCount by WatchStore.heroSlideCount.collectAsStateWithLifecycle()
     val display = remember(items, heroSlideCount) { items.take(heroSlideCount.coerceIn(1, 8)) }
-    val pagerState = rememberPagerState(initialPage = 0) { display.size }
+    val initialIndex = remember(display.size) { if (display.size > 1) Random.nextInt(display.size) else 0 }
+    val pagerState = rememberPagerState(initialPage = initialIndex) { display.size }
     val scope = rememberCoroutineScope()
     val haptics = rememberHaptics()
     val pageBg = MaterialTheme.colorScheme.background
@@ -339,11 +341,14 @@ fun HomeFeaturedCarousel(
     if (items.isEmpty()) return
     val slideCount by WatchStore.heroSlideCount.collectAsStateWithLifecycle()
     val display = remember(items, slideCount) { items.take(slideCount.coerceIn(1, 8)) }
-    val centeredStartPage = remember(display.size) {
+    val centeredZeroPage = remember(display.size) {
         val middlePage = Int.MAX_VALUE / 2
         middlePage - (middlePage % display.size)
     }
-    val pagerState = rememberPagerState(initialPage = centeredStartPage) { Int.MAX_VALUE }
+    val initialRandomOffset = remember(display.size) {
+        if (display.size > 1) Random.nextInt(display.size) else 0
+    }
+    val pagerState = rememberPagerState(initialPage = centeredZeroPage + initialRandomOffset) { Int.MAX_VALUE }
     val currentDisplayIndex = pagerState.currentPage % display.size
     val scope = rememberCoroutineScope()
     val haptics = rememberHaptics()
@@ -381,13 +386,13 @@ fun HomeFeaturedCarousel(
 
     LaunchedEffect(display.size) {
         val logicalIndex = pagerState.currentPage % display.size
-        val centeredPage = centeredStartPage + logicalIndex
+        val centeredPage = centeredZeroPage + logicalIndex
         if (pagerState.currentPage != centeredPage) {
             pagerState.scrollToPage(centeredPage)
         }
     }
     LaunchedEffect(display, heroAutoSlide, heroSlideSeconds) {
-        if (heroAutoSlide && display.size > 1 && !pagerState.isScrollInProgress) {
+        if (heroAutoSlide && display.size > 1) {
             while (true) {
                 snapshotFlow { pagerState.isScrollInProgress }.first { !it }
                 delay(heroSlideSeconds.coerceAtLeast(3) * 1000L)

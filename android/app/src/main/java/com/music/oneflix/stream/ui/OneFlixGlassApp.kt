@@ -1,5 +1,7 @@
 package com.music.ONEFLIX.stream.ui
 
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
@@ -25,12 +27,14 @@ import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Tv
+import androidx.compose.material.icons.rounded.Upgrade
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -39,6 +43,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -56,13 +61,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.AppUpdateChecker
 import com.music.ONEFLIX.data.model.UiState
 import com.music.ONEFLIX.data.settings.AppSettings
 import com.music.ONEFLIX.stream.data.CollectionDestination
@@ -80,6 +90,7 @@ import com.music.ONEFLIX.ui.components.GlassNavBar
 import com.music.ONEFLIX.ui.components.LocalLiquidGlassEnabled
 import com.music.ONEFLIX.ui.components.SearchField
 import com.music.ONEFLIX.ui.components.TopFadeBlur
+import com.music.ONEFLIX.ui.components.UpdateAvailableDialog
 import com.music.ONEFLIX.ui.components.backdrop.backdrops.LayerBackdrop
 import com.music.ONEFLIX.ui.components.backdrop.backdrops.layerBackdrop
 import com.music.ONEFLIX.ui.components.floatingBarInsets
@@ -103,6 +114,7 @@ private const val TAB_CATEGORIES = 4
 private enum class StreamOverlay {
     SEARCH,
     SETTINGS,
+    MY_LIST,
 }
 
 private sealed interface StreamPageTarget {
@@ -140,6 +152,8 @@ fun OneFlixGlassApp(
     viewModel: StreamViewModel = viewModel(),
 ) {
     val haptics = rememberHaptics()
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     val scope = rememberCoroutineScope()
     val hazeState = remember { HazeState() }
     val glassActive = LocalLiquidGlassEnabled.current && isGlassSupported()
@@ -147,6 +161,44 @@ fun OneFlixGlassApp(
     val progressiveBlur by AppSettings.progressiveBlur.collectAsStateWithLifecycle()
     val glassSamplesBackdrop = glassActive && !reduceDynamicBlur
     val navBarScroll = rememberFloatingTabBarScrollConnection()
+
+    val updateAvailable by AppUpdateChecker.available.collectAsStateWithLifecycle()
+    val updateDownloadState by AppUpdateChecker.download.collectAsStateWithLifecycle()
+    val updateInstallNotice by AppUpdateChecker.installNotice.collectAsStateWithLifecycle()
+    var showUpdateDialog by remember { mutableStateOf(false) }
+    var updatePromptShown by rememberSaveable { mutableStateOf(false) }
+    var autoInstallOnReady by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        AppUpdateChecker.clearCache(context)
+        AppUpdateChecker.check()
+    }
+    LaunchedEffect(updateAvailable) {
+        if (updateAvailable != null && !updatePromptShown) {
+            updatePromptShown = true
+            showUpdateDialog = true
+        }
+    }
+    LaunchedEffect(updateDownloadState, autoInstallOnReady) {
+        val ready = updateDownloadState as? AppUpdateChecker.DownloadState.Ready
+        if (autoInstallOnReady && ready != null) {
+            autoInstallOnReady = false
+            AppUpdateChecker.installApk(context, ready.file)
+        }
+    }
+    DisposableEffect(lifecycleOwner, updateInstallNotice, updateDownloadState) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME && updateInstallNotice != null) {
+                val ready = updateDownloadState as? AppUpdateChecker.DownloadState.Ready
+                if (ready != null && (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O || context.packageManager.canRequestPackageInstalls())) {
+                    AppUpdateChecker.clearInstallNotice()
+                    AppUpdateChecker.installApk(context, ready.file)
+                }
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     var selectedTab by rememberSaveable { mutableIntStateOf(TAB_HOME) }
     var overlay by remember { mutableStateOf<StreamOverlay?>(null) }
@@ -247,6 +299,7 @@ fun OneFlixGlassApp(
         collectionState != null -> null
         overlay == StreamOverlay.SEARCH -> searchListState
         overlay == StreamOverlay.SETTINGS -> settingsListState
+        overlay == StreamOverlay.MY_LIST -> myListState
         else -> when (currentTab) {
             TAB_HOME -> homeListState
             TAB_MOVIES -> moviesListState
@@ -293,7 +346,10 @@ fun OneFlixGlassApp(
             personDetails != null -> viewModel.closePerson()
             topDetail != null -> viewModel.popDetail()
             collectionState != null -> viewModel.closeCollection()
-            overlay != null -> overlay = null
+            overlay != null -> {
+                if (overlay == StreamOverlay.SEARCH) viewModel.clearSearch()
+                overlay = null
+            }
         }
     }
 
@@ -344,6 +400,7 @@ fun OneFlixGlassApp(
         }
         overlay == StreamOverlay.SEARCH -> "Search"
         overlay == StreamOverlay.SETTINGS -> "Settings"
+        overlay == StreamOverlay.MY_LIST -> "My List"
         else -> tabs[currentTab].label
     }
 
@@ -467,6 +524,27 @@ fun OneFlixGlassApp(
                             viewModel.ensureTvLoaded(isRefresh = true)
                             viewModel.ensureAnimeLoaded(isRefresh = true)
                         },
+                        onOpenUpdateDialog = { showUpdateDialog = true },
+                        contentPadding = contentPadding,
+                    )
+
+                    StreamOverlay.MY_LIST -> StreamMyListScreen(
+                        watchlist = watchlist,
+                        favorites = favorites,
+                        continueWatching = continueWatching,
+                        listState = myListState,
+                        onItemClick = viewModel::openDetail,
+                        onContinuePlay = viewModel::playFromContinueWatching,
+                        onContinueDetail = { cw ->
+                            viewModel.openDetail(
+                                mediaId = cw.id,
+                                mediaType = cw.mediaType,
+                                title = cw.title,
+                                posterPath = cw.posterPath,
+                                backdropPath = cw.backdropPath,
+                            )
+                        },
+                        onContinueRemove = { cw -> WatchStore.removeContinueWatching(cw.id, cw.mediaType) },
                         contentPadding = contentPadding,
                     )
                 }
@@ -546,29 +624,9 @@ fun OneFlixGlassApp(
                         contentPadding = contentPadding,
                     )
 
-                    TAB_CATEGORIES -> StreamCategoriesScreen(
+                    else -> StreamCategoriesScreen(
                         listState = categoriesListState,
                         onCategoryClick = { card -> viewModel.openCollection(card.destination) },
-                        contentPadding = contentPadding,
-                    )
-
-                    else -> StreamMyListScreen(
-                        watchlist = watchlist,
-                        favorites = favorites,
-                        continueWatching = continueWatching,
-                        listState = myListState,
-                        onItemClick = viewModel::openDetail,
-                        onContinuePlay = viewModel::playFromContinueWatching,
-                        onContinueDetail = { cw ->
-                            viewModel.openDetail(
-                                mediaId = cw.id,
-                                mediaType = cw.mediaType,
-                                title = cw.title,
-                                posterPath = cw.posterPath,
-                                backdropPath = cw.backdropPath,
-                            )
-                        },
-                        onContinueRemove = { cw -> WatchStore.removeContinueWatching(cw.id, cw.mediaType) },
                         contentPadding = contentPadding,
                     )
                 }
@@ -638,6 +696,7 @@ fun OneFlixGlassApp(
                     IconButton(
                         onClick = {
                             haptics.play(Haptic.Tap)
+                            viewModel.clearSearch()
                             overlay = StreamOverlay.SEARCH
                             searchFocusRequested = true
                         },
@@ -645,6 +704,34 @@ fun OneFlixGlassApp(
                         Icon(
                             imageVector = Icons.Rounded.Search,
                             contentDescription = "Search",
+                            tint = actionTint,
+                        )
+                    }
+                }
+                if (overlay != StreamOverlay.MY_LIST && overlay != StreamOverlay.SEARCH && topDetail == null && collectionState == null) {
+                    IconButton(
+                        onClick = {
+                            haptics.play(Haptic.Tap)
+                            overlay = StreamOverlay.MY_LIST
+                        },
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Bookmark,
+                            contentDescription = "My List",
+                            tint = actionTint,
+                        )
+                    }
+                }
+                if (updateAvailable != null && overlay != StreamOverlay.SEARCH && topDetail == null && collectionState == null) {
+                    IconButton(
+                        onClick = {
+                            haptics.play(Haptic.Tap)
+                            showUpdateDialog = true
+                        },
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Upgrade,
+                            contentDescription = "Update Available",
                             tint = actionTint,
                         )
                     }
@@ -750,6 +837,46 @@ fun OneFlixGlassApp(
                         onActiveTabTap = onActiveTabTap,
                     )
                 }
+            }
+        }
+
+        // In-app GitHub Release Update Dialog
+        if (showUpdateDialog) {
+            updateAvailable?.let { update ->
+                UpdateAvailableDialog(
+                    version = update.version,
+                    notes = update.notes,
+                    hazeState = hazeState,
+                    onDismiss = { showUpdateDialog = false },
+                    onDownload = {
+                        if (update.apkUrl != null) {
+                            autoInstallOnReady = true
+                            scope.launch { AppUpdateChecker.downloadApk(context) }
+                        } else {
+                            runCatching {
+                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(update.releaseUrl)))
+                            }
+                            showUpdateDialog = false
+                        }
+                    },
+                    onCancelDownload = {
+                        autoInstallOnReady = false
+                        AppUpdateChecker.cancelDownload()
+                    },
+                    onInstall = {
+                        autoInstallOnReady = false
+                        val ready = AppUpdateChecker.download.value as? AppUpdateChecker.DownloadState.Ready
+                        ready?.let { AppUpdateChecker.installApk(context, it.file) }
+                    },
+                    onOpenReleasePage = {
+                        autoInstallOnReady = false
+                        AppUpdateChecker.resetDownload()
+                        runCatching {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(update.releaseUrl)))
+                        }
+                        showUpdateDialog = false
+                    },
+                )
             }
         }
 

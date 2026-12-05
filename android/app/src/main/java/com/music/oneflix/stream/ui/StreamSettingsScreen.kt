@@ -30,6 +30,7 @@ import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.PhotoSizeSelectLarge
 import androidx.compose.material.icons.rounded.Recommend
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.RoundedCorner
 import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.Slideshow
@@ -39,6 +40,7 @@ import androidx.compose.material.icons.rounded.Subtitles
 import androidx.compose.material.icons.rounded.SwipeVertical
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.TimerOff
+import androidx.compose.material.icons.rounded.Upgrade
 import androidx.compose.material.icons.rounded.ViewCarousel
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -50,6 +52,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -60,7 +63,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.music.ONEFLIX.BuildConfig
 import com.music.ONEFLIX.R
+import com.music.ONEFLIX.data.AppUpdateChecker
 import com.music.ONEFLIX.data.settings.AppFont
 import com.music.ONEFLIX.data.settings.AppSettings
 import com.music.ONEFLIX.data.settings.ThemeMode
@@ -82,14 +87,17 @@ import com.music.ONEFLIX.ui.screens.SegmentedControl
 import com.music.ONEFLIX.ui.screens.SettingsGroup
 import com.music.ONEFLIX.ui.screens.SettingsRow
 import com.music.ONEFLIX.ui.screens.SettingsSubRow
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun StreamSettingsScreen(
     listState: LazyListState,
     @Suppress("UNUSED_PARAMETER") onRefreshCatalog: () -> Unit = {},
+    onOpenUpdateDialog: () -> Unit = {},
     contentPadding: PaddingValues,
 ) {
+    val scope = rememberCoroutineScope()
     val themeMode by AppSettings.themeMode.collectAsStateWithLifecycle()
     val appFont by AppSettings.appFont.collectAsStateWithLifecycle()
     val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
@@ -140,6 +148,9 @@ fun StreamSettingsScreen(
     val playerAutoHideMode by WatchStore.playerAutoHideMode.collectAsStateWithLifecycle()
     val playerDefaultOrientation by WatchStore.playerDefaultOrientation.collectAsStateWithLifecycle()
     val playerSwipeGestures by WatchStore.playerSwipeGestures.collectAsStateWithLifecycle()
+    val updateStatus by AppUpdateChecker.status.collectAsStateWithLifecycle()
+    val updateAvailable by AppUpdateChecker.available.collectAsStateWithLifecycle()
+    val updateDownload by AppUpdateChecker.download.collectAsStateWithLifecycle()
 
     var statusNotice by remember { mutableStateOf<String?>(null) }
     var showPerformanceConfirmation by remember { mutableStateOf(false) }
@@ -640,9 +651,48 @@ fun StreamSettingsScreen(
             }
         }
 
+        item(key = "settings_update") {
+            val isChecking = updateStatus is AppUpdateChecker.CheckStatus.Checking
+            val checkSubtitle = when (val st = updateStatus) {
+                AppUpdateChecker.CheckStatus.Checking -> "Checking GitHub Releases…"
+                is AppUpdateChecker.CheckStatus.UpToDate -> "Up to date (v${st.latestVersion})"
+                is AppUpdateChecker.CheckStatus.UpdateAvailable -> "Update available: v${st.info.version}"
+                is AppUpdateChecker.CheckStatus.Failed -> st.message
+                AppUpdateChecker.CheckStatus.Idle -> "Check GitHub Releases for newer versions"
+            }
+            SettingsGroup(
+                header = "Software Update",
+                footer = "Installed: v${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE})",
+            ) {
+                SettingsRow(
+                    icon = Icons.Rounded.Refresh,
+                    title = "Check for Updates",
+                    subtitle = checkSubtitle,
+                    enabled = !isChecking,
+                    onClick = { scope.launch { AppUpdateChecker.check(force = true) } },
+                )
+                updateAvailable?.let { info ->
+                    RowDivider()
+                    val actionTitle = when (val dl = updateDownload) {
+                        is AppUpdateChecker.DownloadState.Downloading ->
+                            "Downloading v${info.version} (${(dl.fraction * 100f).toInt().coerceIn(0, 100)}%)"
+                        is AppUpdateChecker.DownloadState.Ready ->
+                            "Install Update · v${info.version}"
+                        else -> "Update Available · v${info.version}"
+                    }
+                    SettingsRow(
+                        icon = Icons.Rounded.Upgrade,
+                        title = actionTitle,
+                        subtitle = "Tap to view release notes and update",
+                        onClick = onOpenUpdateDialog,
+                    )
+                }
+            }
+        }
+
         item(key = "settings_about") {
             Text(
-                text = "ONEFLIX • Glass UI",
+                text = "ONEFLIX • v${BuildConfig.VERSION_NAME}",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = GROUP_INSET + 4.dp, vertical = 20.dp),

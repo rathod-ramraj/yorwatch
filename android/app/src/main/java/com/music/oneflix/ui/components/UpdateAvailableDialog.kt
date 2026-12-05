@@ -93,6 +93,7 @@ fun UpdateAvailableDialog(
 ) {
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val state by AppUpdateChecker.download.collectAsStateWithLifecycle()
+    val installNotice by AppUpdateChecker.installNotice.collectAsStateWithLifecycle()
     val shape = RoundedCornerShape(ALERT_CORNER)
 
     Box(
@@ -191,12 +192,30 @@ fun UpdateAvailableDialog(
                         }
                     }
                 }
+                if (downloading != null) {
+                    val percent = (downloading.fraction * 100f).toInt().coerceIn(0, 100)
+                    Text(
+                        text = "$percent%",
+                        modifier = Modifier.padding(top = 6.dp),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                        textAlign = TextAlign.Center,
+                    )
+                }
                 if (state is AppUpdateChecker.DownloadState.Failed) {
                     Text(
                         text = (state as AppUpdateChecker.DownloadState.Failed).message,
                         modifier = Modifier.padding(top = 6.dp),
                         style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                         color = MaterialTheme.colorScheme.error,
+                        textAlign = TextAlign.Center,
+                    )
+                } else if (state is AppUpdateChecker.DownloadState.Ready && !installNotice.isNullOrBlank()) {
+                    Text(
+                        text = installNotice.orEmpty(),
+                        modifier = Modifier.padding(top = 6.dp),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                        color = MaterialTheme.colorScheme.primary,
                         textAlign = TextAlign.Center,
                     )
                 }

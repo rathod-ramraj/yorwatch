@@ -71,6 +71,20 @@ jobs:
           echo "code=${version_code}" >> "$GITHUB_OUTPUT"
           echo "tag=v${version_name}" >> "$GITHUB_OUTPUT"
 
+      - name: Configure release signing keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${ANDROID_KEYSTORE_BASE64:-}" ]]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/ONEFLIX-release.jks
+            printf 'storeFile=ONEFLIX-release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+              "$ANDROID_KEYSTORE_PASSWORD" "$ANDROID_KEY_ALIAS" "$ANDROID_KEY_PASSWORD" > android/keystore.properties
+          fi
+
       - name: Build phone and TV release APKs
         working-directory: android
         run: >-
@@ -125,7 +139,12 @@ jobs:
           cp "$app_universal" release-assets/ONEFLIX-latest.apk
           cp "$tv_universal" "release-assets/ONEFLIXTV-v${VERSION_NAME}.apk"
           cp "$tv_universal" release-assets/ONEFLIXTV-latest.apk
+          (cd release-assets && sha256sum *.apk > SHA256SUMS.txt)
           ls -lh release-assets
+
+      - name: Remove temporary signing files
+        if: always()
+        run: rm -f android/ONEFLIX-release.jks android/keystore.properties
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
@@ -137,8 +156,8 @@ jobs:
           body: |
             Android production APKs built from commit `${{ github.sha }}`.
 
-            Includes phone and Android TV universal APKs plus ABI-specific APKs.
+            Includes phone and Android TV universal APKs plus ABI-specific APKs and `SHA256SUMS.txt`.
           generate_release_notes: true
           make_latest: true
           fail_on_unmatched_files: true
-          files: release-assets/*.apk
+          files: release-assets/*

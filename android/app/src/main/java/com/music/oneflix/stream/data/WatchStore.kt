@@ -108,7 +108,7 @@ object WatchStore {
     private val _tmdbBaseUrl = MutableStateFlow(BuildConfig.TMDB_BASE_URL)
     val tmdbBaseUrl: StateFlow<String> = _tmdbBaseUrl.asStateFlow()
 
-    private val _heroFullScreen = MutableStateFlow(true)
+    private val _heroFullScreen = MutableStateFlow(false)
     val heroFullScreen: StateFlow<Boolean> = _heroFullScreen.asStateFlow()
 
     private val _heroAutoSlide = MutableStateFlow(true)
@@ -173,7 +173,7 @@ object WatchStore {
             ?: BuildConfig.TMDB_API_KEY
         _tmdbBaseUrl.value = prefs.getString(KEY_TMDB_BASE_URL, null)?.takeIf { it.isNotBlank() }
             ?: BuildConfig.TMDB_BASE_URL
-        _heroFullScreen.value = prefs.getBoolean(KEY_HERO_FULLSCREEN, true)
+        _heroFullScreen.value = prefs.getBoolean(KEY_HERO_FULLSCREEN, false)
         _heroAutoSlide.value = prefs.getBoolean(KEY_HERO_AUTO_SLIDE, true)
         _heroSlideSeconds.value = prefs.getInt(KEY_HERO_SLIDE_SECONDS, 6).coerceIn(3, 15)
         _heroShowLogos.value = prefs.getBoolean(KEY_HERO_SHOW_LOGOS, true)

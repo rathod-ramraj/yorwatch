@@ -4,8 +4,12 @@ import com.music.ONEFLIX.data.AppUpdateChecker
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
+import java.security.MessageDigest
 
 class UpdateAssetSelectionTest {
 
@@ -15,7 +19,8 @@ class UpdateAssetSelectionTest {
           {"name":"ONEFLIX-v1.9.1.apk","browser_download_url":"https://x/universal","state":"uploaded","digest":"sha256:${"a".repeat(64)}","size":100},
           {"name":"ONEFLIX-v1.9.1_arm64-v8a.apk","browser_download_url":"https://x/arm64","state":"uploaded","digest":"sha256:${"b".repeat(64)}","size":70},
           {"name":"ONEFLIX-v1.9.1_armeabi-v7a.apk","browser_download_url":"https://x/arm","state":"uploaded","digest":"sha256:${"c".repeat(64)}","size":60},
-          {"name":"ONEFLIXTV-v1.9.1.apk","browser_download_url":"https://x/tv","state":"uploaded","digest":"sha256:${"d".repeat(64)}","size":90}
+          {"name":"ONEFLIXTV-v1.9.1.apk","browser_download_url":"https://x/tv","state":"uploaded","digest":"sha256:${"d".repeat(64)}","size":90},
+          {"name":"SHA256SUMS.txt","browser_download_url":"https://x/sums","state":"uploaded"}
         ]}
         """.trimIndent(),
     ).jsonObject
@@ -48,5 +53,33 @@ class UpdateAssetSelectionTest {
         // A dev build offered the release APK.
         assertEquals(false, AppUpdateChecker.isExpectedPackage("com.music.ONEFLIX", "com.dev.ONEFLIX"))
         assertEquals(false, AppUpdateChecker.isExpectedPackage(null, "com.music.ONEFLIX"))
+    }
+
+    @Test
+    fun `version comparison detects newer releases and up-to-date installs`() {
+        assertTrue(AppUpdateChecker.isNewer("1.10.1.55", "1.10.1"))
+        assertTrue(AppUpdateChecker.isNewer("1.10.1.56", "1.10.1.55"))
+        assertTrue(AppUpdateChecker.isNewer("1.10.2", "1.10.1.99"))
+        assertTrue(AppUpdateChecker.isNewer("1.10.1", "1.10.1-beta2"))
+        assertFalse(AppUpdateChecker.isNewer("1.10.1.55", "1.10.1.55"))
+        assertFalse(AppUpdateChecker.isNewer("1.10.1", "1.10.1.55"))
+    }
+
+    @Test
+    fun `checksum manifest lookup and sha256 calculation match release asset`() {
+        assertEquals("https://x/sums", AppUpdateChecker.selectChecksumManifestUrl(release))
+        val manifest = """
+            ${"a".repeat(64)}  ONEFLIX-v1.9.1.apk
+            ${"b".repeat(64)}  ./ONEFLIX-v1.9.1_arm64-v8a.apk
+        """.trimIndent()
+        assertEquals("b".repeat(64), AppUpdateChecker.parseSha256FromManifest(manifest, "ONEFLIX-v1.9.1_arm64-v8a.apk"))
+        assertNull(AppUpdateChecker.parseSha256FromManifest(manifest, "missing.apk"))
+
+        val temp = File.createTempFile("oneflix-sha-test", ".bin").apply { deleteOnExit() }
+        val bytes = "oneflix-update-payload".toByteArray()
+        temp.writeBytes(bytes)
+        val expected = MessageDigest.getInstance("SHA-256").digest(bytes)
+            .joinToString("") { "%02x".format(it) }
+        assertEquals(expected, AppUpdateChecker.sha256Hex(temp))
     }
 }

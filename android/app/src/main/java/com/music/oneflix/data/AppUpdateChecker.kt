@@ -54,12 +54,27 @@ object AppUpdateChecker {
     private const val CACHE_SUBDIR = "updates"
 
     private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/rathod-ramraj/MOZO/releases/latest"
+        "https://api.github.com/repos/rathod-ramraj/yorwatch/releases/latest"
 
     private val json = Json { ignoreUnknownKeys = true }
 
+    sealed interface CheckStatus {
+        data object Idle : CheckStatus
+        data object Checking : CheckStatus
+        data class UpToDate(val latestVersion: String) : CheckStatus
+        data class UpdateAvailable(val info: UpdateInfo) : CheckStatus
+        data class Failed(val message: String) : CheckStatus
+    }
+
+    private val _status = MutableStateFlow<CheckStatus>(CheckStatus.Idle)
+    val status = _status.asStateFlow()
+
     private val _available = MutableStateFlow<UpdateInfo?>(null)
     val available = _available.asStateFlow()
+
+    /** Optional user guidance when Android install permission or installer needs attention. */
+    private val _installNotice = MutableStateFlow<String?>(null)
+    val installNotice = _installNotice.asStateFlow()
 
     /** Where this update's APK download currently stands, for the dialog's progress row. */
     sealed interface DownloadState {
@@ -76,29 +91,94 @@ object AppUpdateChecker {
     @Volatile
     private var downloadCancelled = false
 
-    suspend fun check() = withContext(Dispatchers.IO) {
+    suspend fun check(force: Boolean = false): CheckStatus = withContext(Dispatchers.IO) {
+        if (!force && _status.value is CheckStatus.Checking) return@withContext _status.value
+        _status.value = CheckStatus.Checking
         runCatching {
-            val request = Request.Builder().url(LATEST_RELEASE_URL).build()
-            val body = Http.client.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) null else response.body?.string()
-            } ?: return@runCatching
-            val release = json.parseToJsonElement(body) as? JsonObject ?: return@runCatching
-            val tag = release["tag_name"]?.jsonPrimitive?.contentOrNull ?: return@runCatching
-            val url = release["html_url"]?.jsonPrimitive?.contentOrNull ?: return@runCatching
+            val body = fetchLatestReleaseJson()
+            val release = json.parseToJsonElement(body) as? JsonObject ?: error("Invalid GitHub release payload")
+            val tag = release["tag_name"]?.jsonPrimitive?.contentOrNull ?: error("Missing release tag")
+            val url = release["html_url"]?.jsonPrimitive?.contentOrNull ?: error("Missing release URL")
             val asset = selectUpdateApk(release, Build.SUPPORTED_ABIS.toList(), BuildConfig.UPDATE_APK_PREFIX)
+            val resolvedSha256 = asset?.let { selected ->
+                selected.sha256 ?: fetchChecksumFromRelease(release, selected.name)
+            }
             val notes = release["body"]?.jsonPrimitive?.contentOrNull
             val latest = tag.removePrefix("v")
             if (isNewer(latest, BuildConfig.VERSION_NAME)) {
-                _available.value = UpdateInfo(
+                val info = UpdateInfo(
                     version = latest,
                     releaseUrl = url,
                     apkUrl = asset?.url,
-                    apkSha256 = asset?.sha256,
+                    apkSha256 = resolvedSha256,
                     apkSize = asset?.size,
                     notes = notes,
                 )
+                _available.value = info
+                CheckStatus.UpdateAvailable(info)
+            } else {
+                _available.value = null
+                _download.value = DownloadState.Idle
+                _installNotice.value = null
+                CheckStatus.UpToDate(latest)
             }
+        }.getOrElse { err ->
+            CheckStatus.Failed(err.message ?: "Could not check for updates")
+        }.also { result ->
+            _status.value = result
         }
+    }
+
+    private fun fetchLatestReleaseJson(): String {
+        val request = Request.Builder()
+            .url(LATEST_RELEASE_URL)
+            .header("Accept", "application/vnd.github+json")
+            .header("X-GitHub-Api-Version", "2022-11-28")
+            .header("User-Agent", "ONEFLIX-Android/${BuildConfig.VERSION_NAME}")
+            .build()
+        return Http.client.newCall(request).execute().use { response ->
+            check(response.isSuccessful) { "GitHub release check failed (HTTP ${response.code})" }
+            response.body?.string() ?: error("Empty response from GitHub")
+        }
+    }
+
+    private fun fetchChecksumFromRelease(release: JsonObject, assetName: String): String? {
+        val manifestUrl = selectChecksumManifestUrl(release) ?: return null
+        val text = runCatching {
+            val req = Request.Builder()
+                .url(manifestUrl)
+                .header("User-Agent", "ONEFLIX-Android/${BuildConfig.VERSION_NAME}")
+                .build()
+            Http.client.newCall(req).execute().use { resp ->
+                if (resp.isSuccessful) resp.body?.string() else null
+            }
+        }.getOrNull() ?: return null
+        return parseSha256FromManifest(text, assetName)
+    }
+
+    internal fun selectChecksumManifestUrl(release: JsonObject): String? =
+        release["assets"]?.jsonArray
+            ?.mapNotNull { it as? JsonObject }
+            ?.firstOrNull { asset ->
+                val name = asset["name"]?.jsonPrimitive?.contentOrNull ?: return@firstOrNull false
+                name.equals("SHA256SUMS.txt", ignoreCase = true) ||
+                    name.equals("SHA256SUMS", ignoreCase = true)
+            }
+            ?.get("browser_download_url")
+            ?.jsonPrimitive
+            ?.contentOrNull
+
+    internal fun parseSha256FromManifest(manifest: String, assetName: String): String? {
+        val regex = Regex("""^([0-9a-fA-F]{64})\s+\*?(.+)$""")
+        return manifest.lineSequence()
+            .mapNotNull { line -> regex.matchEntire(line.trim()) }
+            .firstOrNull { match ->
+                val file = match.groupValues[2].trim().substringAfterLast('/')
+                file.equals(assetName, ignoreCase = true)
+            }
+            ?.groupValues
+            ?.get(1)
+            ?.lowercase(java.util.Locale.ROOT)
     }
 
     /**
@@ -170,23 +250,40 @@ object AppUpdateChecker {
      */
     suspend fun downloadApk(context: Context): Unit = withContext(Dispatchers.IO) {
         val info = _available.value ?: return@withContext
+        if (!isNewer(info.version, BuildConfig.VERSION_NAME)) {
+            _available.value = null
+            _download.value = DownloadState.Idle
+            _installNotice.value = null
+            _status.value = CheckStatus.UpToDate(info.version)
+            return@withContext
+        }
         val url = info.apkUrl ?: return@withContext
         downloadCancelled = false
+        _installNotice.value = null
+
+        val dir = File(context.cacheDir, CACHE_SUBDIR).apply { mkdirs() }
+        val target = File(dir, "ONEFLIX-${info.version}.apk")
+        if (target.exists() && isVerifiedLocalApk(context, target, info)) {
+            _download.value = DownloadState.Ready(target)
+            return@withContext
+        }
+
         _download.value = DownloadState.Downloading(0f)
 
         runCatching {
-            val dir = File(context.cacheDir, CACHE_SUBDIR).apply { mkdirs() }
-            // Drop anything left over from an earlier attempt.
+            // Drop anything left over from an earlier attempt or older version.
             dir.listFiles()?.forEach { it.delete() }
-            val target = File(dir, "ONEFLIX-${info.version}.apk")
 
-            val request = Request.Builder().url(url).build()
+            val request = Request.Builder()
+                .url(url)
+                .header("User-Agent", "ONEFLIX-Android/${BuildConfig.VERSION_NAME}")
+                .build()
             val digest = MessageDigest.getInstance("SHA-256")
             var readTotal = 0L
             Http.client.newCall(request).execute().use { response ->
                 check(response.isSuccessful) { "Download failed: HTTP ${response.code}" }
                 val body = response.body ?: error("Empty download body")
-                val total = body.contentLength().takeIf { it > 0 }
+                val total = body.contentLength().takeIf { it > 0 } ?: info.apkSize
 
                 body.byteStream().use { input ->
                     target.outputStream().use { output ->
@@ -234,6 +331,27 @@ object AppUpdateChecker {
         }
     }
 
+    private fun isVerifiedLocalApk(context: Context, file: File, info: UpdateInfo): Boolean {
+        if (!file.isFile) return false
+        if (info.apkSize != null && file.length() != info.apkSize) return false
+        if (info.apkSha256 != null && !sha256Hex(file).equals(info.apkSha256, ignoreCase = true)) return false
+        val archive = runCatching { context.packageManager.getPackageArchiveInfo(file.absolutePath, 0) }.getOrNull()
+        return isExpectedPackage(archive?.packageName, context.packageName)
+    }
+
+    internal fun sha256Hex(file: File): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buf = ByteArray(64 * 1024)
+            while (true) {
+                val read = input.read(buf)
+                if (read == -1) break
+                digest.update(buf, 0, read)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(java.util.Locale.ROOT, it) }
+    }
+
     /** Stops an in-flight download; the next read loop sees this and bails. */
     fun cancelDownload() {
         downloadCancelled = true
@@ -241,7 +359,12 @@ object AppUpdateChecker {
 
     /** Back to square one after a failure, so the dialog offers Download again. */
     fun resetDownload() {
+        _installNotice.value = null
         _download.value = DownloadState.Idle
+    }
+
+    fun clearInstallNotice() {
+        _installNotice.value = null
     }
 
     /**
@@ -253,7 +376,12 @@ object AppUpdateChecker {
      * Some TV builds have no such settings screen; there the installer is
      * launched anyway and shows its own "not allowed" prompt with a way in.
      */
-    fun installApk(context: Context, file: File) {
+    fun installApk(context: Context, file: File): Boolean {
+        if (!file.exists()) {
+            _installNotice.value = null
+            _download.value = DownloadState.Failed("Downloaded APK is missing. Please download again.")
+            return false
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
             !context.packageManager.canRequestPackageInstalls()
         ) {
@@ -264,7 +392,10 @@ object AppUpdateChecker {
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 )
             }.isSuccess
-            if (opened) return
+            if (opened) {
+                _installNotice.value = "Enable \"Install unknown apps\" for ONEFLIX, then tap Install Now."
+                return false
+            }
         }
         // Digest and size are checked before this point; also refuse an APK
         // that is a different package, which would otherwise hand the user a
@@ -277,19 +408,48 @@ object AppUpdateChecker {
         val archive = runCatching { context.packageManager.getPackageArchiveInfo(file.absolutePath, 0) }.getOrNull()
         if (!isExpectedPackage(archive?.packageName, context.packageName)) {
             file.delete()
+            _installNotice.value = null
             _download.value = DownloadState.Failed("Downloaded APK is not ${context.packageName}")
-            return
+            return false
         }
-        val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-        context.startActivity(
-            Intent(Intent.ACTION_INSTALL_PACKAGE)
-                .setDataAndType(uri, "application/vnd.android.package-archive")
-                .putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
-                .putExtra(Intent.EXTRA_RETURN_RESULT, true)
-                .addFlags(
-                    Intent.FLAG_GRANT_READ_URI_PERMISSION or
-                        Intent.FLAG_ACTIVITY_NEW_TASK,
-                ),
+        val uri = runCatching {
+            FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+        }.getOrElse { err ->
+            _installNotice.value = null
+            _download.value = DownloadState.Failed(err.message ?: "Unable to share APK with package installer")
+            return false
+        }
+        val launched = runCatching {
+            context.startActivity(
+                Intent(Intent.ACTION_INSTALL_PACKAGE)
+                    .setDataAndType(uri, "application/vnd.android.package-archive")
+                    .putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
+                    .putExtra(Intent.EXTRA_RETURN_RESULT, true)
+                    .addFlags(
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                            Intent.FLAG_ACTIVITY_NEW_TASK,
+                    ),
+            )
+        }.recoverCatching {
+            context.startActivity(
+                Intent(Intent.ACTION_VIEW)
+                    .setDataAndType(uri, "application/vnd.android.package-archive")
+                    .addFlags(
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                            Intent.FLAG_ACTIVITY_NEW_TASK,
+                    ),
+            )
+        }
+        return launched.fold(
+            onSuccess = {
+                _installNotice.value = null
+                true
+            },
+            onFailure = { err ->
+                _installNotice.value = null
+                _download.value = DownloadState.Failed(err.message ?: "Unable to open Android package installer")
+                false
+            },
         )
     }
 
@@ -314,7 +474,7 @@ object AppUpdateChecker {
      * the tag it was testing toward. Without this, a beta and the release it
      * matches compare equal and testers never get nudged onto the real build.
      */
-    private fun isNewer(latest: String, current: String): Boolean {
+    internal fun isNewer(latest: String, current: String): Boolean {
         val l = parseVersion(latest)
         val c = parseVersion(current)
         for (i in 0 until maxOf(l.parts.size, c.parts.size)) {
