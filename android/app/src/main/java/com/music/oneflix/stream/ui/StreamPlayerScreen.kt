@@ -32,8 +32,10 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -45,16 +47,20 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.BrightnessHigh
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Dns
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.VolumeOff
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.CircularProgressIndicator
@@ -63,6 +69,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -72,14 +79,23 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -88,13 +104,16 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import kotlinx.coroutines.delay
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil3.compose.AsyncImage
 import com.music.ONEFLIX.stream.data.PlayerOrientationMode
 import com.music.ONEFLIX.stream.data.AnimeStreamingServer
 import com.music.ONEFLIX.stream.data.StreamingServer
+import com.music.ONEFLIX.stream.data.TmdbClient
 import com.music.ONEFLIX.stream.data.WatchStore
 import com.music.ONEFLIX.ui.components.MessageState
 import com.music.ONEFLIX.ui.components.lightweightLiquidGlass
 import com.music.ONEFLIX.ui.components.liquidGlassRim
+import com.music.ONEFLIX.ui.components.thumbnailBorder
 import java.util.Locale
 
 private val AD_BLOCK_HOST_FRAGMENTS = listOf(
@@ -155,6 +174,7 @@ private fun ServerMenuRow(label: String, selected: Boolean, onClick: () -> Unit)
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun StreamPlayerScreen(
@@ -195,7 +215,22 @@ fun StreamPlayerScreen(
 
     val trailerOrigin = remember(context) { "https://${context.packageName.lowercase(Locale.US)}" }
 
-    val streamUrl = remember(request, activeServer, activeAnimeServer, trailerOrigin) {
+    val streamUrl = remember(
+        request.isTrailerOnly,
+        request.trailerKey,
+        request.isAnime,
+        request.aniListId,
+        request.mediaId,
+        request.mediaType,
+        request.season,
+        request.episode,
+        request.imdbId,
+        request.animeLanguage,
+        request.animeEpisodeOffsets,
+        activeServer,
+        activeAnimeServer,
+        trailerOrigin,
+    ) {
         if (request.isTrailerOnly) {
             request.trailerKey?.let { key ->
                 "https://www.youtube-nocookie.com/embed/$key?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=${Uri.encode(trailerOrigin)}"
@@ -678,71 +713,92 @@ fun StreamPlayerScreen(
             )
         }
 
-        // Slim vertical server tab anchored to the right edge
-        AnimatedVisibility(
-            visible = hasServerMenu && !showServerMenu,
-            enter = fadeIn(),
-            exit = fadeOut(),
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .navigationBarsPadding()
-                .displayCutoutPadding(),
-        ) {
-            val tabShape = RoundedCornerShape(topStart = 14.dp, bottomStart = 14.dp)
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .lightweightLiquidGlass(
-                        shape = tabShape,
-                        fallbackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
-                    )
-                    .clickable { showServerMenu = true },
+        // Slim vertical server tab anchored to the physical right edge
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Box(
+                contentAlignment = AbsoluteAlignment.CenterRight,
+                modifier = Modifier.fillMaxSize(),
             ) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(start = 8.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
+                AnimatedVisibility(
+                    visible = hasServerMenu && !showServerMenu,
+                    enter = fadeIn(),
+                    exit = fadeOut(),
                 ) {
-                    Box(
-                        contentAlignment = Alignment.Center,
+                    val tabShape = RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
-                            .size(22.dp)
                             .lightweightLiquidGlass(
-                                shape = CircleShape,
-                                fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
-                            ),
+                                shape = tabShape,
+                                fallbackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
+                            )
+                            .clickable { showServerMenu = true },
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.ChevronLeft,
-                            contentDescription = "Open Servers",
-                            tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(16.dp),
-                        )
-                    }
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(1.5.dp),
-                    ) {
-                        "SERVERS".forEach { ch ->
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.padding(start = 8.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
+                        ) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier
+                                    .size(22.dp)
+                                    .lightweightLiquidGlass(
+                                        shape = CircleShape,
+                                        fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                    ),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.ChevronLeft,
+                                    contentDescription = "Open Servers",
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            }
+                            val tabLabel = when {
+                                request.isAnime -> "ANIME"
+                                request.mediaType == "tv" -> "TV SHOW"
+                                else -> "MOVIE"
+                            }
                             Text(
-                                text = ch.toString(),
+                                text = tabLabel,
                                 style = MaterialTheme.typography.labelSmall.copy(
-                                    fontSize = 10.sp,
-                                    lineHeight = 11.sp,
+                                    fontSize = 11.sp,
+                                    letterSpacing = 1.4.sp,
                                 ),
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                softWrap = false,
+                                modifier = Modifier
+                                    .layout { measurable, constraints ->
+                                        val placeable = measurable.measure(
+                                            constraints.copy(
+                                                minWidth = 0,
+                                                maxWidth = Constraints.Infinity,
+                                                minHeight = 0,
+                                                maxHeight = Constraints.Infinity,
+                                            ),
+                                        )
+                                        layout(placeable.height, placeable.width) {
+                                            placeable.place(
+                                                x = (placeable.height - placeable.width) / 2,
+                                                y = (placeable.width - placeable.height) / 2,
+                                            )
+                                        }
+                                    }
+                                    .graphicsLayer { rotationZ = -90f },
                             )
                         }
+                        Box(
+                            modifier = Modifier
+                                .width(3.dp)
+                                .height(34.dp)
+                                .clip(RoundedCornerShape(topStart = 3.dp, bottomStart = 3.dp))
+                                .background(MaterialTheme.colorScheme.primary),
+                        )
                     }
                 }
-                Box(
-                    modifier = Modifier
-                        .width(3.dp)
-                        .height(34.dp)
-                        .clip(RoundedCornerShape(topStart = 3.dp, bottomStart = 3.dp))
-                        .background(MaterialTheme.colorScheme.primary),
-                )
             }
         }
 
@@ -764,125 +820,327 @@ fun StreamPlayerScreen(
             )
         }
 
-        AnimatedVisibility(
-            visible = showServerMenu && hasServerMenu,
-            enter = slideInHorizontally(initialOffsetX = { it }) + fadeIn(),
-            exit = slideOutHorizontally(targetOffsetX = { it }) + fadeOut(),
-            modifier = Modifier.align(Alignment.CenterEnd),
-        ) {
-            val drawerShape = RoundedCornerShape(topStart = 20.dp, bottomStart = 20.dp)
-            Column(
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .fillMaxWidth(0.78f)
-                    .widthIn(min = 240.dp, max = 300.dp)
-                    .clip(drawerShape)
-                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.96f), drawerShape)
-                    .liquidGlassRim(drawerShape)
-                    .border(0.8.dp, MaterialTheme.colorScheme.outline, drawerShape)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = {},
-                    )
-                    .displayCutoutPadding()
-                    .statusBarsPadding()
-                    .navigationBarsPadding()
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+        CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Box(
+                contentAlignment = AbsoluteAlignment.CenterRight,
+                modifier = Modifier.fillMaxSize(),
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 12.dp),
+                AnimatedVisibility(
+                    visible = showServerMenu && hasServerMenu,
+                    enter = slideInHorizontally(initialOffsetX = { it }) + fadeIn(),
+                    exit = slideOutHorizontally(targetOffsetX = { it }) + fadeOut(),
                 ) {
-                    Text(
-                        text = "Servers",
-                        style = MaterialTheme.typography.titleLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    IconButton(
-                        onClick = { showServerMenu = false },
-                        modifier = Modifier
-                            .size(34.dp)
-                            .lightweightLiquidGlass(
-                                shape = CircleShape,
-                                fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
-                            ),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = "Close",
-                            tint = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.size(18.dp),
-                        )
-                    }
-                }
+                    val drawerShape = RoundedCornerShape(topStart = 22.dp, bottomStart = 22.dp)
+                    var serverDropdownExpanded by remember(showServerMenu) { mutableStateOf(false) }
 
-                if (request.isAnime && activeAnimeServer != null && activeAnimeServer.supportedLanguages.size > 1) {
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.padding(bottom = 12.dp),
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .fillMaxWidth(0.86f)
+                            .widthIn(min = 260.dp, max = 360.dp)
+                            .clip(drawerShape)
+                            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.94f), drawerShape)
+                            .liquidGlassRim(drawerShape)
+                            .border(0.8.dp, MaterialTheme.colorScheme.outline, drawerShape)
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                                onClick = {},
+                            )
+                            .displayCutoutPadding()
+                            .statusBarsPadding()
+                            .navigationBarsPadding()
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
                     ) {
-                        activeAnimeServer.supportedLanguages.forEach { language ->
-                            val selected = request.animeLanguage == language
-                            val shape = CircleShape
+                        // Top bar with heading and Close (X) button
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
                             Text(
-                                text = language.uppercase(Locale.US),
-                                color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                text = "Servers",
+                                style = MaterialTheme.typography.titleLarge,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            IconButton(
+                                onClick = { showServerMenu = false },
                                 modifier = Modifier
-                                    .clip(shape)
-                                    .then(
-                                        if (selected) {
-                                            Modifier.background(MaterialTheme.colorScheme.primary, shape)
-                                                .liquidGlassRim(shape)
-                                        } else {
-                                            Modifier.lightweightLiquidGlass(
-                                                shape = shape,
+                                    .size(34.dp)
+                                    .lightweightLiquidGlass(
+                                        shape = CircleShape,
+                                        fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                    ),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Close,
+                                    contentDescription = "Close",
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            }
+                        }
+
+                        // Prominent Server selection dropdown near top
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            val dropdownShape = RoundedCornerShape(14.dp)
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .lightweightLiquidGlass(
+                                        shape = dropdownShape,
+                                        fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                    )
+                                    .border(0.8.dp, MaterialTheme.colorScheme.outline, dropdownShape)
+                                    .clickable { serverDropdownExpanded = !serverDropdownExpanded }
+                                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Dns,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                    Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                                        Text(
+                                            text = "Active Server",
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                        Text(
+                                            text = buildString {
+                                                append(activeProviderLabel ?: "Select Server")
+                                                if (request.isAnime) {
+                                                    append(" • ")
+                                                    append(request.animeLanguage.uppercase(Locale.US))
+                                                }
+                                            },
+                                            style = MaterialTheme.typography.titleMedium,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                }
+                                Icon(
+                                    imageVector = if (serverDropdownExpanded) {
+                                        Icons.Rounded.KeyboardArrowUp
+                                    } else {
+                                        Icons.Rounded.KeyboardArrowDown
+                                    },
+                                    contentDescription = if (serverDropdownExpanded) "Collapse servers" else "Expand servers",
+                                    tint = MaterialTheme.colorScheme.onSurface,
+                                )
+                            }
+
+                            AnimatedVisibility(visible = serverDropdownExpanded) {
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    if (request.isAnime && activeAnimeServer != null && activeAnimeServer.supportedLanguages.size > 1) {
+                                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            activeAnimeServer.supportedLanguages.forEach { language ->
+                                                val selected = request.animeLanguage == language
+                                                val langShape = CircleShape
+                                                Text(
+                                                    text = language.uppercase(Locale.US),
+                                                    color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                                    modifier = Modifier
+                                                        .clip(langShape)
+                                                        .then(
+                                                            if (selected) {
+                                                                Modifier.background(MaterialTheme.colorScheme.primary, langShape)
+                                                                    .liquidGlassRim(langShape)
+                                                            } else {
+                                                                Modifier.lightweightLiquidGlass(
+                                                                    shape = langShape,
+                                                                    fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                                                )
+                                                            },
+                                                        )
+                                                        .clickable {
+                                                            providerError = null
+                                                            onAnimeLanguageChange(language)
+                                                        }
+                                                        .padding(horizontal = 14.dp, vertical = 7.dp),
+                                                )
+                                            }
+                                        }
+                                    }
+
+                                    if (request.isAnime) {
+                                        availableAnimeServers.forEach { srv ->
+                                            ServerMenuRow(
+                                                label = srv.label,
+                                                selected = activeAnimeServer?.id == srv.id,
+                                                onClick = {
+                                                    providerError = null
+                                                    onSelectAnimeServer(srv)
+                                                    serverDropdownExpanded = false
+                                                    showServerMenu = false
+                                                },
+                                            )
+                                        }
+                                    } else {
+                                        availableServers.forEach { srv ->
+                                            ServerMenuRow(
+                                                label = srv.label,
+                                                selected = activeServer?.name == srv.name,
+                                                onClick = {
+                                                    providerError = null
+                                                    onSelectServer(srv)
+                                                    serverDropdownExpanded = false
+                                                    showServerMenu = false
+                                                },
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Large cinematic banner with current artwork and title
+                        val bannerShape = RoundedCornerShape(16.dp)
+                        val bannerUrl = TmdbClient.backdropUrl(request.backdropPath ?: request.posterPath)
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .aspectRatio(16f / 9f)
+                                .clip(bannerShape)
+                                .thumbnailBorder(bannerShape)
+                                .background(MaterialTheme.colorScheme.surfaceVariant),
+                        ) {
+                            if (bannerUrl != null) {
+                                AsyncImage(
+                                    model = bannerUrl,
+                                    contentDescription = request.title,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.fillMaxSize(),
+                                )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(
+                                        Brush.verticalGradient(
+                                            colorStops = arrayOf(
+                                                0.0f to Color.Transparent,
+                                                0.45f to Color.Black.copy(alpha = 0.25f),
+                                                1.0f to Color.Black.copy(alpha = 0.88f),
+                                            ),
+                                        ),
+                                    ),
+                            )
+                            Column(
+                                verticalArrangement = Arrangement.spacedBy(3.dp),
+                                modifier = Modifier
+                                    .align(Alignment.BottomStart)
+                                    .padding(14.dp),
+                            ) {
+                                if (request.mediaType == "tv") {
+                                    Text(
+                                        text = "Season ${request.season} • Episode ${request.episode}",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = Color.White.copy(alpha = 0.82f),
+                                    )
+                                }
+                                Text(
+                                    text = request.title,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = Color.White,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
+
+                        // Info badges: Release Year, Runtime, Rating
+                        val releaseYear = request.releaseDate?.takeIf { it.length >= 4 }?.take(4)
+                        val runtimeText = request.runtime?.takeIf { it > 0 }?.let { mins ->
+                            val hours = mins / 60
+                            val rem = mins % 60
+                            if (hours > 0) "${hours}h ${rem}m" else "${rem}m"
+                        }
+                        val hasRating = request.voteAverage > 0.0
+                        if (releaseYear != null || runtimeText != null || hasRating) {
+                            val badgeShape = RoundedCornerShape(10.dp)
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                if (releaseYear != null) {
+                                    Text(
+                                        text = releaseYear,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier
+                                            .lightweightLiquidGlass(
+                                                shape = badgeShape,
                                                 fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
                                             )
-                                        },
+                                            .padding(horizontal = 10.dp, vertical = 6.dp),
                                     )
-                                    .clickable {
-                                        providerError = null
-                                        onAnimeLanguageChange(language)
+                                }
+                                if (runtimeText != null) {
+                                    Text(
+                                        text = runtimeText,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        modifier = Modifier
+                                            .lightweightLiquidGlass(
+                                                shape = badgeShape,
+                                                fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                            )
+                                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                                    )
+                                }
+                                if (hasRating) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                        modifier = Modifier
+                                            .lightweightLiquidGlass(
+                                                shape = badgeShape,
+                                                fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                            )
+                                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Star,
+                                            contentDescription = null,
+                                            tint = Color(0xFFFFD60A),
+                                            modifier = Modifier.size(14.dp),
+                                        )
+                                        Text(
+                                            text = String.format(Locale.US, "%.1f", request.voteAverage),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                        )
                                     }
-                                    .padding(horizontal = 14.dp, vertical = 7.dp),
-                            )
+                                }
+                            }
                         }
-                    }
-                }
 
-                LazyColumn(
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    contentPadding = PaddingValues(vertical = 4.dp),
-                    modifier = Modifier.weight(1f),
-                ) {
-                    if (request.isAnime) {
-                        items(availableAnimeServers, key = { it.id }) { srv ->
-                            ServerMenuRow(
-                                label = srv.label,
-                                selected = activeAnimeServer?.id == srv.id,
-                                onClick = {
-                                    providerError = null
-                                    onSelectAnimeServer(srv)
-                                    showServerMenu = false
-                                },
+                        // OVERVIEW section
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(
+                                text = "OVERVIEW",
+                                style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.sp),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                        }
-                    } else {
-                        items(availableServers, key = { it.name }) { srv ->
-                            ServerMenuRow(
-                                label = srv.label,
-                                selected = activeServer?.name == srv.name,
-                                onClick = {
-                                    providerError = null
-                                    onSelectServer(srv)
-                                    showServerMenu = false
-                                },
+                            Text(
+                                text = request.overview.ifBlank { "No overview available." },
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.88f),
                             )
                         }
                     }

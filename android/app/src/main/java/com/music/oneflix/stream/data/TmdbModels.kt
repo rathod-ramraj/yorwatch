@@ -420,6 +420,10 @@ data class ContinueWatchingEntry(
     val isAnime: Boolean = false,
     val aniListId: Int? = null,
     val animeLanguage: String? = null,
+    val overview: String = "",
+    val releaseDate: String? = null,
+    val runtime: Int? = null,
+    val voteAverage: Double = 0.0,
 )
 
 @Serializable

@@ -378,6 +378,9 @@ fun OneFlixGlassApp(
             isAnime = isAnime,
             aniListId = item.aniListId,
             animeLanguage = if (isAnime) animeLanguage else null,
+            overview = item.overview,
+            releaseDate = item.displayDate,
+            voteAverage = item.voteAverage,
         )
         WatchStore.recordContinueWatching(entry)
         viewModel.playFromContinueWatching(entry)

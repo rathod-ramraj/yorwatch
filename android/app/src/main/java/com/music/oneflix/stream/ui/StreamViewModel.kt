@@ -130,6 +130,10 @@ data class StreamPlayerRequest(
     val posterPath: String?,
     val backdropPath: String?,
     val imdbId: String?,
+    val overview: String = "",
+    val releaseDate: String? = null,
+    val runtime: Int? = null,
+    val voteAverage: Double = 0.0,
     val season: Int = 1,
     val episode: Int = 1,
     val server: StreamingServer? = null,
@@ -868,6 +872,11 @@ class StreamViewModel : ViewModel() {
         val animeLanguage = animeServer?.supportedLanguages?.firstOrNull { it == "sub" }
             ?: animeServer?.supportedLanguages?.firstOrNull()
             ?: "sub"
+        val episodeRuntime = if (detail.mediaType == "tv") {
+            episodes.firstOrNull { it.episodeNumber == episode }?.runtime?.takeIf { it > 0 } ?: detail.runtime
+        } else {
+            detail.runtime
+        }
         WatchStore.recordContinueWatching(
             ContinueWatchingEntry(
                 id = detail.mediaId,
@@ -883,6 +892,10 @@ class StreamViewModel : ViewModel() {
                 isAnime = isAnime,
                 aniListId = detail.aniListId,
                 animeLanguage = if (isAnime) animeLanguage else null,
+                overview = detail.overview,
+                releaseDate = detail.releaseDate,
+                runtime = episodeRuntime,
+                voteAverage = detail.voteAverage,
             ),
         )
         _playerRequest.value = StreamPlayerRequest(
@@ -892,6 +905,10 @@ class StreamViewModel : ViewModel() {
             posterPath = detail.posterPath,
             backdropPath = detail.backdropPath,
             imdbId = detail.imdbId,
+            overview = detail.overview,
+            releaseDate = detail.releaseDate,
+            runtime = episodeRuntime,
+            voteAverage = detail.voteAverage,
             season = season,
             episode = episode,
             server = chosenServer,
@@ -934,6 +951,10 @@ class StreamViewModel : ViewModel() {
             posterPath = entry.posterPath,
             backdropPath = entry.backdropPath,
             imdbId = null,
+            overview = entry.overview,
+            releaseDate = entry.releaseDate,
+            runtime = entry.runtime,
+            voteAverage = entry.voteAverage,
             season = entry.season ?: 1,
             episode = entry.episode ?: 1,
             server = server,
@@ -947,35 +968,80 @@ class StreamViewModel : ViewModel() {
                 else -> null
             },
         )
-        if (entry.isAnime) {
+        val needsMetadata = entry.overview.isBlank() ||
+            entry.releaseDate.isNullOrBlank() ||
+            entry.runtime == null ||
+            entry.voteAverage <= 0.0
+        if (entry.isAnime || needsMetadata) {
             viewModelScope.launch {
-                val resolvedAniListId = entry.aniListId ?: AniListClient.resolveAnimeId(
-                    title = entry.title,
-                    year = null,
-                    isTv = entry.mediaType == "tv",
-                )
-                val (episodes, totalSeasons, offsets) = if (entry.mediaType == "tv") {
+                var overview = entry.overview
+                var releaseDate = entry.releaseDate
+                var runtime = entry.runtime
+                var voteAverage = entry.voteAverage
+                var backdropPath = entry.backdropPath
+                var posterPath = entry.posterPath
+                var episodes: List<EpisodeItem> = emptyList()
+                var totalSeasons = 1
+                var offsets: Map<Int, Int> = emptyMap()
+                var movieTitleAlt: String? = null
+                var tvNameAlt: String? = null
+
+                if (entry.mediaType == "tv") {
                     runCatching {
                         val details = TmdbClient.getTvDetails(entry.id)
-                        val eps = TmdbClient.getTvSeasonDetails(entry.id, entry.season ?: 1).episodes
-                        Triple(
-                            eps,
-                            details.seasons.count { it.seasonNumber > 0 }.coerceAtLeast(1),
-                            buildAnimeEpisodeOffsets(details.seasons),
-                        )
-                    }.getOrDefault(Triple(emptyList(), 1, emptyMap()))
-                } else {
-                    Triple(emptyList(), 1, emptyMap())
+                        tvNameAlt = details.originalName
+                        if (overview.isBlank()) overview = details.overview
+                        if (releaseDate.isNullOrBlank()) releaseDate = details.firstAirDate
+                        if (voteAverage <= 0.0) voteAverage = details.voteAverage
+                        if (backdropPath.isNullOrBlank()) backdropPath = details.backdropPath
+                        if (posterPath.isNullOrBlank()) posterPath = details.posterPath
+                        if (runtime == null) runtime = details.episodeRunTime.firstOrNull()
+                        totalSeasons = details.seasons.count { it.seasonNumber > 0 }.coerceAtLeast(1)
+                        offsets = buildAnimeEpisodeOffsets(details.seasons)
+                        if (entry.isAnime) {
+                            episodes = TmdbClient.getTvSeasonDetails(entry.id, entry.season ?: 1).episodes
+                        }
+                    }
+                } else if (needsMetadata || entry.isAnime) {
+                    runCatching {
+                        val details = TmdbClient.getMovieDetails(entry.id)
+                        movieTitleAlt = details.originalTitle
+                        if (overview.isBlank()) overview = details.overview
+                        if (releaseDate.isNullOrBlank()) releaseDate = details.releaseDate
+                        if (voteAverage <= 0.0) voteAverage = details.voteAverage
+                        if (backdropPath.isNullOrBlank()) backdropPath = details.backdropPath
+                        if (posterPath.isNullOrBlank()) posterPath = details.posterPath
+                        if (runtime == null) runtime = details.runtime
+                    }
                 }
+
+                val resolvedAniListId = if (entry.isAnime) {
+                    entry.aniListId ?: AniListClient.resolveAnimeId(
+                        title = entry.title,
+                        year = releaseDate?.take(4)?.toIntOrNull(),
+                        isTv = entry.mediaType == "tv",
+                        alternateTitle = tvNameAlt ?: movieTitleAlt,
+                    )
+                } else {
+                    null
+                }
+
                 val current = _playerRequest.value
-                if (current?.mediaId == entry.id && current.isAnime) {
+                if (current?.mediaId == entry.id && current.mediaType == entry.mediaType && !current.isTrailerOnly) {
                     _playerRequest.value = current.copy(
-                        aniListId = resolvedAniListId,
-                        episodes = episodes,
-                        totalSeasons = totalSeasons,
-                        animeEpisodeOffsets = offsets,
+                        posterPath = posterPath,
+                        backdropPath = backdropPath,
+                        overview = overview,
+                        releaseDate = releaseDate,
+                        runtime = runtime,
+                        voteAverage = voteAverage,
+                        aniListId = resolvedAniListId ?: current.aniListId,
+                        episodes = if (episodes.isNotEmpty()) episodes else current.episodes,
+                        totalSeasons = if (entry.mediaType == "tv") totalSeasons else current.totalSeasons,
+                        animeEpisodeOffsets = if (offsets.isNotEmpty()) offsets else current.animeEpisodeOffsets,
                         animeProviderError = when {
-                            resolvedAniListId == null -> "Could not match this title to AniList."
+                            !current.isAnime -> null
+                            (resolvedAniListId ?: current.aniListId) == null -> "Could not match this title to AniList."
                             animeServer == null -> "No active anime provider is enabled."
                             else -> null
                         },
