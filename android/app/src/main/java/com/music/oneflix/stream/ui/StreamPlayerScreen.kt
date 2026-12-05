@@ -55,8 +55,6 @@ import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.FullscreenExit
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material.icons.rounded.VolumeOff
 import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Icon
@@ -94,7 +92,6 @@ import com.music.ONEFLIX.stream.data.StreamingServer
 import com.music.ONEFLIX.stream.data.WatchStore
 import com.music.ONEFLIX.ui.components.MessageState
 import com.music.ONEFLIX.ui.components.lightweightLiquidGlass
-import com.music.ONEFLIX.ui.components.liquidGlassRim
 import java.util.Locale
 
 private val AD_BLOCK_HOST_FRAGMENTS = listOf(
@@ -164,7 +161,6 @@ fun StreamPlayerScreen(
     val window = activity?.window
     val servers by WatchStore.servers.collectAsStateWithLifecycle()
     val configuredAnimeServers by WatchStore.animeServers.collectAsStateWithLifecycle()
-    val autoHideMode by WatchStore.playerAutoHideMode.collectAsStateWithLifecycle()
     val defaultOrientation by WatchStore.playerDefaultOrientation.collectAsStateWithLifecycle()
     val swipeGesturesEnabled by WatchStore.playerSwipeGestures.collectAsStateWithLifecycle()
     val audioManager = remember(context) { context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager }
@@ -225,9 +221,7 @@ fun StreamPlayerScreen(
     var isLandscape by remember(defaultOrientation) {
         mutableStateOf(defaultOrientation == PlayerOrientationMode.LANDSCAPE)
     }
-    var showOverlay by remember { mutableStateOf(true) }
     var showServerMenu by remember { mutableStateOf(false) }
-    var interactionTick by remember { mutableIntStateOf(0) }
     var customFullscreenView by remember { mutableStateOf<View?>(null) }
     var gestureHudLabel by remember { mutableStateOf<String?>(null) }
     var gestureHudPercent by remember { mutableIntStateOf(0) }
@@ -243,13 +237,6 @@ fun StreamPlayerScreen(
         if (defaultOrientation == PlayerOrientationMode.LANDSCAPE) {
             isLandscape = true
             activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-        }
-    }
-
-    LaunchedEffect(showOverlay, showServerMenu, interactionTick, autoHideMode) {
-        if (showOverlay && !showServerMenu && autoHideMode.timeoutMs > 0L) {
-            delay(autoHideMode.timeoutMs)
-            showOverlay = false
         }
     }
 
@@ -288,7 +275,7 @@ fun StreamPlayerScreen(
         }
     }
 
-    LaunchedEffect(window, view, isLandscape, customFullscreenView, showOverlay) {
+    LaunchedEffect(window, view, isLandscape, customFullscreenView) {
         val controller = window?.let { WindowCompat.getInsetsController(it, view) }
         controller?.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         controller?.hide(WindowInsetsCompat.Type.systemBars())
@@ -618,205 +605,96 @@ fun StreamPlayerScreen(
             }
         }
 
-        // Top floating glass controls
-        AnimatedVisibility(
-            visible = showOverlay,
-            enter = fadeIn(),
-            exit = fadeOut(),
+        // Fixed plain back arrow (top-left) and floating glass Server + Fullscreen pill (top-right)
+        IconButton(
+            onClick = onClose,
             modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth(),
+                .align(Alignment.TopStart)
+                .displayCutoutPadding()
+                .statusBarsPadding()
+                .padding(start = 10.dp, top = 8.dp)
+                .size(40.dp),
         ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Color.Black.copy(alpha = 0.55f))
-                    .displayCutoutPadding()
-                    .statusBarsPadding()
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
-            ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = "Back",
+                tint = Color.White,
+            )
+        }
+
+        val hasServerMenu = !request.isTrailerOnly &&
+            (if (request.isAnime) availableAnimeServers.isNotEmpty() else availableServers.isNotEmpty())
+        val topPillShape = RoundedCornerShape(percent = 50)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .displayCutoutPadding()
+                .statusBarsPadding()
+                .padding(end = 14.dp, top = 8.dp)
+                .lightweightLiquidGlass(
+                    shape = topPillShape,
+                    fallbackColor = Color(0xFF121216).copy(alpha = 0.72f),
+                )
+                .padding(horizontal = 6.dp, vertical = 4.dp),
+        ) {
+            if (hasServerMenu) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    IconButton(
-                        onClick = onClose,
-                        modifier = Modifier
-                            .size(40.dp)
-                            .lightweightLiquidGlass(CircleShape, Color.White.copy(alpha = 0.14f)),
-                    ) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back",
-                            tint = Color.White,
-                        )
-                    }
-
-                    Spacer(Modifier.weight(1f))
-
-                    if (!request.isTrailerOnly && request.mediaType == "tv") {
-                        val maxEp = request.episodes.maxOfOrNull { it.episodeNumber } ?: 99
-                        val previousEpisode = when {
-                            request.episode > 1 -> request.season to request.episode - 1
-                            request.isAnime && request.season > 1 -> {
-                                val previousSeason = request.season - 1
-                                val offset = request.animeEpisodeOffsets[request.season] ?: 0
-                                val previousOffset = request.animeEpisodeOffsets[previousSeason]
-                                previousOffset?.let { previousSeason to (offset - it) }
-                            }
-                            else -> null
-                        }
-                        val nextEpisode = when {
-                            request.episode < maxEp -> request.season to request.episode + 1
-                            request.isAnime && request.animeEpisodeOffsets.containsKey(request.season + 1) -> (request.season + 1) to 1
-                            else -> null
-                        }
-                        if (previousEpisode != null) {
-                            IconButton(
-                                onClick = {
-                                    interactionTick++
-                                    onEpisodeChange(previousEpisode.first, previousEpisode.second)
-                                },
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .lightweightLiquidGlass(CircleShape, Color.White.copy(alpha = 0.14f)),
-                            ) {
-                                Icon(Icons.Rounded.SkipPrevious, contentDescription = "Previous Episode", tint = Color.White)
-                            }
-                        }
-                        if (nextEpisode != null) {
-                            IconButton(
-                                onClick = {
-                                    interactionTick++
-                                    onEpisodeChange(nextEpisode.first, nextEpisode.second)
-                                },
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .lightweightLiquidGlass(CircleShape, Color.White.copy(alpha = 0.14f)),
-                            ) {
-                                Icon(Icons.Rounded.SkipNext, contentDescription = "Next Episode", tint = Color.White)
-                            }
-                        }
-                    }
-
-                    if (!request.isTrailerOnly && (if (request.isAnime) availableAnimeServers.isNotEmpty() else availableServers.isNotEmpty())) {
-                        val serverBtnShape = RoundedCornerShape(12.dp)
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
-                            modifier = Modifier
-                                .clip(serverBtnShape)
-                                .lightweightLiquidGlass(serverBtnShape, Color.White.copy(alpha = 0.14f))
-                                .border(0.7.dp, Color.White.copy(alpha = 0.22f), serverBtnShape)
-                                .clickable {
-                                    interactionTick++
-                                    showServerMenu = !showServerMenu
-                                }
-                                .padding(horizontal = 10.dp, vertical = 8.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Dns,
-                                contentDescription = "Servers",
-                                tint = Color.White,
-                                modifier = Modifier.size(16.dp),
-                            )
-                            Text(
-                                text = if (request.isAnime) activeAnimeServer?.label ?: "Server" else activeServer?.label ?: "Server",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = Color.White,
-                                maxLines = 1,
-                            )
-                            Icon(
-                                imageVector = Icons.Rounded.KeyboardArrowDown,
-                                contentDescription = null,
-                                tint = Color.White.copy(alpha = 0.75f),
-                                modifier = Modifier.size(16.dp),
-                            )
-                        }
-                    }
-
-                    IconButton(
-                        onClick = {
-                            interactionTick++
-                            isLandscape = !isLandscape
-                            activity?.requestedOrientation = if (isLandscape) {
-                                ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-                            } else {
-                                ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-                            }
-                        },
-                        modifier = Modifier
-                            .size(40.dp)
-                            .lightweightLiquidGlass(CircleShape, Color.White.copy(alpha = 0.14f)),
-                    ) {
-                        Icon(
-                            imageVector = if (isLandscape) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
-                            contentDescription = "Rotate",
-                            tint = Color.White,
-                        )
-                    }
-                }
-
-                if (request.isAnime && activeAnimeServer != null && activeAnimeServer.supportedLanguages.size > 1) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        activeAnimeServer.supportedLanguages.forEach { language ->
-                            val selected = request.animeLanguage == language
-                            val shape = RoundedCornerShape(50)
-                            Text(
-                                text = language.uppercase(Locale.US),
-                                color = Color.White,
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                modifier = Modifier
-                                    .clip(shape)
-                                    .background(if (selected) Color.White.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.08f), shape)
-                                    .clickable {
-                                        interactionTick++
-                                        onAnimeLanguageChange(language)
-                                    }
-                                    .padding(horizontal = 12.dp, vertical = 6.dp),
-                            )
-                        }
-                    }
-                }
-
-                // Compact handle to tuck top bar away early
-                Box(
-                    contentAlignment = Alignment.Center,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
                     modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null,
-                        ) { showOverlay = false }
-                        .pointerInput(Unit) {
-                            var drag = 0f
-                            detectVerticalDragGestures(
-                                onDragStart = { drag = 0f },
-                                onVerticalDrag = { _, delta -> drag += delta },
-                                onDragEnd = { if (drag < -16f) showOverlay = false },
-                            )
-                        }
-                        .padding(horizontal = 24.dp, vertical = 2.dp),
+                        .clip(topPillShape)
+                        .clickable { showServerMenu = !showServerMenu }
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .width(38.dp)
-                            .height(4.dp)
-                            .clip(CircleShape)
-                            .background(Color.White.copy(alpha = 0.45f)),
+                    Icon(
+                        imageVector = Icons.Rounded.Dns,
+                        contentDescription = "Servers",
+                        tint = Color.White,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Text(
+                        text = if (request.isAnime) activeAnimeServer?.label ?: "Server" else activeServer?.label ?: "Server",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White,
+                        maxLines = 1,
+                    )
+                    Icon(
+                        imageVector = Icons.Rounded.KeyboardArrowDown,
+                        contentDescription = null,
+                        tint = Color.White.copy(alpha = 0.75f),
+                        modifier = Modifier.size(16.dp),
                     )
                 }
+            }
+
+            IconButton(
+                onClick = {
+                    isLandscape = !isLandscape
+                    activity?.requestedOrientation = if (isLandscape) {
+                        ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+                    } else {
+                        ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                    }
+                },
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(topPillShape),
+            ) {
+                Icon(
+                    imageVector = if (isLandscape) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
+                    contentDescription = "Rotate",
+                    tint = Color.White,
+                    modifier = Modifier.size(20.dp),
+                )
             }
         }
 
         // All-servers glass selector popup
         AnimatedVisibility(
-            visible = showServerMenu && !request.isTrailerOnly &&
-                (if (request.isAnime) availableAnimeServers.isNotEmpty() else availableServers.isNotEmpty()),
+            visible = showServerMenu && hasServerMenu,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier.fillMaxSize(),
@@ -854,6 +732,31 @@ fun StreamPlayerScreen(
                         color = Color.White.copy(alpha = 0.6f),
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
                     )
+                    if (request.isAnime && activeAnimeServer != null && activeAnimeServer.supportedLanguages.size > 1) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
+                        ) {
+                            activeAnimeServer.supportedLanguages.forEach { language ->
+                                val selected = request.animeLanguage == language
+                                val shape = RoundedCornerShape(50)
+                                Text(
+                                    text = language.uppercase(Locale.US),
+                                    color = Color.White,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                    modifier = Modifier
+                                        .clip(shape)
+                                        .background(
+                                            if (selected) Color.White.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.08f),
+                                            shape,
+                                        )
+                                        .clickable { onAnimeLanguageChange(language) }
+                                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                                )
+                            }
+                        }
+                    }
                     LazyColumn(
                         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -866,7 +769,6 @@ fun StreamPlayerScreen(
                                     onClick = {
                                         onSelectAnimeServer(srv)
                                         showServerMenu = false
-                                        showOverlay = false
                                     },
                                 )
                             }
@@ -878,58 +780,12 @@ fun StreamPlayerScreen(
                                     onClick = {
                                         onSelectServer(srv)
                                         showServerMenu = false
-                                        showOverlay = false
                                     },
                                 )
                             }
                         }
                     }
                 }
-            }
-        }
-
-        // Subtle top-center pull/tap handle when controls are hidden
-        AnimatedVisibility(
-            visible = !showOverlay && !showServerMenu,
-            enter = fadeIn(),
-            exit = fadeOut(),
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .displayCutoutPadding(),
-        ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                    ) {
-                        interactionTick++
-                        showOverlay = true
-                    }
-                    .pointerInput(Unit) {
-                        var drag = 0f
-                        detectVerticalDragGestures(
-                            onDragStart = { drag = 0f },
-                            onVerticalDrag = { _, delta -> drag += delta },
-                            onDragEnd = {
-                                if (drag > 16f) {
-                                    interactionTick++
-                                    showOverlay = true
-                                }
-                            },
-                        )
-                    }
-                    .padding(horizontal = 24.dp, vertical = 10.dp),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .width(42.dp)
-                        .height(5.dp)
-                        .clip(CircleShape)
-                        .background(Color.Black.copy(alpha = 0.45f), CircleShape)
-                        .border(0.6.dp, Color.White.copy(alpha = 0.55f), CircleShape),
-                )
             }
         }
     }
