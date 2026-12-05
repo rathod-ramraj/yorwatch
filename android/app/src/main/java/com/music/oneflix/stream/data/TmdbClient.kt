@@ -32,14 +32,14 @@ object TmdbClient {
         }
     }
 
-    fun imageUrl(path: String?, size: String = "w500"): String? {
+    fun imageUrl(path: String?, @Suppress("UNUSED_PARAMETER") size: String = "original"): String? {
         if (path.isNullOrBlank()) return null
         if (path.startsWith("http://") || path.startsWith("https://")) return path
         val clean = if (path.startsWith("/")) path else "/$path"
-        return "https://image.tmdb.org/t/p/$size$clean"
+        return "https://image.tmdb.org/t/p/original$clean"
     }
 
-    fun backdropUrl(path: String?, size: String = "w780"): String? = imageUrl(path, size)
+    fun backdropUrl(path: String?, size: String = "original"): String? = imageUrl(path, size)
 
     fun preferredLogoPath(images: ImagesWrapper?): String? {
         val logos = images?.logos.orEmpty()

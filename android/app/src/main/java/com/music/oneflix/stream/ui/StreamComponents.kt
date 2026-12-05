@@ -140,7 +140,7 @@ fun GlassHeroCarousel(
             modifier = Modifier.fillMaxSize(),
         ) { page ->
             val current = display[page]
-            val backdropUrl = TmdbClient.backdropUrl(current.backdropPath ?: current.posterPath, "w1280")
+            val backdropUrl = TmdbClient.backdropUrl(current.backdropPath ?: current.posterPath)
             val logoUrl = remember(current.logoPath) {
                 current.logoPath?.takeIf { it.isNotBlank() }?.let { TmdbClient.imageUrl(it, "w500") }
             }

@@ -22,6 +22,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -32,12 +34,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.displayCutoutPadding
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -51,12 +53,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.BrightnessHigh
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Dns
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.FullscreenExit
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.ChevronLeft
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.VolumeOff
 import androidx.compose.material.icons.rounded.VolumeUp
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -80,6 +81,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -92,6 +94,7 @@ import com.music.ONEFLIX.stream.data.StreamingServer
 import com.music.ONEFLIX.stream.data.WatchStore
 import com.music.ONEFLIX.ui.components.MessageState
 import com.music.ONEFLIX.ui.components.lightweightLiquidGlass
+import com.music.ONEFLIX.ui.components.liquidGlassRim
 import java.util.Locale
 
 private val AD_BLOCK_HOST_FRAGMENTS = listOf(
@@ -114,7 +117,7 @@ private val AD_BLOCK_HOST_FRAGMENTS = listOf(
 
 @Composable
 private fun ServerMenuRow(label: String, selected: Boolean, onClick: () -> Unit) {
-    val rowShape = RoundedCornerShape(12.dp)
+    val rowShape = RoundedCornerShape(14.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -123,23 +126,31 @@ private fun ServerMenuRow(label: String, selected: Boolean, onClick: () -> Unit)
             .clip(rowShape)
             .then(
                 if (selected) {
-                    Modifier.background(Color.White.copy(alpha = 0.18f), rowShape)
-                        .border(0.8.dp, Color.White.copy(alpha = 0.7f), rowShape)
+                    Modifier.background(MaterialTheme.colorScheme.primary, rowShape)
+                        .liquidGlassRim(rowShape)
                 } else {
-                    Modifier.background(Color.White.copy(alpha = 0.05f), rowShape)
+                    Modifier.lightweightLiquidGlass(
+                        shape = rowShape,
+                        fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                    )
                 },
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            color = Color.White,
+            color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
         )
         if (selected) {
-            Icon(Icons.Rounded.Check, contentDescription = "Selected", tint = Color.White, modifier = Modifier.size(18.dp))
+            Icon(
+                imageVector = Icons.Rounded.Check,
+                contentDescription = "Selected",
+                tint = MaterialTheme.colorScheme.onPrimary,
+                modifier = Modifier.size(18.dp),
+            )
         }
     }
 }
@@ -176,7 +187,10 @@ fun StreamPlayerScreen(
     val activeAnimeServer = request.animeServer?.takeIf { it in availableAnimeServers }
         ?: availableAnimeServers.firstOrNull()
     val currentIsAnime by rememberUpdatedState(request.isAnime)
+    val currentIsTrailer by rememberUpdatedState(request.isTrailerOnly)
     val currentAnimeServer by rememberUpdatedState(activeAnimeServer)
+    val activeProviderLabel = if (request.isAnime) activeAnimeServer?.label else activeServer?.label
+    val currentServerLabel by rememberUpdatedState(activeProviderLabel)
     val currentFailureCallback by rememberUpdatedState(onAnimeProviderFailure)
 
     val trailerOrigin = remember(context) { "https://${context.packageName.lowercase(Locale.US)}" }
@@ -209,12 +223,16 @@ fun StreamPlayerScreen(
     }
     val currentStreamUrl by rememberUpdatedState(streamUrl)
     val currentAllowedHost by rememberUpdatedState(Uri.parse(streamUrl.orEmpty()).host.orEmpty())
-    var animeFrameLoading by remember(streamUrl) { mutableStateOf(request.isAnime && !streamUrl.isNullOrBlank()) }
+    var providerLoading by remember(streamUrl) { mutableStateOf(!request.isTrailerOnly && !streamUrl.isNullOrBlank()) }
+    var providerError by remember(streamUrl) { mutableStateOf<String?>(null) }
+    val hasServerMenu = !request.isTrailerOnly &&
+        (if (request.isAnime) availableAnimeServers.isNotEmpty() else availableServers.isNotEmpty())
+    val activeError = request.animeProviderError ?: providerError
 
-    LaunchedEffect(streamUrl, animeFrameLoading) {
-        if (animeFrameLoading) {
+    LaunchedEffect(streamUrl, providerLoading) {
+        if (providerLoading) {
             delay(5_000L)
-            animeFrameLoading = false
+            providerLoading = false
         }
     }
 
@@ -321,15 +339,19 @@ fun StreamPlayerScreen(
                         }
                         webViewClient = object : WebViewClient() {
                             private fun signalFailure() {
-                                animeFrameLoading = false
+                                providerLoading = false
                                 if (currentIsAnime) {
                                     currentAnimeServer?.let { server -> currentFailureCallback(server.id) }
+                                } else if (!currentIsTrailer) {
+                                    providerError = "Failed to load ${currentServerLabel ?: "server"}. Try another server."
                                 }
                             }
 
                             override fun onPageFinished(view: WebView?, url: String?) {
+                                if (!currentIsTrailer) {
+                                    providerLoading = false
+                                }
                                 if (currentIsAnime) {
-                                    animeFrameLoading = false
                                     view?.evaluateJavascript("window.__oneflixMarkLoaded && window.__oneflixMarkLoaded()", null)
                                 }
                             }
@@ -339,7 +361,7 @@ fun StreamPlayerScreen(
                                 req: WebResourceRequest?,
                                 error: WebResourceError?,
                             ) {
-                                if (currentIsAnime && req != null &&
+                                if (!currentIsTrailer && req != null &&
                                     (req.isForMainFrame || req.url.toString() == currentStreamUrl)
                                 ) signalFailure()
                             }
@@ -349,7 +371,7 @@ fun StreamPlayerScreen(
                                 req: WebResourceRequest?,
                                 response: WebResourceResponse?,
                             ) {
-                                if (currentIsAnime && req != null &&
+                                if (!currentIsTrailer && req != null &&
                                     (req.isForMainFrame || req.url.toString() == currentStreamUrl) &&
                                     (response?.statusCode ?: 200) >= 400
                                 ) {
@@ -374,18 +396,20 @@ fun StreamPlayerScreen(
                         }
                         webChromeClient = object : WebChromeClient() {
                             override fun onProgressChanged(view: WebView?, newProgress: Int) {
-                                if (currentIsAnime && newProgress >= 80) {
-                                    animeFrameLoading = false
-                                    view?.evaluateJavascript("window.__oneflixMarkLoaded && window.__oneflixMarkLoaded()", null)
+                                if (!currentIsTrailer && newProgress >= 80) {
+                                    providerLoading = false
+                                    if (currentIsAnime) {
+                                        view?.evaluateJavascript("window.__oneflixMarkLoaded && window.__oneflixMarkLoaded()", null)
+                                    }
                                 }
                             }
 
                             override fun onReceivedTitle(view: WebView?, title: String?) {
                                 if (currentIsAnime) {
                                     when {
-                                        title == "ONEFLIX_FRAME_LOADED" -> animeFrameLoading = false
+                                        title == "ONEFLIX_FRAME_LOADED" -> providerLoading = false
                                         title?.startsWith("ONEFLIX_PROVIDER_ERROR:") == true -> {
-                                            animeFrameLoading = false
+                                            providerLoading = false
                                             currentFailureCallback(title.substringAfter(':'))
                                         }
                                     }
@@ -393,7 +417,7 @@ fun StreamPlayerScreen(
                             }
 
                             override fun onShowCustomView(view: View?, callback: CustomViewCallback?) {
-                                animeFrameLoading = false
+                                providerLoading = false
                                 customFullscreenView = view
                             }
 
@@ -465,27 +489,59 @@ fun StreamPlayerScreen(
                 modifier = Modifier.fillMaxSize(),
             )
 
-            if (request.isAnime && animeFrameLoading && request.animeProviderError == null && streamUrl != null) {
-                Text(
-                    text = "Loading anime provider…",
-                    color = Color.White,
-                    style = MaterialTheme.typography.bodyMedium,
+            if (!request.isTrailerOnly && providerLoading && activeError == null) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .background(Color.Black.copy(alpha = 0.72f), RoundedCornerShape(12.dp))
+                        .background(Color.Black.copy(alpha = 0.76f), RoundedCornerShape(14.dp))
+                        .border(0.6.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(14.dp))
                         .padding(horizontal = 16.dp, vertical = 10.dp),
-                )
+                ) {
+                    CircularProgressIndicator(
+                        color = MaterialTheme.colorScheme.primary,
+                        strokeWidth = 2.dp,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Text(
+                        text = "Loading ${activeProviderLabel ?: "server"}…",
+                        color = Color.White,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
             }
-            if (request.isAnime && request.animeProviderError != null && streamUrl != null) {
-                Text(
-                    text = request.animeProviderError,
-                    color = Color.White,
-                    style = MaterialTheme.typography.bodyMedium,
+            if (activeError != null) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .background(Color.Black.copy(alpha = 0.82f), RoundedCornerShape(12.dp))
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                )
+                        .padding(horizontal = 24.dp)
+                        .background(Color.Black.copy(alpha = 0.84f), RoundedCornerShape(14.dp))
+                        .border(0.7.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(14.dp))
+                        .padding(horizontal = 18.dp, vertical = 12.dp),
+                ) {
+                    Text(
+                        text = activeError,
+                        color = Color.White,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    if (hasServerMenu) {
+                        val actionShape = RoundedCornerShape(percent = 50)
+                        Text(
+                            text = "Switch Server",
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier
+                                .clip(actionShape)
+                                .background(MaterialTheme.colorScheme.primary, actionShape)
+                                .clickable { showServerMenu = true }
+                                .padding(horizontal = 14.dp, vertical = 7.dp),
+                        )
+                    }
+                }
             }
 
             customFullscreenView?.let { fsView ->
@@ -605,7 +661,7 @@ fun StreamPlayerScreen(
             }
         }
 
-        // Fixed plain back arrow (top-left) and floating glass Server + Fullscreen pill (top-right)
+        // Fixed plain back arrow (top-left)
         IconButton(
             onClick = onClose,
             modifier = Modifier
@@ -622,167 +678,212 @@ fun StreamPlayerScreen(
             )
         }
 
-        val hasServerMenu = !request.isTrailerOnly &&
-            (if (request.isAnime) availableAnimeServers.isNotEmpty() else availableServers.isNotEmpty())
-        val topPillShape = RoundedCornerShape(percent = 50)
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(2.dp),
+        // Slim vertical server tab anchored to the right edge
+        AnimatedVisibility(
+            visible = hasServerMenu && !showServerMenu,
+            enter = fadeIn(),
+            exit = fadeOut(),
             modifier = Modifier
-                .align(Alignment.TopEnd)
-                .displayCutoutPadding()
-                .statusBarsPadding()
-                .padding(end = 14.dp, top = 8.dp)
-                .lightweightLiquidGlass(
-                    shape = topPillShape,
-                    fallbackColor = Color(0xFF121216).copy(alpha = 0.72f),
-                )
-                .padding(horizontal = 6.dp, vertical = 4.dp),
+                .align(Alignment.CenterEnd)
+                .navigationBarsPadding()
+                .displayCutoutPadding(),
         ) {
-            if (hasServerMenu) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    modifier = Modifier
-                        .clip(topPillShape)
-                        .clickable { showServerMenu = !showServerMenu }
-                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Dns,
-                        contentDescription = "Servers",
-                        tint = Color.White,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Text(
-                        text = if (request.isAnime) activeAnimeServer?.label ?: "Server" else activeServer?.label ?: "Server",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color.White,
-                        maxLines = 1,
-                    )
-                    Icon(
-                        imageVector = Icons.Rounded.KeyboardArrowDown,
-                        contentDescription = null,
-                        tint = Color.White.copy(alpha = 0.75f),
-                        modifier = Modifier.size(16.dp),
-                    )
-                }
-            }
-
-            IconButton(
-                onClick = {
-                    isLandscape = !isLandscape
-                    activity?.requestedOrientation = if (isLandscape) {
-                        ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-                    } else {
-                        ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
-                    }
-                },
+            val tabShape = RoundedCornerShape(topStart = 14.dp, bottomStart = 14.dp)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
-                    .size(34.dp)
-                    .clip(topPillShape),
+                    .lightweightLiquidGlass(
+                        shape = tabShape,
+                        fallbackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.88f),
+                    )
+                    .clickable { showServerMenu = true },
             ) {
-                Icon(
-                    imageVector = if (isLandscape) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
-                    contentDescription = "Rotate",
-                    tint = Color.White,
-                    modifier = Modifier.size(20.dp),
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.padding(start = 8.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(22.dp)
+                            .lightweightLiquidGlass(
+                                shape = CircleShape,
+                                fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                            ),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.ChevronLeft,
+                            contentDescription = "Open Servers",
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(16.dp),
+                        )
+                    }
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(1.5.dp),
+                    ) {
+                        "SERVERS".forEach { ch ->
+                            Text(
+                                text = ch.toString(),
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = 10.sp,
+                                    lineHeight = 11.sp,
+                                ),
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                }
+                Box(
+                    modifier = Modifier
+                        .width(3.dp)
+                        .height(34.dp)
+                        .clip(RoundedCornerShape(topStart = 3.dp, bottomStart = 3.dp))
+                        .background(MaterialTheme.colorScheme.primary),
                 )
             }
         }
 
-        // All-servers glass selector popup
+        // Backdrop scrim + slide-in Servers sidebar
         AnimatedVisibility(
             visible = showServerMenu && hasServerMenu,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier.fillMaxSize(),
         ) {
-            val menuShape = RoundedCornerShape(18.dp)
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.55f))
+                    .background(Color.Black.copy(alpha = 0.56f))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
-                    ) { showServerMenu = false }
+                    ) { showServerMenu = false },
+            )
+        }
+
+        AnimatedVisibility(
+            visible = showServerMenu && hasServerMenu,
+            enter = slideInHorizontally(initialOffsetX = { it }) + fadeIn(),
+            exit = slideOutHorizontally(targetOffsetX = { it }) + fadeOut(),
+            modifier = Modifier.align(Alignment.CenterEnd),
+        ) {
+            val drawerShape = RoundedCornerShape(topStart = 20.dp, bottomStart = 20.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .fillMaxWidth(0.78f)
+                    .widthIn(min = 240.dp, max = 300.dp)
+                    .clip(drawerShape)
+                    .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.96f), drawerShape)
+                    .liquidGlassRim(drawerShape)
+                    .border(0.8.dp, MaterialTheme.colorScheme.outline, drawerShape)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = {},
+                    )
+                    .displayCutoutPadding()
                     .statusBarsPadding()
-                    .padding(top = 64.dp, end = 16.dp, start = 16.dp, bottom = 24.dp),
-                contentAlignment = Alignment.TopEnd,
+                    .navigationBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
             ) {
-                Column(
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     modifier = Modifier
-                        .widthIn(min = 210.dp, max = 280.dp)
-                        .heightIn(max = 360.dp)
-                        .clip(menuShape)
-                        .background(Color(0xFF121216).copy(alpha = 0.94f), menuShape)
-                        .border(0.8.dp, Color.White.copy(alpha = 0.18f), menuShape)
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null,
-                            onClick = {},
-                        )
-                        .padding(vertical = 8.dp),
+                        .fillMaxWidth()
+                        .padding(bottom = 12.dp),
                 ) {
                     Text(
-                        text = "Select Server",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = Color.White.copy(alpha = 0.6f),
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp),
+                        text = "Servers",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
                     )
-                    if (request.isAnime && activeAnimeServer != null && activeAnimeServer.supportedLanguages.size > 1) {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
-                        ) {
-                            activeAnimeServer.supportedLanguages.forEach { language ->
-                                val selected = request.animeLanguage == language
-                                val shape = RoundedCornerShape(50)
-                                Text(
-                                    text = language.uppercase(Locale.US),
-                                    color = Color.White,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                    modifier = Modifier
-                                        .clip(shape)
-                                        .background(
-                                            if (selected) Color.White.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.08f),
-                                            shape,
-                                        )
-                                        .clickable { onAnimeLanguageChange(language) }
-                                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                                )
-                            }
+                    IconButton(
+                        onClick = { showServerMenu = false },
+                        modifier = Modifier
+                            .size(34.dp)
+                            .lightweightLiquidGlass(
+                                shape = CircleShape,
+                                fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                            ),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = "Close",
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                }
+
+                if (request.isAnime && activeAnimeServer != null && activeAnimeServer.supportedLanguages.size > 1) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.padding(bottom = 12.dp),
+                    ) {
+                        activeAnimeServer.supportedLanguages.forEach { language ->
+                            val selected = request.animeLanguage == language
+                            val shape = CircleShape
+                            Text(
+                                text = language.uppercase(Locale.US),
+                                color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                modifier = Modifier
+                                    .clip(shape)
+                                    .then(
+                                        if (selected) {
+                                            Modifier.background(MaterialTheme.colorScheme.primary, shape)
+                                                .liquidGlassRim(shape)
+                                        } else {
+                                            Modifier.lightweightLiquidGlass(
+                                                shape = shape,
+                                                fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                            )
+                                        },
+                                    )
+                                    .clickable {
+                                        providerError = null
+                                        onAnimeLanguageChange(language)
+                                    }
+                                    .padding(horizontal = 14.dp, vertical = 7.dp),
+                            )
                         }
                     }
-                    LazyColumn(
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        if (request.isAnime) {
-                            items(availableAnimeServers, key = { it.id }) { srv ->
-                                ServerMenuRow(
-                                    label = srv.label,
-                                    selected = activeAnimeServer?.id == srv.id,
-                                    onClick = {
-                                        onSelectAnimeServer(srv)
-                                        showServerMenu = false
-                                    },
-                                )
-                            }
-                        } else {
-                            items(availableServers, key = { it.name }) { srv ->
-                                ServerMenuRow(
-                                    label = srv.label,
-                                    selected = activeServer?.name == srv.name,
-                                    onClick = {
-                                        onSelectServer(srv)
-                                        showServerMenu = false
-                                    },
-                                )
-                            }
+                }
+
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    contentPadding = PaddingValues(vertical = 4.dp),
+                    modifier = Modifier.weight(1f),
+                ) {
+                    if (request.isAnime) {
+                        items(availableAnimeServers, key = { it.id }) { srv ->
+                            ServerMenuRow(
+                                label = srv.label,
+                                selected = activeAnimeServer?.id == srv.id,
+                                onClick = {
+                                    providerError = null
+                                    onSelectAnimeServer(srv)
+                                    showServerMenu = false
+                                },
+                            )
+                        }
+                    } else {
+                        items(availableServers, key = { it.name }) { srv ->
+                            ServerMenuRow(
+                                label = srv.label,
+                                selected = activeServer?.name == srv.name,
+                                onClick = {
+                                    providerError = null
+                                    onSelectServer(srv)
+                                    showServerMenu = false
+                                },
+                            )
                         }
                     }
                 }

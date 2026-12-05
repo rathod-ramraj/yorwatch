@@ -23,8 +23,6 @@ class WsrvImageProxy : Interceptor {
     }
 
     companion object {
-        private const val QUALITY = 90
-
         fun proxyUrl(sourceUrl: String): String? {
             val uri = runCatching { URI(sourceUrl) }.getOrNull() ?: return null
             val scheme = uri.scheme?.lowercase() ?: return null
@@ -33,7 +31,7 @@ class WsrvImageProxy : Interceptor {
             if (hasSensitiveQuery(uri.rawQuery.orEmpty())) return null
 
             val encodedUrl = URLEncoder.encode(sourceUrl, StandardCharsets.UTF_8.name())
-            return "https://wsrv.nl/?url=$encodedUrl&output=webp&q=$QUALITY"
+            return "https://wsrv.nl/?url=$encodedUrl"
         }
 
         private fun isWsrvHost(host: String): Boolean = host == "wsrv.nl" || host.endsWith(".wsrv.nl")
