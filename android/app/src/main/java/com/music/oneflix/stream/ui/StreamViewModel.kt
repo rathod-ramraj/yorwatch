@@ -922,7 +922,6 @@ class StreamViewModel : ViewModel() {
             animeProviderError = when {
                 !isAnime -> null
                 detail.aniListId == null -> "Could not match this title to AniList."
-                animeServer == null -> "No active anime provider is enabled."
                 else -> null
             },
         )
@@ -962,11 +961,7 @@ class StreamViewModel : ViewModel() {
             aniListId = entry.aniListId,
             animeLanguage = animeLanguage,
             animeServer = animeServer,
-            animeProviderError = when {
-                !entry.isAnime -> null
-                animeServer == null -> "No active anime provider is enabled."
-                else -> null
-            },
+            animeProviderError = null,
         )
         val needsMetadata = entry.overview.isBlank() ||
             entry.releaseDate.isNullOrBlank() ||
@@ -1042,7 +1037,6 @@ class StreamViewModel : ViewModel() {
                         animeProviderError = when {
                             !current.isAnime -> null
                             (resolvedAniListId ?: current.aniListId) == null -> "Could not match this title to AniList."
-                            animeServer == null -> "No active anime provider is enabled."
                             else -> null
                         },
                     )
@@ -1178,17 +1172,22 @@ class StreamViewModel : ViewModel() {
     fun failoverAnimeServer(failedId: String) {
         val req = _playerRequest.value?.takeIf { it.isAnime } ?: return
         val failed = req.failedAnimeServerIds + failedId
-        val next = WatchStore.availableAnimeServers().firstOrNull {
-            it.id !in failed && req.animeLanguage in it.supportedLanguages
-        }
+        val enabled = WatchStore.availableAnimeServers()
+        val next = enabled.firstOrNull { it.id !in failed && req.animeLanguage in it.supportedLanguages }
+            ?: enabled.firstOrNull { it.id !in failed }
         _playerRequest.value = if (next == null) {
             req.copy(
                 failedAnimeServerIds = failed,
-                animeProviderError = "This provider failed to load. No other active anime provider is available.",
+                animeProviderError = "This provider failed to load. Please switch servers.",
             )
         } else {
+            val nextLanguage = req.animeLanguage.takeIf { it in next.supportedLanguages }
+                ?: next.supportedLanguages.firstOrNull { it == "sub" }
+                ?: next.supportedLanguages.firstOrNull()
+                ?: req.animeLanguage
             req.copy(
                 animeServer = next,
+                animeLanguage = nextLanguage,
                 failedAnimeServerIds = failed,
                 animeProviderError = null,
             )

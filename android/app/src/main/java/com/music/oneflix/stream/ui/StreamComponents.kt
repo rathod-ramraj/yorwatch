@@ -239,37 +239,40 @@ fun GlassHeroCarousel(
                         )
                     }
 
+                    val isUnreleased = current.isUnreleased()
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         modifier = Modifier.padding(top = 4.dp),
                     ) {
                         val pillShape = RoundedCornerShape(percent = 50)
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
-                            modifier = Modifier
-                                .clip(pillShape)
-                                .background(Color.White, pillShape)
-                                .liquidGlassRim(pillShape)
-                                .clickable {
-                                    haptics.play(Haptic.Select)
-                                    onPlayClick(current)
-                                }
-                                .padding(horizontal = 20.dp, vertical = 10.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.PlayArrow,
-                                contentDescription = null,
-                                tint = Color.Black,
-                                modifier = Modifier.size(18.dp),
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Text(
-                                text = "Play",
-                                style = MaterialTheme.typography.titleMedium,
-                                color = Color.Black,
-                            )
+                        if (!isUnreleased) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
+                                modifier = Modifier
+                                    .clip(pillShape)
+                                    .background(Color.White, pillShape)
+                                    .liquidGlassRim(pillShape)
+                                    .clickable {
+                                        haptics.play(Haptic.Select)
+                                        onPlayClick(current)
+                                    }
+                                    .padding(horizontal = 20.dp, vertical = 10.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.PlayArrow,
+                                    contentDescription = null,
+                                    tint = Color.Black,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                                Spacer(Modifier.width(6.dp))
+                                Text(
+                                    text = "Play",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = Color.Black,
+                                )
+                            }
                         }
 
                         Row(
@@ -541,36 +544,39 @@ fun HomeFeaturedCarousel(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    val isUnreleased = current.isUnreleased()
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(48.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(Color.White)
-                                .clickable {
-                                    haptics.play(Haptic.Select)
-                                    onPlayClick(current)
-                                },
-                            horizontalArrangement = Arrangement.Center,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.PlayArrow,
-                                contentDescription = null,
-                                tint = Color.Black,
-                                modifier = Modifier.size(22.dp),
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Text(
-                                text = "Play",
-                                style = MaterialTheme.typography.titleMedium,
-                                color = Color.Black,
-                                fontWeight = FontWeight.Bold,
-                            )
+                        if (!isUnreleased) {
+                            Row(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(48.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(Color.White)
+                                    .clickable {
+                                        haptics.play(Haptic.Select)
+                                        onPlayClick(current)
+                                    },
+                                horizontalArrangement = Arrangement.Center,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.PlayArrow,
+                                    contentDescription = null,
+                                    tint = Color.Black,
+                                    modifier = Modifier.size(22.dp),
+                                )
+                                Spacer(Modifier.width(6.dp))
+                                Text(
+                                    text = "Play",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = Color.Black,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
                         }
                         Row(
                             modifier = Modifier

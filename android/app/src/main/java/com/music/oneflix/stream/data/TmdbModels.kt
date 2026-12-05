@@ -8,6 +8,7 @@ import java.util.Locale
 
 private val TMDB_DATE_PARSER: DateTimeFormatter = DateTimeFormatter.ISO_LOCAL_DATE
 private val DISPLAY_RELEASE_DATE_FORMATTER: DateTimeFormatter = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US)
+private val UNRELEASED_STATUSES = setOf("Planned", "In Production", "Post Production", "Rumored")
 
 /**
  * Formats [releaseDate] (expected `yyyy-MM-dd`) as `"MMM d, yyyy"` only when it is strictly
@@ -21,6 +22,21 @@ fun formatUpcomingReleaseDate(
     val parsed = runCatching { LocalDate.parse(raw, TMDB_DATE_PARSER) }.getOrNull() ?: return null
     if (!parsed.isAfter(today)) return null
     return parsed.format(DISPLAY_RELEASE_DATE_FORMATTER)
+}
+
+/**
+ * Returns `true` when [releaseDate] is strictly in the future or when no parsed release date
+ * exists yet and [status] explicitly indicates an unreleased title.
+ */
+fun isMediaUnreleased(
+    releaseDate: String?,
+    status: String? = null,
+    today: LocalDate = LocalDate.now(),
+): Boolean {
+    if (formatUpcomingReleaseDate(releaseDate, today) != null) return true
+    val parsed = releaseDate?.trim()?.takeIf { it.isNotEmpty() }
+        ?.let { runCatching { LocalDate.parse(it, TMDB_DATE_PARSER) }.getOrNull() }
+    return parsed == null && !status.isNullOrBlank() && status in UNRELEASED_STATUSES
 }
 
 /**
@@ -79,6 +95,9 @@ data class MediaItem(
 
     fun upcomingReleaseDateText(today: LocalDate = LocalDate.now()): String? =
         formatUpcomingReleaseDate(displayDate, today)
+
+    fun isUnreleased(today: LocalDate = LocalDate.now()): Boolean =
+        isMediaUnreleased(displayDate, status, today)
 
     val isDetectedAnime: Boolean
         get() = isAnimeEntry(isAnime, genreIds, originalLanguage)

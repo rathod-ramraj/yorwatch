@@ -78,6 +78,7 @@ import com.music.ONEFLIX.stream.data.TmdbClient
 import com.music.ONEFLIX.stream.data.WatchProviderCountry
 import com.music.ONEFLIX.stream.data.WatchStore
 import com.music.ONEFLIX.stream.data.formatUpcomingReleaseDate
+import com.music.ONEFLIX.stream.data.isMediaUnreleased
 import com.music.ONEFLIX.ui.components.MessageState
 import com.music.ONEFLIX.ui.components.PAGE_GUTTER
 import com.music.ONEFLIX.ui.components.PillSegmentedControl
@@ -375,6 +376,7 @@ fun StreamDetailScreen(
                 }
                 is UiState.Success -> {
                     val data = state.data
+                    val isUnreleased = isMediaUnreleased(data.releaseDate, data.status)
                     val inWatchlist = watchlist.any { it.id == data.mediaId && it.mediaType == data.mediaType }
                     val inFavorites = favorites.any { it.id == data.mediaId && it.mediaType == data.mediaType }
                     val listEntry = MyListEntry(
@@ -415,42 +417,44 @@ fun StreamDetailScreen(
                                     CircularRatingRing(rating = data.voteAverage, size = 46.dp)
                                 }
                                 val pillShape = RoundedCornerShape(percent = 50)
-                                // Play / Resume
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.Center,
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .clip(pillShape)
-                                        .background(MaterialTheme.colorScheme.primary, pillShape)
-                                        .liquidGlassRim(pillShape)
-                                        .clickable {
-                                            haptics.play(Haptic.Select)
-                                            onPlay(data, entry.selectedSeason, selectedEpisode, if (data.isAnime) null else activeServer, entry.episodes)
-                                        }
-                                        .padding(vertical = 12.dp),
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.PlayArrow,
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onPrimary,
-                                        modifier = Modifier.size(20.dp),
-                                    )
-                                    Spacer(Modifier.width(4.dp))
-                                    Text(
-                                        text = if (savedCw != null) {
-                                            if (data.mediaType == "tv" && savedCw.season != null && savedCw.episode != null) {
-                                                "Resume S${savedCw.season}E${savedCw.episode}"
-                                            } else {
-                                                "Resume"
+                                if (!isUnreleased) {
+                                    // Play / Resume
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .clip(pillShape)
+                                            .background(MaterialTheme.colorScheme.primary, pillShape)
+                                            .liquidGlassRim(pillShape)
+                                            .clickable {
+                                                haptics.play(Haptic.Select)
+                                                onPlay(data, entry.selectedSeason, selectedEpisode, if (data.isAnime) null else activeServer, entry.episodes)
                                             }
-                                        } else {
-                                            "Play"
-                                        },
-                                        style = MaterialTheme.typography.titleMedium,
-                                        color = MaterialTheme.colorScheme.onPrimary,
-                                        maxLines = 1,
-                                    )
+                                            .padding(vertical = 12.dp),
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.PlayArrow,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onPrimary,
+                                            modifier = Modifier.size(20.dp),
+                                        )
+                                        Spacer(Modifier.width(4.dp))
+                                        Text(
+                                            text = if (savedCw != null) {
+                                                if (data.mediaType == "tv" && savedCw.season != null && savedCw.episode != null) {
+                                                    "Resume S${savedCw.season}E${savedCw.episode}"
+                                                } else {
+                                                    "Resume"
+                                                }
+                                            } else {
+                                                "Play"
+                                            },
+                                            style = MaterialTheme.typography.titleMedium,
+                                            color = MaterialTheme.colorScheme.onPrimary,
+                                            maxLines = 1,
+                                        )
+                                    }
                                 }
 
                                 // Trailer
@@ -458,6 +462,7 @@ fun StreamDetailScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.Center,
                                     modifier = Modifier
+                                        .then(if (isUnreleased) Modifier.weight(1f) else Modifier)
                                         .lightweightLiquidGlass(
                                             shape = pillShape,
                                             fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -699,10 +704,12 @@ fun StreamDetailScreen(
                             }
                         } else {
                             items(entry.episodes, key = { "ep_${entry.selectedSeason}_${it.episodeNumber}" }) { ep ->
+                                val epUnreleased = isUnreleased || isMediaUnreleased(ep.airDate)
                                 EpisodeGlassRow(
                                     episode = ep,
                                     fallbackBackdrop = data.backdropPath,
                                     selected = selectedEpisode == ep.episodeNumber,
+                                    playable = !epUnreleased,
                                     onClick = {
                                         selectedEpisode = ep.episodeNumber
                                         onPlay(data, entry.selectedSeason, ep.episodeNumber, if (data.isAnime) null else activeServer, entry.episodes)
@@ -875,6 +882,7 @@ private fun EpisodeGlassRow(
     episode: EpisodeItem,
     fallbackBackdrop: String?,
     selected: Boolean,
+    playable: Boolean = true,
     onClick: () -> Unit,
 ) {
     val shape = RoundedCornerShape(14.dp)
@@ -892,7 +900,7 @@ private fun EpisodeGlassRow(
             .then(
                 if (selected) Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary, shape) else Modifier,
             )
-            .clickable(onClick = onClick)
+            .then(if (playable) Modifier.clickable(onClick = onClick) else Modifier)
             .padding(10.dp),
     ) {
         Box(
@@ -923,20 +931,22 @@ private fun EpisodeGlassRow(
                     fontWeight = FontWeight.Bold,
                 )
             }
-            Box(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(30.dp)
-                    .clip(CircleShape)
-                    .background(Color.Black.copy(alpha = 0.55f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.PlayArrow,
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(18.dp),
-                )
+            if (playable) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .size(30.dp)
+                        .clip(CircleShape)
+                        .background(Color.Black.copy(alpha = 0.55f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.PlayArrow,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp),
+                    )
+                }
             }
         }
         Column(

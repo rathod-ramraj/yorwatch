@@ -2,8 +2,11 @@ package com.music.ONEFLIX
 
 import com.music.ONEFLIX.stream.data.MediaItem
 import com.music.ONEFLIX.stream.data.formatUpcomingReleaseDate
+import com.music.ONEFLIX.stream.data.isMediaUnreleased
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 
@@ -32,5 +35,18 @@ class UpcomingReleaseDateTest {
 
         val releasedMovie = MediaItem(id = 3, title = "Released", releaseDate = "2024-05-01")
         assertNull(releasedMovie.upcomingReleaseDateText(today))
+    }
+
+    @Test
+    fun `detects unreleased status for future dates and unscheduled production statuses`() {
+        assertTrue(isMediaUnreleased("2026-12-25", "Released", today))
+        assertTrue(isMediaUnreleased(null, "In Production", today))
+        assertTrue(isMediaUnreleased("", "Planned", today))
+        assertFalse(isMediaUnreleased("2026-12-05", "Released", today))
+        assertFalse(isMediaUnreleased("2020-01-01", "Returning Series", today))
+        assertFalse(isMediaUnreleased(null, null, today))
+
+        assertTrue(MediaItem(id = 4, name = "Future Anime", firstAirDate = "2027-04-01", isAnime = true).isUnreleased(today))
+        assertFalse(MediaItem(id = 5, title = "Old Movie", releaseDate = "2024-01-01").isUnreleased(today))
     }
 }

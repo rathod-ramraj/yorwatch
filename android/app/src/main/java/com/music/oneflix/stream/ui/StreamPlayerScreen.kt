@@ -206,6 +206,11 @@ fun StreamPlayerScreen(
     }
     val activeAnimeServer = request.animeServer?.takeIf { it in availableAnimeServers }
         ?: availableAnimeServers.firstOrNull()
+    val effectiveAnimeLanguage = activeAnimeServer?.let { srv ->
+        request.animeLanguage.takeIf { it in srv.supportedLanguages }
+            ?: srv.supportedLanguages.firstOrNull { it == "sub" }
+            ?: srv.supportedLanguages.firstOrNull()
+    } ?: request.animeLanguage
     val currentIsAnime by rememberUpdatedState(request.isAnime)
     val currentIsTrailer by rememberUpdatedState(request.isTrailerOnly)
     val currentAnimeServer by rememberUpdatedState(activeAnimeServer)
@@ -225,7 +230,7 @@ fun StreamPlayerScreen(
         request.season,
         request.episode,
         request.imdbId,
-        request.animeLanguage,
+        effectiveAnimeLanguage,
         request.animeEpisodeOffsets,
         activeServer,
         activeAnimeServer,
@@ -241,7 +246,7 @@ fun StreamPlayerScreen(
                 server = activeAnimeServer,
                 aniListId = request.aniListId,
                 episode = absoluteEpisode,
-                language = request.animeLanguage,
+                language = effectiveAnimeLanguage,
             )
         } else {
             activeServer?.let { srv ->
@@ -340,16 +345,39 @@ fun StreamPlayerScreen(
             .background(Color.Black),
     ) {
         if (streamUrl.isNullOrBlank()) {
-            MessageState(
-                message = when {
-                    request.isTrailerOnly -> "No trailer available for this title."
-                    request.isAnime -> request.animeProviderError ?: "No active anime provider is enabled."
-                    else -> "No active streaming server available."
-                },
-                actionLabel = "Close",
-                onAction = onClose,
-                modifier = Modifier.align(Alignment.Center),
-            )
+            if (request.isAnime && request.aniListId == null && request.animeProviderError == null && availableAnimeServers.isNotEmpty()) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .background(Color.Black.copy(alpha = 0.76f), RoundedCornerShape(14.dp))
+                        .border(0.6.dp, Color.White.copy(alpha = 0.16f), RoundedCornerShape(14.dp))
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                ) {
+                    CircularProgressIndicator(
+                        color = MaterialTheme.colorScheme.primary,
+                        strokeWidth = 2.dp,
+                        modifier = Modifier.size(16.dp),
+                    )
+                    Text(
+                        text = "Loading ${activeProviderLabel ?: "anime"}…",
+                        color = Color.White,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            } else {
+                MessageState(
+                    message = when {
+                        request.isTrailerOnly -> "No trailer available for this title."
+                        request.isAnime -> request.animeProviderError ?: "Unable to load this anime right now."
+                        else -> "No active streaming server available."
+                    },
+                    actionLabel = "Close",
+                    onAction = onClose,
+                    modifier = Modifier.align(Alignment.Center),
+                )
+            }
         } else {
             AndroidView(
                 factory = { ctx ->
@@ -703,7 +731,7 @@ fun StreamPlayerScreen(
                 .align(Alignment.TopStart)
                 .displayCutoutPadding()
                 .statusBarsPadding()
-                .padding(start = 10.dp, top = 8.dp)
+                .padding(start = 10.dp, top = 48.dp)
                 .size(40.dp),
         ) {
             Icon(
