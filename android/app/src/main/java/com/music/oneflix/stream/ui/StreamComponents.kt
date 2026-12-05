@@ -1,6 +1,7 @@
 package com.music.ONEFLIX.stream.ui
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -15,12 +16,14 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -51,11 +54,15 @@ import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -65,6 +72,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import com.music.ONEFLIX.data.settings.AppSettings
 import com.music.ONEFLIX.stream.data.CategoryCardData
 import com.music.ONEFLIX.stream.data.ContinueWatchingEntry
 import com.music.ONEFLIX.stream.data.Genre
@@ -83,6 +91,12 @@ import com.music.ONEFLIX.ui.components.thumbnailBorder
 import com.music.ONEFLIX.ui.haptics.Haptic
 import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import com.music.ONEFLIX.ui.theme.rememberArtworkPalette
+import dev.chrisbanes.haze.ExperimentalHazeApi
+import dev.chrisbanes.haze.HazeInputScale
+import dev.chrisbanes.haze.HazeProgressive
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeEffect
+import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -336,6 +350,7 @@ fun GlassHeroCarousel(
     }
 }
 
+@OptIn(ExperimentalHazeApi::class)
 @Composable
 fun HomeFeaturedCarousel(
     items: List<MediaItem>,
@@ -343,8 +358,10 @@ fun HomeFeaturedCarousel(
     onInfoClick: (MediaItem) -> Unit,
     modifier: Modifier = Modifier,
     fullScreenHeight: Dp = 760.dp,
+    homePosterOverlay: Boolean = false,
 ) {
     if (items.isEmpty()) return
+    val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val slideCount by WatchStore.heroSlideCount.collectAsStateWithLifecycle()
     val display = remember(items, slideCount) { items.take(slideCount.coerceIn(1, 8)) }
     val centeredZeroPage = remember(display.size) {
@@ -464,6 +481,7 @@ fun HomeFeaturedCarousel(
                 current.logoPath?.takeIf { it.isNotBlank() }?.let { TmdbClient.imageUrl(it, "w500") }
             }
             var logoLoadFailed by remember(logoUrl) { mutableStateOf(false) }
+            val posterHazeState = remember(backdropUrl, homePosterOverlay) { HazeState() }
 
             Box(
                 modifier = Modifier
@@ -478,31 +496,81 @@ fun HomeFeaturedCarousel(
                     model = backdropUrl,
                     contentDescription = current.displayTitle,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .then(if (homePosterOverlay && !reduceDynamicBlur) Modifier.hazeSource(posterHazeState) else Modifier),
                 )
+                if (homePosterOverlay && !reduceDynamicBlur) {
+                    // Progressive blur behind bottom content, seamlessly faded in so there is no edge
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .fillMaxHeight(0.56f)
+                            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                            .drawWithContent {
+                                drawContent()
+                                drawRect(
+                                    Brush.verticalGradient(
+                                        0.0f to Color.Transparent,
+                                        0.32f to Color.Black,
+                                    ),
+                                    blendMode = BlendMode.DstIn,
+                                )
+                            }
+                            .hazeEffect(state = posterHazeState) {
+                                backgroundColor = Color.Transparent
+                                tints = emptyList()
+                                blurRadius = 22.dp
+                                noiseFactor = 0f
+                                inputScale = HazeInputScale.Fixed(0.33f)
+                                progressive = HazeProgressive.verticalGradient(
+                                    easing = EaseInOut,
+                                    startIntensity = 0f,
+                                    endIntensity = 1f,
+                                )
+                            },
+                    )
+                }
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(
-                            Brush.verticalGradient(
-                                colorStops = arrayOf(
-                                    0.0f to artworkPalette.background.copy(alpha = 0.18f),
-                                    0.34f to artworkPalette.background.copy(alpha = 0.08f),
-                                    0.62f to artworkPalette.background.copy(alpha = 0.46f),
-                                    0.78f to artworkPalette.wash.copy(alpha = 0.72f),
-                                    0.94f to fadeIntoPage.copy(alpha = 0.98f),
-                                    0.985f to lerp(fadeIntoPage, pageBackground, 0.55f),
-                                    1.0f to pageBackground,
-                                ),
-                            ),
+                            if (homePosterOverlay) {
+                                Brush.verticalGradient(
+                                    colorStops = arrayOf(
+                                        0.0f to Color.Transparent,
+                                        0.42f to Color.Transparent,
+                                        0.60f to artworkPalette.background.copy(alpha = 0.34f),
+                                        0.76f to fadeIntoPage.copy(alpha = 0.70f),
+                                        0.92f to lerp(Color.Black, artworkPalette.wash, 0.35f).copy(alpha = 0.90f),
+                                        1.0f to lerp(fadeIntoPage, pageBackground, 0.55f).copy(alpha = 0.98f),
+                                    ),
+                                )
+                            } else {
+                                Brush.verticalGradient(
+                                    colorStops = arrayOf(
+                                        0.0f to artworkPalette.background.copy(alpha = 0.18f),
+                                        0.34f to artworkPalette.background.copy(alpha = 0.08f),
+                                        0.62f to artworkPalette.background.copy(alpha = 0.46f),
+                                        0.78f to artworkPalette.wash.copy(alpha = 0.72f),
+                                        0.94f to fadeIntoPage.copy(alpha = 0.98f),
+                                        0.985f to lerp(fadeIntoPage, pageBackground, 0.55f),
+                                        1.0f to pageBackground,
+                                    ),
+                                )
+                            },
                         ),
                 )
                 Column(
                     modifier = Modifier
                         .align(Alignment.BottomStart)
                         .fillMaxWidth()
-                        .padding(horizontal = 18.dp, vertical = 18.dp),
-                    verticalArrangement = Arrangement.spacedBy(9.dp),
+                        .padding(
+                            horizontal = if (homePosterOverlay) 20.dp else 18.dp,
+                            vertical = if (homePosterOverlay) 20.dp else 18.dp,
+                        ),
+                    verticalArrangement = Arrangement.spacedBy(if (homePosterOverlay) 8.dp else 9.dp),
                 ) {
                     val upcomingReleaseDate = current.upcomingReleaseDateText()
                     if (upcomingReleaseDate != null) {
@@ -519,8 +587,8 @@ fun HomeFeaturedCarousel(
                             alignment = Alignment.CenterStart,
                             onError = { logoLoadFailed = true },
                             modifier = Modifier
-                                .fillMaxWidth(0.82f)
-                                .height(58.dp),
+                                .fillMaxWidth(if (homePosterOverlay) 0.76f else 0.82f)
+                                .height(if (homePosterOverlay) 54.dp else 58.dp),
                         )
                     } else {
                         Text(
@@ -547,7 +615,9 @@ fun HomeFeaturedCarousel(
                     val isUnreleased = current.isUnreleased()
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .then(if (homePosterOverlay) Modifier.widthIn(max = 440.dp).padding(top = 4.dp) else Modifier)
+                            .fillMaxWidth(),
                     ) {
                         if (!isUnreleased) {
                             Row(

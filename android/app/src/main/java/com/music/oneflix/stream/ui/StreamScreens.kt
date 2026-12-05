@@ -135,6 +135,7 @@ fun StreamHomeScreen(
                             onInfoClick = onItemClick,
                             modifier = Modifier.padding(top = contentPadding.calculateTopPadding()),
                             fullScreenHeight = viewportHeight,
+                            homePosterOverlay = true,
                         )
                     }
                     if (showContinueWatching && continueWatching.isNotEmpty()) {

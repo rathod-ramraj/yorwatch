@@ -7,6 +7,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -409,21 +410,15 @@ fun StreamDetailScreen(
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                             modifier = Modifier.padding(horizontal = PAGE_GUTTER, vertical = 10.dp),
                         ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                if (data.voteAverage > 0.0) {
-                                    CircularRatingRing(rating = data.voteAverage, size = 46.dp)
-                                }
+                            BoxWithConstraints {
                                 val pillShape = RoundedCornerShape(percent = 50)
-                                if (!isUnreleased) {
-                                    // Play / Resume
+                                val compactActions = !isUnreleased && maxWidth < 460.dp
+
+                                val playResumePill: @Composable (Modifier) -> Unit = { pillModifier ->
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.Center,
-                                        modifier = Modifier
-                                            .weight(1f)
+                                        modifier = pillModifier
                                             .clip(pillShape)
                                             .background(MaterialTheme.colorScheme.primary, pillShape)
                                             .liquidGlassRim(pillShape)
@@ -431,7 +426,7 @@ fun StreamDetailScreen(
                                                 haptics.play(Haptic.Select)
                                                 onPlay(data, entry.selectedSeason, selectedEpisode, if (data.isAnime) null else activeServer, entry.episodes)
                                             }
-                                            .padding(vertical = 12.dp),
+                                            .padding(horizontal = 14.dp, vertical = 12.dp),
                                     ) {
                                         Icon(
                                             imageVector = Icons.Rounded.PlayArrow,
@@ -453,82 +448,125 @@ fun StreamDetailScreen(
                                             style = MaterialTheme.typography.titleMedium,
                                             color = MaterialTheme.colorScheme.onPrimary,
                                             maxLines = 1,
+                                            softWrap = false,
+                                            overflow = TextOverflow.Ellipsis,
                                         )
                                     }
                                 }
 
-                                // Trailer
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.Center,
-                                    modifier = Modifier
-                                        .then(if (isUnreleased) Modifier.weight(1f) else Modifier)
-                                        .lightweightLiquidGlass(
-                                            shape = pillShape,
-                                            fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                val trailerPill: @Composable (Modifier) -> Unit = { pillModifier ->
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.Center,
+                                        modifier = pillModifier
+                                            .lightweightLiquidGlass(
+                                                shape = pillShape,
+                                                fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                            )
+                                            .clickable {
+                                                haptics.play(Haptic.Tap)
+                                                onPlayTrailer(data)
+                                            }
+                                            .padding(horizontal = 14.dp, vertical = 12.dp),
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Movie,
+                                            contentDescription = "Trailer",
+                                            tint = MaterialTheme.colorScheme.onSurface,
+                                            modifier = Modifier.size(18.dp),
                                         )
-                                        .clickable {
-                                            haptics.play(Haptic.Tap)
-                                            onPlayTrailer(data)
+                                        Spacer(Modifier.width(4.dp))
+                                        Text(
+                                            text = "Trailer",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                            maxLines = 1,
+                                            softWrap = false,
+                                        )
+                                    }
+                                }
+
+                                val watchlistButton: @Composable () -> Unit = {
+                                    Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier = Modifier
+                                            .size(44.dp)
+                                            .lightweightLiquidGlass(
+                                                shape = CircleShape,
+                                                fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                            )
+                                            .clickable {
+                                                haptics.play(Haptic.Select)
+                                                WatchStore.toggleWatchlist(listEntry)
+                                            },
+                                    ) {
+                                        Icon(
+                                            imageVector = if (inWatchlist) Icons.Rounded.Check else Icons.Rounded.Add,
+                                            contentDescription = "My List",
+                                            tint = if (inWatchlist) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                            modifier = Modifier.size(20.dp),
+                                        )
+                                    }
+                                }
+
+                                val favoriteButton: @Composable () -> Unit = {
+                                    Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier = Modifier
+                                            .size(44.dp)
+                                            .lightweightLiquidGlass(
+                                                shape = CircleShape,
+                                                fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
+                                            )
+                                            .clickable {
+                                                haptics.play(Haptic.Select)
+                                                WatchStore.toggleFavorite(listEntry)
+                                            },
+                                    ) {
+                                        Icon(
+                                            imageVector = if (inFavorites) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                                            contentDescription = "Favorite",
+                                            tint = if (inFavorites) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                                            modifier = Modifier.size(20.dp),
+                                        )
+                                    }
+                                }
+
+                                if (compactActions) {
+                                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                        ) {
+                                            if (data.voteAverage > 0.0) {
+                                                CircularRatingRing(rating = data.voteAverage, size = 46.dp)
+                                            }
+                                            playResumePill(Modifier.weight(1f))
                                         }
-                                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Movie,
-                                        contentDescription = "Trailer",
-                                        tint = MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.size(18.dp),
-                                    )
-                                    Spacer(Modifier.width(4.dp))
-                                    Text(
-                                        text = "Trailer",
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                    )
-                                }
-
-                                // Watchlist +
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier = Modifier
-                                        .size(44.dp)
-                                        .lightweightLiquidGlass(
-                                            shape = CircleShape,
-                                            fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        )
-                                        .clickable {
-                                            haptics.play(Haptic.Select)
-                                            WatchStore.toggleWatchlist(listEntry)
-                                        },
-                                ) {
-                                    Icon(
-                                        imageVector = if (inWatchlist) Icons.Rounded.Check else Icons.Rounded.Add,
-                                        contentDescription = "My List",
-                                        tint = if (inWatchlist) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.size(20.dp),
-                                    )
-                                }
-
-                                // Favorite
-                                Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier = Modifier
-                                        .size(44.dp)
-                                        .lightweightLiquidGlass(
-                                            shape = CircleShape,
-                                            fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
-                                        )
-                                        .clickable {
-                                            haptics.play(Haptic.Select)
-                                            WatchStore.toggleFavorite(listEntry)
-                                        },
-                                ) {
-                                    Icon(
-                                        imageVector = if (inFavorites) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                                        contentDescription = "Favorite",
-                                        tint = if (inFavorites) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                                        modifier = Modifier.size(20.dp),
-                                    )
+                                        Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                        ) {
+                                            trailerPill(Modifier.weight(1f))
+                                            watchlistButton()
+                                            favoriteButton()
+                                        }
+                                    }
+                                } else {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    ) {
+                                        if (data.voteAverage > 0.0) {
+                                            CircularRatingRing(rating = data.voteAverage, size = 46.dp)
+                                        }
+                                        if (!isUnreleased) {
+                                            playResumePill(Modifier.weight(1f))
+                                        }
+                                        trailerPill(if (isUnreleased) Modifier.weight(1f) else Modifier)
+                                        watchlistButton()
+                                        favoriteButton()
+                                    }
                                 }
                             }
 

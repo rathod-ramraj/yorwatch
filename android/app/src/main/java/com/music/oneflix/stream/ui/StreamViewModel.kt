@@ -134,6 +134,7 @@ data class StreamPlayerRequest(
     val releaseDate: String? = null,
     val runtime: Int? = null,
     val voteAverage: Double = 0.0,
+    val viewCount: Int? = null,
     val season: Int = 1,
     val episode: Int = 1,
     val server: StreamingServer? = null,
