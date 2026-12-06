@@ -69,6 +69,7 @@ async function HeroSection() {
   const trending = await getTrending('all', 'day');
   return (
     <HeroCarousel
+      adaptiveGradient
       items={trending.results.slice(0, 5).map((item) => ({
         ...item,
         title: 'title' in item ? item.title : undefined,

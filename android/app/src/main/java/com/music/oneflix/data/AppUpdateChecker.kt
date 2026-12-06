@@ -53,8 +53,9 @@ object AppUpdateChecker {
 
     private const val CACHE_SUBDIR = "updates"
 
-    private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/rathod-ramraj/yorwatch/releases/latest"
+    private const val REPO_API_BASE =
+        "https://api.github.com/repos/rathod-ramraj/yorwatch"
+    private const val LATEST_RELEASE_URL = "$REPO_API_BASE/releases/latest"
 
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -103,9 +104,11 @@ object AppUpdateChecker {
             val resolvedSha256 = asset?.let { selected ->
                 selected.sha256 ?: fetchChecksumFromRelease(release, selected.name)
             }
-            val notes = release["body"]?.jsonPrimitive?.contentOrNull
+            val rawNotes = release["body"]?.jsonPrimitive?.contentOrNull
             val latest = tag.removePrefix("v")
             if (isNewer(latest, BuildConfig.VERSION_NAME)) {
+                val commitTitle = extractCommitSha(release)?.let(::fetchCommitTitle)
+                val notes = formatReleaseNotes(rawNotes, commitTitle)
                 val info = UpdateInfo(
                     version = latest,
                     releaseUrl = url,
@@ -129,9 +132,11 @@ object AppUpdateChecker {
         }
     }
 
-    private fun fetchLatestReleaseJson(): String {
+    private fun fetchLatestReleaseJson(): String = fetchGitHubJson(LATEST_RELEASE_URL)
+
+    private fun fetchGitHubJson(url: String): String {
         val request = Request.Builder()
-            .url(LATEST_RELEASE_URL)
+            .url(url)
             .header("Accept", "application/vnd.github+json")
             .header("X-GitHub-Api-Version", "2022-11-28")
             .header("User-Agent", "ONEFLIX-Android/${BuildConfig.VERSION_NAME}")
@@ -140,6 +145,35 @@ object AppUpdateChecker {
             check(response.isSuccessful) { "GitHub release check failed (HTTP ${response.code})" }
             response.body?.string() ?: error("Empty response from GitHub")
         }
+    }
+
+    internal fun extractCommitSha(release: JsonObject): String? {
+        val shaRegex = Regex("^[0-9a-fA-F]{7,40}$")
+        val target = release["target_commitish"]?.jsonPrimitive?.contentOrNull?.trim()
+        if (target != null && shaRegex.matches(target)) return target
+        val body = release["body"]?.jsonPrimitive?.contentOrNull ?: return null
+        val bodyRegex = Regex("""\bcommit\s+`?([0-9a-fA-F]{7,40})`?""", RegexOption.IGNORE_CASE)
+        return bodyRegex.find(body)?.groupValues?.getOrNull(1)
+    }
+
+    private fun fetchCommitTitle(sha: String): String? = runCatching {
+        val body = fetchGitHubJson("$REPO_API_BASE/commits/$sha")
+        val commitObj = json.parseToJsonElement(body) as? JsonObject ?: return null
+        val message = (commitObj["commit"] as? JsonObject)
+            ?.get("message")
+            ?.jsonPrimitive
+            ?.contentOrNull
+            ?: return null
+        message.lineSequence().firstOrNull { it.isNotBlank() }?.trim()
+    }.getOrNull()
+
+    internal fun formatReleaseNotes(rawNotes: String?, commitTitle: String?): String? {
+        val title = commitTitle?.trim()?.takeIf { it.isNotEmpty() } ?: return rawNotes
+        val notes = rawNotes?.trim().orEmpty()
+        if (notes.isEmpty()) return "**$title**"
+        val normalizedNotes = notes.replace("**", "")
+        if (normalizedNotes.contains(title, ignoreCase = true)) return rawNotes
+        return "**$title**\n\n$notes"
     }
 
     private fun fetchChecksumFromRelease(release: JsonObject, assetName: String): String? {

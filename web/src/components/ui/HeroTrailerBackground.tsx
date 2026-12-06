@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
+import { AnimatePresence, motion } from 'framer-motion';
 import { IconVolume, IconVolumeOff } from '@tabler/icons-react';
 import { getBackdropUrl } from '@/lib/tmdb';
 import { site_name } from '../../../config.js';
@@ -27,6 +28,7 @@ interface HeroTrailerBackgroundProps {
   backdropPath: string | null;
   title: string;
   className?: string;
+  adaptiveGradient?: boolean;
   delayMs?: number;
   loopTrailer?: boolean;
   onTrailerStart?: () => void;
@@ -39,12 +41,14 @@ export function HeroTrailerBackground({
   backdropPath,
   title,
   className = '',
+  adaptiveGradient = false,
   delayMs = 2500,
   loopTrailer = true,
   onTrailerStart,
   onTrailerEnd,
 }: HeroTrailerBackgroundProps) {
   const [videoKey, setVideoKey] = useState<string | null>(null);
+  const [dominantColors, setDominantColors] = useState<string[]>([]);
   const [showTrailer, setShowTrailer] = useState(false);
   const [isMuted, setIsMuted] = useState<boolean>(getSessionMuteState);
   const [isInViewport, setIsInViewport] = useState(false);
@@ -270,6 +274,13 @@ export function HeroTrailerBackground({
   const iframeSrc = videoKey
     ? `https://www.youtube.com/embed/${videoKey}?autoplay=1&mute=${isMuted ? 1 : 0}&controls=0&${loopParams}&playsinline=1&enablejsapi=1&rel=0&iv_load_policy=3&modestbranding=1&disablekb=1&vq=hd1080&hd=1`
     : '';
+  const gradientColors = dominantColors.length > 0 ? dominantColors : [];
+
+  const handleBackdropLoad = useCallback((event: React.SyntheticEvent<HTMLImageElement>) => {
+    if (adaptiveGradient) {
+      setDominantColors(extractDominantColors(event.currentTarget));
+    }
+  }, [adaptiveGradient]);
 
   return (
     <div ref={containerRef} className={`absolute inset-0 overflow-hidden bg-black ${className}`}>
@@ -281,6 +292,7 @@ export function HeroTrailerBackground({
         priority
         className="object-cover object-top"
         sizes="100vw"
+        onLoad={handleBackdropLoad}
       />
 
       {/* Autoplay Muted/Unmuted Trailer Background Video */}
@@ -313,9 +325,89 @@ export function HeroTrailerBackground({
         </button>
       )}
 
-      {/* Multi-layer gradient overlays for depth and text legibility */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20 pointer-events-none z-10" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-transparent pointer-events-none z-10" />
+      {adaptiveGradient ? (
+        <AnimatePresence initial={false}>
+          {gradientColors.length > 0 && (
+            <motion.div
+              key={gradientColors.join('-')}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.65, ease: 'easeInOut' }}
+              className="absolute -inset-8 pointer-events-none z-10 blur-2xl"
+              style={{ backgroundImage: createAdaptiveGradient(gradientColors) }}
+            />
+          )}
+        </AnimatePresence>
+      ) : (
+        <>
+          {/* Existing gradient treatment for non-home hero surfaces. */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20 pointer-events-none z-10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-transparent pointer-events-none z-10" />
+        </>
+      )}
     </div>
   );
+}
+
+function extractDominantColors(image: HTMLImageElement): string[] {
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = 32;
+    canvas.height = 20;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) return [];
+
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    const colors = new Map<string, { red: number; green: number; blue: number; count: number; saturation: number }>();
+
+    for (let index = 0; index < pixels.length; index += 16) {
+      const red = pixels[index];
+      const green = pixels[index + 1];
+      const blue = pixels[index + 2];
+      const alpha = pixels[index + 3];
+      if (alpha < 160) continue;
+
+      const maximum = Math.max(red, green, blue);
+      const minimum = Math.min(red, green, blue);
+      const saturation = maximum === 0 ? 0 : (maximum - minimum) / maximum;
+      const bucketRed = Math.min(255, Math.round(red / 32) * 32);
+      const bucketGreen = Math.min(255, Math.round(green / 32) * 32);
+      const bucketBlue = Math.min(255, Math.round(blue / 32) * 32);
+      const key = `${bucketRed},${bucketGreen},${bucketBlue}`;
+      const current = colors.get(key);
+      if (current) {
+        current.count += 1;
+        current.saturation += saturation;
+      } else {
+        colors.set(key, { red: bucketRed, green: bucketGreen, blue: bucketBlue, count: 1, saturation });
+      }
+    }
+
+    return [...colors.values()]
+      .sort((first, second) => {
+        const firstScore = first.count * (0.8 + first.saturation / first.count);
+        const secondScore = second.count * (0.8 + second.saturation / second.count);
+        return secondScore - firstScore;
+      })
+      .slice(0, 3)
+      .map(({ red, green, blue }) => `#${[red, green, blue].map((channel) => channel.toString(16).padStart(2, '0')).join('')}`);
+  } catch {
+    return [];
+  }
+}
+
+function createAdaptiveGradient(colors: string[]): string {
+  const shade = (index: number, alpha: number) => {
+    const hex = colors[index % colors.length].replace('#', '');
+    const channels = [0, 2, 4].map((offset) => Math.round(parseInt(hex.slice(offset, offset + 2), 16) * 0.34));
+    return `rgba(${channels.join(',')},${alpha})`;
+  };
+
+  return [
+    `linear-gradient(90deg, ${shade(0, 0.70)} 0%, ${shade(1, 0.48)} 38%, ${shade(2, 0.18)} 66%, transparent 90%)`,
+    `linear-gradient(0deg, ${shade(1, 0.42)} 0%, transparent 72%)`,
+    `radial-gradient(ellipse at 24% 48%, ${shade(0, 0.38)} 0%, transparent 68%)`,
+  ].join(',');
 }

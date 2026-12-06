@@ -28,9 +28,10 @@ interface HeroItem {
 interface HeroCarouselProps {
   items: HeroItem[];
   autoPlayInterval?: number;
+  adaptiveGradient?: boolean;
 }
 
-export function HeroCarousel({ items, autoPlayInterval = 6000 }: HeroCarouselProps) {
+export function HeroCarousel({ items, autoPlayInterval = 6000, adaptiveGradient = false }: HeroCarouselProps) {
   const displayItems = items.slice(0, 5);
   const [currentIndex, setCurrentIndex] = useState(() =>
     displayItems.length > 0 ? Math.floor(Math.random() * displayItems.length) : 0
@@ -153,8 +154,11 @@ export function HeroCarousel({ items, autoPlayInterval = 6000 }: HeroCarouselPro
           <HeroTrailerBackground
             mediaId={currentItem.id}
             mediaType={mediaType}
-            backdropPath={currentItem.backdrop_path}
+            backdropPath={adaptiveGradient
+              ? currentItem.backdrop_path || currentItem.poster_path
+              : currentItem.backdrop_path}
             title={title}
+            adaptiveGradient={adaptiveGradient}
             loopTrailer={false}
             onTrailerStart={handleTrailerStart}
             onTrailerEnd={handleTrailerEnd}
