@@ -141,7 +141,7 @@ private val AD_BLOCK_HOST_FRAGMENTS = listOf(
 
 @Composable
 private fun ServerMenuRow(label: String, selected: Boolean, onClick: () -> Unit) {
-    val rowShape = RoundedCornerShape(14.dp)
+    val rowShape = RoundedCornerShape(10.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -160,11 +160,11 @@ private fun ServerMenuRow(label: String, selected: Boolean, onClick: () -> Unit)
                 },
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(horizontal = 12.dp, vertical = 9.dp),
     ) {
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
+            style = MaterialTheme.typography.labelMedium,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
         )
@@ -173,7 +173,7 @@ private fun ServerMenuRow(label: String, selected: Boolean, onClick: () -> Unit)
                 imageVector = Icons.Rounded.Check,
                 contentDescription = "Selected",
                 tint = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.size(18.dp),
+                modifier = Modifier.size(16.dp),
             )
         }
     }
@@ -216,6 +216,11 @@ fun StreamPlayerScreen(
             ?: srv.supportedLanguages.firstOrNull { it == "sub" }
             ?: srv.supportedLanguages.firstOrNull()
     } ?: request.animeLanguage
+    val availableAnimeLanguages = remember(availableAnimeServers) {
+        listOf("sub", "dub").filter { lang ->
+            availableAnimeServers.any { lang in it.supportedLanguages }
+        }
+    }
     val currentIsAnime by rememberUpdatedState(request.isAnime)
     val currentIsTrailer by rememberUpdatedState(request.isTrailerOnly)
     val currentAnimeServer by rememberUpdatedState(activeAnimeServer)
@@ -778,20 +783,20 @@ fun StreamPlayerScreen(
                     ) {
                         Box(
                             modifier = Modifier
-                                .width(3.dp)
-                                .height(34.dp)
+                                .width(2.5.dp)
+                                .height(40.dp)
                                 .clip(RoundedCornerShape(topEnd = 3.dp, bottomEnd = 3.dp))
                                 .background(MaterialTheme.colorScheme.primary),
                         )
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
-                            modifier = Modifier.padding(start = 6.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                            modifier = Modifier.padding(start = 4.dp, end = 6.dp, top = 16.dp, bottom = 16.dp),
                         ) {
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .size(22.dp)
+                                    .size(20.dp)
                                     .lightweightLiquidGlass(
                                         shape = CircleShape,
                                         fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -801,7 +806,7 @@ fun StreamPlayerScreen(
                                     imageVector = Icons.Rounded.ChevronLeft,
                                     contentDescription = "Open Servers",
                                     tint = MaterialTheme.colorScheme.onSurface,
-                                    modifier = Modifier.size(16.dp),
+                                    modifier = Modifier.size(14.dp),
                                 )
                             }
                             val tabLabel = when {
@@ -854,7 +859,7 @@ fun StreamPlayerScreen(
             var serverDropdownExpanded by remember(showServerMenu) { mutableStateOf(false) }
 
             Box(
-                contentAlignment = Alignment.TopCenter,
+                contentAlignment = Alignment.TopEnd,
                 modifier = Modifier
                     .fillMaxSize()
                     .then(
@@ -878,21 +883,21 @@ fun StreamPlayerScreen(
                     .statusBarsPadding()
                     .navigationBarsPadding()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 18.dp),
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier
-                        .widthIn(max = 520.dp)
+                        .widthIn(max = 248.dp)
                         .fillMaxWidth(),
                 ) {
                     // Centered rounded-square Close (X) button at the top
-                    val closeShape = RoundedCornerShape(12.dp)
+                    val closeShape = RoundedCornerShape(9.dp)
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
-                            .size(42.dp)
+                            .size(32.dp)
                             .lightweightLiquidGlass(
                                 shape = closeShape,
                                 fallbackColor = Color.White.copy(alpha = 0.08f),
@@ -904,11 +909,11 @@ fun StreamPlayerScreen(
                             imageVector = Icons.Rounded.Close,
                             contentDescription = "Close",
                             tint = Color.White.copy(alpha = 0.90f),
-                            modifier = Modifier.size(18.dp),
+                            modifier = Modifier.size(16.dp),
                         )
                     }
 
-                    // Wide rounded Server selector row directly below Close button
+                    // Wide rounded Server selector + SUB/DUB toggle directly below Close button
                     Column(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier
@@ -919,7 +924,7 @@ fun StreamPlayerScreen(
                                 onClick = {},
                             ),
                     ) {
-                        val selectorShape = RoundedCornerShape(14.dp)
+                        val selectorShape = RoundedCornerShape(12.dp)
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -931,16 +936,16 @@ fun StreamPlayerScreen(
                                 )
                                 .border(0.8.dp, Color.White.copy(alpha = 0.16f), selectorShape)
                                 .clickable { serverDropdownExpanded = !serverDropdownExpanded }
-                                .padding(horizontal = 18.dp, vertical = 15.dp),
+                                .padding(horizontal = 12.dp, vertical = 13.dp),
                         ) {
                             Text(
                                 text = "SERVER",
-                                style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.sp),
+                                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.8.sp),
                                 color = Color.White.copy(alpha = 0.58f),
                             )
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
                                 Text(
                                     text = buildString {
@@ -950,7 +955,7 @@ fun StreamPlayerScreen(
                                             append(effectiveAnimeLanguage.uppercase(Locale.US))
                                         }
                                     },
-                                    style = MaterialTheme.typography.titleMedium,
+                                    style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.SemiBold,
                                     color = Color.White,
                                     maxLines = 1,
@@ -964,46 +969,54 @@ fun StreamPlayerScreen(
                                     },
                                     contentDescription = if (serverDropdownExpanded) "Collapse servers" else "Expand servers",
                                     tint = Color.White.copy(alpha = 0.85f),
-                                    modifier = Modifier.size(20.dp),
+                                    modifier = Modifier.size(18.dp),
                                 )
                             }
                         }
 
-                        AnimatedVisibility(visible = serverDropdownExpanded) {
-                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                if (request.isAnime && activeAnimeServer != null && activeAnimeServer.supportedLanguages.size > 1) {
-                                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        activeAnimeServer.supportedLanguages.forEach { language ->
-                                            val selected = request.animeLanguage == language
-                                            val langShape = CircleShape
-                                            Text(
-                                                text = language.uppercase(Locale.US),
-                                                color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                                                style = MaterialTheme.typography.labelMedium,
-                                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                                modifier = Modifier
-                                                    .clip(langShape)
-                                                    .then(
-                                                        if (selected) {
-                                                            Modifier.background(MaterialTheme.colorScheme.primary, langShape)
-                                                                .liquidGlassRim(langShape)
-                                                        } else {
-                                                            Modifier.lightweightLiquidGlass(
-                                                                shape = langShape,
-                                                                fallbackColor = MaterialTheme.colorScheme.surfaceVariant,
-                                                            )
-                                                        },
-                                                    )
-                                                    .clickable {
-                                                        providerError = null
-                                                        onAnimeLanguageChange(language)
-                                                    }
-                                                    .padding(horizontal = 14.dp, vertical = 7.dp),
+                        if (request.isAnime && availableAnimeLanguages.size > 1) {
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                availableAnimeLanguages.forEach { language ->
+                                    val selected = effectiveAnimeLanguage.equals(language, ignoreCase = true)
+                                    val langShape = RoundedCornerShape(10.dp)
+                                    Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .clip(langShape)
+                                            .then(
+                                                if (selected) {
+                                                    Modifier.background(MaterialTheme.colorScheme.primary, langShape)
+                                                        .liquidGlassRim(langShape)
+                                                } else {
+                                                    Modifier.lightweightLiquidGlass(
+                                                        shape = langShape,
+                                                        fallbackColor = Color.White.copy(alpha = 0.07f),
+                                                    ).border(0.8.dp, Color.White.copy(alpha = 0.16f), langShape)
+                                                },
                                             )
-                                        }
+                                            .clickable {
+                                                providerError = null
+                                                onAnimeLanguageChange(language)
+                                            }
+                                            .padding(vertical = 7.dp),
+                                    ) {
+                                        Text(
+                                            text = language.uppercase(Locale.US),
+                                            color = if (selected) MaterialTheme.colorScheme.onPrimary else Color.White,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                        )
                                     }
                                 }
+                            }
+                        }
 
+                        AnimatedVisibility(visible = serverDropdownExpanded) {
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 if (request.isAnime) {
                                     availableAnimeServers.forEach { srv ->
                                         ServerMenuRow(
@@ -1035,13 +1048,13 @@ fun StreamPlayerScreen(
                         }
                     }
 
-                    // Large cinematic banner below the server bar
-                    val bannerShape = RoundedCornerShape(20.dp)
+                    // Compact cinematic banner below the server bar
+                    val bannerShape = RoundedCornerShape(14.dp)
                     val bannerUrl = TmdbClient.backdropUrl(request.backdropPath ?: request.posterPath)
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .aspectRatio(16f / 10f)
+                            .aspectRatio(16f / 9f)
                             .clip(bannerShape)
                             .thumbnailBorder(bannerShape)
                             .background(MaterialTheme.colorScheme.surfaceVariant)
@@ -1076,44 +1089,44 @@ fun StreamPlayerScreen(
                             val viewPillShape = CircleShape
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
-                                    .padding(12.dp)
+                                    .padding(8.dp)
                                     .clip(viewPillShape)
                                     .background(Color.Black.copy(alpha = 0.65f), viewPillShape)
                                     .border(0.6.dp, Color.White.copy(alpha = 0.16f), viewPillShape)
-                                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                                    .padding(horizontal = 8.dp, vertical = 3.dp),
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.Visibility,
                                     contentDescription = null,
                                     tint = Color(0xFFE50914),
-                                    modifier = Modifier.size(14.dp),
+                                    modifier = Modifier.size(12.dp),
                                 )
                                 Text(
                                     text = NumberFormat.getIntegerInstance(Locale.US).format(views),
-                                    style = MaterialTheme.typography.labelMedium,
+                                    style = MaterialTheme.typography.labelSmall,
                                     color = Color.White,
                                 )
                             }
                         }
                         Column(
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
                             modifier = Modifier
                                 .align(Alignment.BottomStart)
-                                .padding(horizontal = 18.dp, vertical = 16.dp),
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
                         ) {
                             if (request.mediaType == "tv") {
                                 Text(
-                                    text = "Season ${request.season} • Episode ${request.episode}",
-                                    style = MaterialTheme.typography.labelMedium,
+                                    text = "S${request.season} • E${request.episode}",
+                                    style = MaterialTheme.typography.labelSmall,
                                     color = Color.White.copy(alpha = 0.80f),
                                 )
                             }
                             Text(
                                 text = request.title,
-                                style = MaterialTheme.typography.headlineSmall,
+                                style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White,
                                 maxLines = 2,
@@ -1122,9 +1135,9 @@ fun StreamPlayerScreen(
                         }
                     }
 
-                    // Three rounded metadata badges + OVERVIEW below banner
+                    // Compact rounded metadata badges below banner
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable(
@@ -1139,30 +1152,30 @@ fun StreamPlayerScreen(
                         if (releaseYear != null || runtimeText != null || hasRating) {
                             val pillShape = CircleShape
                             FlowRow(
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 if (releaseYear != null) {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
                                         modifier = Modifier
                                             .lightweightLiquidGlass(
                                                 shape = pillShape,
                                                 fallbackColor = Color.White.copy(alpha = 0.08f),
                                             )
                                             .border(0.8.dp, Color.White.copy(alpha = 0.16f), pillShape)
-                                            .padding(horizontal = 12.dp, vertical = 7.dp),
+                                            .padding(horizontal = 9.dp, vertical = 5.dp),
                                     ) {
                                         Icon(
                                             imageVector = Icons.Rounded.Schedule,
                                             contentDescription = null,
                                             tint = Color.White.copy(alpha = 0.72f),
-                                            modifier = Modifier.size(14.dp),
+                                            modifier = Modifier.size(12.dp),
                                         )
                                         Text(
                                             text = releaseYear,
-                                            style = MaterialTheme.typography.labelMedium,
+                                            style = MaterialTheme.typography.labelSmall,
                                             color = Color.White,
                                         )
                                     }
@@ -1170,7 +1183,7 @@ fun StreamPlayerScreen(
                                 if (runtimeText != null) {
                                     Text(
                                         text = runtimeText,
-                                        style = MaterialTheme.typography.labelMedium,
+                                        style = MaterialTheme.typography.labelSmall,
                                         color = Color.White,
                                         modifier = Modifier
                                             .lightweightLiquidGlass(
@@ -1178,28 +1191,28 @@ fun StreamPlayerScreen(
                                                 fallbackColor = Color.White.copy(alpha = 0.08f),
                                             )
                                             .border(0.8.dp, Color.White.copy(alpha = 0.16f), pillShape)
-                                            .padding(horizontal = 12.dp, vertical = 7.dp),
+                                            .padding(horizontal = 9.dp, vertical = 5.dp),
                                     )
                                 }
                                 if (hasRating) {
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
                                         modifier = Modifier
                                             .clip(pillShape)
                                             .background(Color(0xFFFFD60A).copy(alpha = 0.12f), pillShape)
                                             .border(0.8.dp, Color(0xFFFFD60A).copy(alpha = 0.55f), pillShape)
-                                            .padding(horizontal = 12.dp, vertical = 7.dp),
+                                            .padding(horizontal = 9.dp, vertical = 5.dp),
                                     ) {
                                         Icon(
                                             imageVector = Icons.Rounded.Star,
                                             contentDescription = null,
                                             tint = Color(0xFFFFD60A),
-                                            modifier = Modifier.size(14.dp),
+                                            modifier = Modifier.size(12.dp),
                                         )
                                         Text(
                                             text = String.format(Locale.US, "%.1f", request.voteAverage),
-                                            style = MaterialTheme.typography.labelMedium,
+                                            style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.SemiBold,
                                             color = Color(0xFFFFD60A),
                                         )

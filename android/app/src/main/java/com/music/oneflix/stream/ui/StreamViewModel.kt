@@ -1118,10 +1118,27 @@ class StreamViewModel : ViewModel() {
     fun updatePlayerAnimeServer(server: AnimeStreamingServer) {
         val req = _playerRequest.value?.takeIf { it.isAnime } ?: return
         if (server !in WatchStore.availableAnimeServers()) return
-        WatchStore.setPreferredAnimeServer(server.id)
         val language = req.animeLanguage.takeIf { it in server.supportedLanguages }
             ?: server.supportedLanguages.firstOrNull()
             ?: return
+        applyAnimePlaybackSelection(req, server, language)
+    }
+
+    fun updatePlayerAnimeLanguage(language: String) {
+        val req = _playerRequest.value?.takeIf { it.isAnime } ?: return
+        val enabled = WatchStore.availableAnimeServers()
+        val targetServer = req.animeServer?.takeIf { language in it.supportedLanguages }
+            ?: enabled.firstOrNull { language in it.supportedLanguages }
+            ?: return
+        applyAnimePlaybackSelection(req, targetServer, language)
+    }
+
+    private fun applyAnimePlaybackSelection(
+        req: StreamPlayerRequest,
+        server: AnimeStreamingServer,
+        language: String,
+    ) {
+        WatchStore.setPreferredAnimeServer(server.id)
         _playerRequest.value = req.copy(
             animeServer = server,
             animeLanguage = language,
@@ -1139,29 +1156,6 @@ class StreamViewModel : ViewModel() {
                 episode = req.episode,
                 serverName = server.id,
                 serverLabel = server.label,
-                progressPercent = 18,
-                isAnime = true,
-                aniListId = req.aniListId,
-                animeLanguage = language,
-            ),
-        )
-    }
-
-    fun updatePlayerAnimeLanguage(language: String) {
-        val req = _playerRequest.value?.takeIf { it.isAnime } ?: return
-        if (req.animeServer?.supportedLanguages?.contains(language) != true) return
-        _playerRequest.value = req.copy(animeLanguage = language, failedAnimeServerIds = emptySet())
-        WatchStore.recordContinueWatching(
-            ContinueWatchingEntry(
-                id = req.mediaId,
-                mediaType = req.mediaType,
-                title = req.title,
-                posterPath = req.posterPath,
-                backdropPath = req.backdropPath,
-                season = req.season,
-                episode = req.episode,
-                serverName = req.animeServer.id,
-                serverLabel = req.animeServer.label,
                 progressPercent = 18,
                 isAnime = true,
                 aniListId = req.aniListId,

@@ -358,7 +358,6 @@ fun HomeFeaturedCarousel(
     onInfoClick: (MediaItem) -> Unit,
     modifier: Modifier = Modifier,
     fullScreenHeight: Dp = 760.dp,
-    homePosterOverlay: Boolean = false,
 ) {
     if (items.isEmpty()) return
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
@@ -379,7 +378,6 @@ fun HomeFeaturedCarousel(
     val heroSlideSeconds by WatchStore.heroSlideSeconds.collectAsStateWithLifecycle()
     val heroFullScreen by WatchStore.heroFullScreen.collectAsStateWithLifecycle()
     val heroShowLogos by WatchStore.heroShowLogos.collectAsStateWithLifecycle()
-    val pageBackground = MaterialTheme.colorScheme.background
     val cardShape = RoundedCornerShape(22.dp)
     val featuredItem = display[currentDisplayIndex]
     val featuredArtworkUrl = remember(featuredItem.posterPath, featuredItem.backdropPath) {
@@ -476,12 +474,14 @@ fun HomeFeaturedCarousel(
             val mediaType = current.resolvedMediaType
             val backdropUrl = TmdbClient.imageUrl(current.posterPath ?: current.backdropPath, "w780")
             val artworkPalette = rememberArtworkPalette(imageUrl = backdropUrl, dark = true)
-            val fadeIntoPage = lerp(Color.Black, artworkPalette.wash, 0.45f)
+            val dominantTone = lerp(artworkPalette.elevated, artworkPalette.wash, 0.35f)
+            val vibrantBlend = lerp(artworkPalette.wash, artworkPalette.accent, 0.18f)
+            val baseTone = lerp(artworkPalette.background, artworkPalette.wash, 0.30f)
             val logoUrl = remember(current.logoPath) {
                 current.logoPath?.takeIf { it.isNotBlank() }?.let { TmdbClient.imageUrl(it, "w500") }
             }
             var logoLoadFailed by remember(logoUrl) { mutableStateOf(false) }
-            val posterHazeState = remember(backdropUrl, homePosterOverlay) { HazeState() }
+            val posterHazeState = remember(backdropUrl) { HazeState() }
 
             Box(
                 modifier = Modifier
@@ -498,9 +498,9 @@ fun HomeFeaturedCarousel(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxSize()
-                        .then(if (homePosterOverlay && !reduceDynamicBlur) Modifier.hazeSource(posterHazeState) else Modifier),
+                        .then(if (!reduceDynamicBlur) Modifier.hazeSource(posterHazeState) else Modifier),
                 )
-                if (homePosterOverlay && !reduceDynamicBlur) {
+                if (!reduceDynamicBlur) {
                     // Progressive blur behind bottom content, seamlessly faded in so there is no edge
                     Box(
                         modifier = Modifier
@@ -536,41 +536,24 @@ fun HomeFeaturedCarousel(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(
-                            if (homePosterOverlay) {
-                                Brush.verticalGradient(
-                                    colorStops = arrayOf(
-                                        0.0f to Color.Transparent,
-                                        0.42f to Color.Transparent,
-                                        0.60f to artworkPalette.background.copy(alpha = 0.34f),
-                                        0.76f to fadeIntoPage.copy(alpha = 0.70f),
-                                        0.92f to lerp(Color.Black, artworkPalette.wash, 0.35f).copy(alpha = 0.90f),
-                                        1.0f to lerp(fadeIntoPage, pageBackground, 0.55f).copy(alpha = 0.98f),
-                                    ),
-                                )
-                            } else {
-                                Brush.verticalGradient(
-                                    colorStops = arrayOf(
-                                        0.0f to artworkPalette.background.copy(alpha = 0.18f),
-                                        0.34f to artworkPalette.background.copy(alpha = 0.08f),
-                                        0.62f to artworkPalette.background.copy(alpha = 0.46f),
-                                        0.78f to artworkPalette.wash.copy(alpha = 0.72f),
-                                        0.94f to fadeIntoPage.copy(alpha = 0.98f),
-                                        0.985f to lerp(fadeIntoPage, pageBackground, 0.55f),
-                                        1.0f to pageBackground,
-                                    ),
-                                )
-                            },
+                            Brush.verticalGradient(
+                                colorStops = arrayOf(
+                                    0.0f to Color.Transparent,
+                                    0.40f to Color.Transparent,
+                                    0.56f to vibrantBlend.copy(alpha = 0.24f),
+                                    0.72f to dominantTone.copy(alpha = 0.52f),
+                                    0.88f to baseTone.copy(alpha = 0.74f),
+                                    1.0f to artworkPalette.background.copy(alpha = if (reduceDynamicBlur) 0.90f else 0.84f),
+                                ),
+                            ),
                         ),
                 )
                 Column(
                     modifier = Modifier
                         .align(Alignment.BottomStart)
                         .fillMaxWidth()
-                        .padding(
-                            horizontal = if (homePosterOverlay) 20.dp else 18.dp,
-                            vertical = if (homePosterOverlay) 20.dp else 18.dp,
-                        ),
-                    verticalArrangement = Arrangement.spacedBy(if (homePosterOverlay) 8.dp else 9.dp),
+                        .padding(horizontal = 20.dp, vertical = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     val upcomingReleaseDate = current.upcomingReleaseDateText()
                     if (upcomingReleaseDate != null) {
@@ -587,8 +570,8 @@ fun HomeFeaturedCarousel(
                             alignment = Alignment.CenterStart,
                             onError = { logoLoadFailed = true },
                             modifier = Modifier
-                                .fillMaxWidth(if (homePosterOverlay) 0.76f else 0.82f)
-                                .height(if (homePosterOverlay) 54.dp else 58.dp),
+                                .fillMaxWidth(0.76f)
+                                .height(54.dp),
                         )
                     } else {
                         Text(
@@ -616,7 +599,8 @@ fun HomeFeaturedCarousel(
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         modifier = Modifier
-                            .then(if (homePosterOverlay) Modifier.widthIn(max = 440.dp).padding(top = 4.dp) else Modifier)
+                            .widthIn(max = 440.dp)
+                            .padding(top = 4.dp)
                             .fillMaxWidth(),
                     ) {
                         if (!isUnreleased) {
