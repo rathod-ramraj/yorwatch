@@ -3,6 +3,7 @@ package com.music.ONEFLIX.stream.data
 import android.content.Context
 import android.content.SharedPreferences
 import com.music.ONEFLIX.BuildConfig
+import com.music.ONEFLIX.widget.OneFlixWidgets
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -70,11 +71,16 @@ object WatchStore {
     private const val KEY_PLAYER_AUTO_HIDE = "player_auto_hide"
     private const val KEY_PLAYER_ORIENTATION = "player_orientation"
     private const val KEY_PLAYER_SWIPE_GESTURES = "player_swipe_gestures"
+    private const val KEY_FEATURED_ITEMS = "featured_items_cache"
+    private const val KEY_FEATURED_CACHED_AT = "featured_items_cached_at"
 
     private val json = Json {
         ignoreUnknownKeys = true
         encodeDefaults = true
     }
+
+    @Volatile
+    private var appContext: Context? = null
 
     private lateinit var prefs: SharedPreferences
 
@@ -156,7 +162,11 @@ object WatchStore {
     private val _playerSwipeGestures = MutableStateFlow(true)
     val playerSwipeGestures: StateFlow<Boolean> = _playerSwipeGestures.asStateFlow()
 
+    private val _featuredItems = MutableStateFlow<List<MediaItem>>(emptyList())
+    val featuredItems: StateFlow<List<MediaItem>> = _featuredItems.asStateFlow()
+
     fun init(context: Context) {
+        appContext = context.applicationContext
         if (::prefs.isInitialized) return
         prefs = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         loadServers(context.applicationContext)
@@ -165,6 +175,7 @@ object WatchStore {
         _watchlist.value = decodeList(KEY_WATCHLIST)
         _favorites.value = decodeList(KEY_FAVORITES)
         _searchHistory.value = decodeList(KEY_SEARCH_HISTORY)
+        _featuredItems.value = decodeList(KEY_FEATURED_ITEMS)
         _preferredServerName.value = prefs.getString(KEY_PREFERRED_SERVER, null)
             ?: _servers.value.firstOrNull { it.label == "Main 1" }?.name
             ?: _servers.value.firstOrNull()?.name
@@ -390,17 +401,20 @@ object WatchStore {
         val trimmed = updated.take(30)
         _continueWatching.value = trimmed
         saveList(KEY_CONTINUE, trimmed)
+        appContext?.let(OneFlixWidgets::refreshContinueWatching)
     }
 
     fun removeContinueWatching(id: Int, mediaType: String) {
         val updated = _continueWatching.value.filterNot { it.id == id && it.mediaType == mediaType }
         _continueWatching.value = updated
         saveList(KEY_CONTINUE, updated)
+        appContext?.let(OneFlixWidgets::refreshContinueWatching)
     }
 
     fun clearContinueWatching() {
         _continueWatching.value = emptyList()
         saveList(KEY_CONTINUE, emptyList<ContinueWatchingEntry>())
+        appContext?.let(OneFlixWidgets::refreshContinueWatching)
     }
 
     fun isInWatchlist(id: Int, mediaType: String): Boolean =
@@ -415,6 +429,7 @@ object WatchStore {
         }
         _watchlist.value = updated
         saveList(KEY_WATCHLIST, updated)
+        appContext?.let(OneFlixWidgets::refreshMyList)
         return !exists
     }
 
@@ -430,7 +445,26 @@ object WatchStore {
         }
         _favorites.value = updated
         saveList(KEY_FAVORITES, updated)
+        appContext?.let(OneFlixWidgets::refreshMyList)
         return !exists
+    }
+
+    fun cacheFeaturedItems(items: List<MediaItem>) {
+        if (items.isEmpty()) return
+        val capped = items.take(8)
+        _featuredItems.value = capped
+        saveList(KEY_FEATURED_ITEMS, capped)
+        if (::prefs.isInitialized) {
+            prefs.edit().putLong(KEY_FEATURED_CACHED_AT, System.currentTimeMillis()).apply()
+        }
+        appContext?.let(OneFlixWidgets::refreshFeatured)
+    }
+
+    fun featuredCacheAgeMs(): Long {
+        if (!::prefs.isInitialized) return Long.MAX_VALUE
+        val cachedAt = prefs.getLong(KEY_FEATURED_CACHED_AT, 0L)
+        if (cachedAt <= 0L) return Long.MAX_VALUE
+        return (System.currentTimeMillis() - cachedAt).coerceAtLeast(0L)
     }
 
     fun recordSearch(query: String) {

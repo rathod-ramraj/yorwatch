@@ -737,7 +737,7 @@ fun StreamPlayerScreen(
                 .align(Alignment.TopStart)
                 .displayCutoutPadding()
                 .statusBarsPadding()
-                .padding(start = 10.dp, top = 48.dp)
+                .padding(start = 10.dp, top = 32.dp)
                 .size(40.dp),
         ) {
             Icon(

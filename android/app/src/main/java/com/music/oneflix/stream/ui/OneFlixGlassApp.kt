@@ -1,8 +1,14 @@
 package com.music.ONEFLIX.stream.ui
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -80,6 +86,8 @@ import com.music.ONEFLIX.stream.data.ContinueWatchingEntry
 import com.music.ONEFLIX.stream.data.FeedKind
 import com.music.ONEFLIX.stream.data.MediaItem
 import com.music.ONEFLIX.stream.data.WatchStore
+import com.music.ONEFLIX.widget.StreamDeepAction
+import com.music.ONEFLIX.widget.StreamDeepLink
 import com.music.ONEFLIX.ui.components.BottomFadeScrim
 import com.music.ONEFLIX.ui.components.BottomTab
 import com.music.ONEFLIX.ui.components.FLOATING_BAR_MAX_WIDTH
@@ -163,15 +171,41 @@ fun OneFlixGlassApp(
     val navBarScroll = rememberFloatingTabBarScrollConnection()
 
     val updateAvailable by AppUpdateChecker.available.collectAsStateWithLifecycle()
+    val openUpdateRequested by AppUpdateChecker.openDialogRequested.collectAsStateWithLifecycle()
     val updateDownloadState by AppUpdateChecker.download.collectAsStateWithLifecycle()
     val updateInstallNotice by AppUpdateChecker.installNotice.collectAsStateWithLifecycle()
     var showUpdateDialog by remember { mutableStateOf(false) }
     var updatePromptShown by rememberSaveable { mutableStateOf(false) }
     var autoInstallOnReady by remember { mutableStateOf(false) }
+    val notifyPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { _ ->
+        AppUpdateChecker.onNotificationPermissionUpdated(context)
+    }
 
     LaunchedEffect(Unit) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED &&
+            !AppUpdateChecker.hasAskedNotificationPermission(context)
+        ) {
+            AppUpdateChecker.markNotificationPermissionAsked(context)
+            notifyPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            AppUpdateChecker.schedulePeriodicCheckIfAllowed(context)
+        }
+        AppUpdateChecker.init(context)
         AppUpdateChecker.clearCache(context)
         AppUpdateChecker.check()
+    }
+    LaunchedEffect(openUpdateRequested) {
+        if (openUpdateRequested) {
+            AppUpdateChecker.clearOpenDialogRequest()
+            showUpdateDialog = true
+            if (updateAvailable == null) {
+                AppUpdateChecker.check(force = true)
+            }
+        }
     }
     LaunchedEffect(updateAvailable) {
         if (updateAvailable != null && !updatePromptShown) {
@@ -188,11 +222,14 @@ fun OneFlixGlassApp(
     }
     DisposableEffect(lifecycleOwner, updateInstallNotice, updateDownloadState) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME && updateInstallNotice != null) {
-                val ready = updateDownloadState as? AppUpdateChecker.DownloadState.Ready
-                if (ready != null && (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.O || context.packageManager.canRequestPackageInstalls())) {
-                    AppUpdateChecker.clearInstallNotice()
-                    AppUpdateChecker.installApk(context, ready.file)
+            if (event == Lifecycle.Event.ON_RESUME) {
+                AppUpdateChecker.onNotificationPermissionUpdated(context)
+                if (updateInstallNotice != null) {
+                    val ready = updateDownloadState as? AppUpdateChecker.DownloadState.Ready
+                    if (ready != null && (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || context.packageManager.canRequestPackageInstalls())) {
+                        AppUpdateChecker.clearInstallNotice()
+                        AppUpdateChecker.installApk(context, ready.file)
+                    }
                 }
             }
         }
@@ -228,6 +265,7 @@ fun OneFlixGlassApp(
     val favorites by WatchStore.favorites.collectAsStateWithLifecycle()
 
     val detailStack by viewModel.detailStack.collectAsStateWithLifecycle()
+    val pendingWidgetAction by StreamDeepLink.pending.collectAsStateWithLifecycle()
     val topDetail = detailStack.lastOrNull()
     val collectionState by viewModel.collectionState.collectAsStateWithLifecycle()
     val personDetails by viewModel.personDetails.collectAsStateWithLifecycle()
@@ -384,6 +422,57 @@ fun OneFlixGlassApp(
         )
         WatchStore.recordContinueWatching(entry)
         viewModel.playFromContinueWatching(entry)
+    }
+
+    LaunchedEffect(pendingWidgetAction) {
+        val action = pendingWidgetAction ?: return@LaunchedEffect
+        StreamDeepLink.clear()
+        viewModel.closePerson()
+        when (action) {
+            is StreamDeepAction.OpenTab -> {
+                viewModel.closePlayer()
+                viewModel.clearDetails()
+                viewModel.closeCollection()
+                selectedTab = action.tabIndex.coerceIn(tabs.indices)
+                overlay = when {
+                    action.openSearch -> {
+                        viewModel.clearSearch()
+                        searchFocusRequested = true
+                        StreamOverlay.SEARCH
+                    }
+                    action.openMyList -> StreamOverlay.MY_LIST
+                    else -> null
+                }
+            }
+            is StreamDeepAction.OpenDetail -> {
+                viewModel.closePlayer()
+                viewModel.closeCollection()
+                overlay = null
+                viewModel.openDetail(
+                    mediaId = action.mediaId,
+                    mediaType = action.mediaType,
+                    title = action.title,
+                    posterPath = action.posterPath,
+                    backdropPath = action.backdropPath,
+                    isAnime = action.isAnime,
+                    aniListId = action.aniListId,
+                )
+            }
+            is StreamDeepAction.ResumePlayback -> {
+                viewModel.closeCollection()
+                overlay = null
+                viewModel.playFromContinueWatching(action.entry)
+            }
+            is StreamDeepAction.PlayFeatured -> {
+                viewModel.closeCollection()
+                overlay = null
+                if (action.item.isUnreleased()) {
+                    viewModel.openDetail(action.item)
+                } else {
+                    playMediaDirect(action.item)
+                }
+            }
+        }
     }
     val topBarPadding = topBarContentPadding()
     val bottomBarInset = floatingBarInsets.asPaddingValues().calculateBottomPadding()

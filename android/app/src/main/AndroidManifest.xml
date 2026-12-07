@@ -5888,6 +5888,54 @@
                 android:resource="@xml/widget_media_pill" />
         </receiver>
 
+        <receiver
+            android:name=".widget.ContinueWatchingWidget"
+            android:exported="false"
+            android:label="@string/widget_cw_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_continue_watching" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.MyListWidget"
+            android:exported="false"
+            android:label="@string/widget_mylist_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_my_list" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.FeaturedContentWidget"
+            android:exported="false"
+            android:label="@string/widget_feat_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_featured" />
+        </receiver>
+
+        <receiver
+            android:name=".widget.QuickAccessWidget"
+            android:exported="false"
+            android:label="@string/widget_qa_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_access" />
+        </receiver>
+
         <!-- Quick Settings tile: play or pause the last queue. See PlaybackTile. -->
         <service
             android:name=".widget.PlaybackTile"

@@ -82,4 +82,39 @@ class UpdateAssetSelectionTest {
             .joinToString("") { "%02x".format(it) }
         assertEquals(expected, AppUpdateChecker.sha256Hex(temp))
     }
+
+    @Test
+    fun `commit sha extraction and whats new formatting stay concise without boilerplate`() {
+        val withTargetSha = Json.parseToJsonElement(
+            """{"target_commitish":"65fc5bc0123456789abcdef0123456789abcdef0","body":"built from commit `deadbeef`"}""",
+        ).jsonObject
+        assertEquals("65fc5bc0123456789abcdef0123456789abcdef0", AppUpdateChecker.extractCommitSha(withTargetSha))
+
+        val withBranchAndBodySha = Json.parseToJsonElement(
+            """{"target_commitish":"main","body":"Android production APKs built from commit `65fc5bc`."}""",
+        ).jsonObject
+        assertEquals("65fc5bc", AppUpdateChecker.extractCommitSha(withBranchAndBodySha))
+
+        val verboseBody = """
+            Android production APKs built from commit `65fc5bc`.
+
+            Includes phone and Android TV universal APKs plus ABI-specific APKs and `SHA256SUMS.txt`.
+
+            **Full Changelog**: https://github.com/rathod-ramraj/yorwatch/compare/v1...v2
+        """.trimIndent()
+        assertEquals(
+            "**UI: fix detail Resume pill truncation** (`65fc5bc`)",
+            AppUpdateChecker.formatReleaseNotes(
+                rawNotes = verboseBody,
+                commitTitle = "UI: fix detail Resume pill truncation",
+                commitSha = "65fc5bc0123456789abcdef0123456789abcdef0",
+            ),
+        )
+
+        val alreadyPresent = "**UI: fix detail Resume pill truncation** (`65fc5bc`)"
+        assertEquals(
+            alreadyPresent,
+            AppUpdateChecker.formatReleaseNotes(alreadyPresent, "UI: fix detail Resume pill truncation", "65fc5bc"),
+        )
+    }
 }

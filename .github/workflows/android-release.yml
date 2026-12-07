@@ -146,6 +146,11 @@ jobs:
         if: always()
         run: rm -f android/ONEFLIX-release.jks android/keystore.properties
 
+      - name: Prepare release notes
+        run: |
+          commit_title=$(git log -1 --pretty=%s)
+          printf '**%s** (`%s`)\n' "$commit_title" "${GITHUB_SHA:0:7}" > release-notes.md
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
@@ -153,11 +158,8 @@ jobs:
           tag_name: ${{ steps.version.outputs.tag }}
           target_commitish: ${{ github.sha }}
           name: OneFlix ${{ steps.version.outputs.name }}
-          body: |
-            Android production APKs built from commit `${{ github.sha }}`.
-
-            Includes phone and Android TV universal APKs plus ABI-specific APKs and `SHA256SUMS.txt`.
-          generate_release_notes: true
+          body_path: release-notes.md
+          generate_release_notes: false
           make_latest: true
           fail_on_unmatched_files: true
           files: release-assets/*

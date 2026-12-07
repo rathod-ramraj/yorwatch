@@ -227,6 +227,7 @@ class ONEFLIXApplication : Application(), SingletonImageLoader.Factory, Configur
         // what lets it read a record that is already loaded rather than racing
         // the decode.
         PlaylistSync.init(this)
+        com.music.ONEFLIX.data.AppUpdateChecker.init(this)
         // Before anything could run a scheduled backup: its worker reads the
         // account and the schedule this loads.
         com.music.ONEFLIX.data.backup.DriveBackup.init(this)

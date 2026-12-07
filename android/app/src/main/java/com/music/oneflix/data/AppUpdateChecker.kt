@@ -1,12 +1,27 @@
 package com.music.ONEFLIX.data
 
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.work.Constraints
+import androidx.work.CoroutineWorker
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.NetworkType
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.WorkerParameters
 import com.music.ONEFLIX.BuildConfig
+import com.music.ONEFLIX.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,6 +34,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.Request
 import java.io.File
 import java.security.MessageDigest
+import java.util.concurrent.TimeUnit
 
 /**
  * ONEFLIX ships as a sideloaded APK off GitHub Releases rather than through
@@ -52,11 +68,157 @@ object AppUpdateChecker {
     )
 
     private const val CACHE_SUBDIR = "updates"
+    private const val PREFS_NAME = "oneflix_updates"
+    private const val KEY_NOTIFIED_VERSION = "notified_version"
+    private const val KEY_PERMISSION_ASKED = "notification_permission_asked"
+    private const val KEY_WORK_SCHEDULED = "update_work_scheduled"
+    private const val PERIODIC_WORK = "oneflix_app_update_check"
+    private const val CHANNEL_ID = "app_updates"
+    private const val NOTIFICATION_ID = 4102
+    private const val EXTRA_OPEN_UPDATE = "com.music.ONEFLIX.extra.OPEN_UPDATE"
 
-    private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/rathod-ramraj/yorwatch/releases/latest"
+    private const val REPO_API_BASE =
+        "https://api.github.com/repos/rathod-ramraj/yorwatch"
+    private const val LATEST_RELEASE_URL = "$REPO_API_BASE/releases/latest"
 
     private val json = Json { ignoreUnknownKeys = true }
+
+    @Volatile
+    private var appContext: Context? = null
+
+    private val _openDialogRequested = MutableStateFlow(false)
+    val openDialogRequested = _openDialogRequested.asStateFlow()
+
+    fun init(context: Context) {
+        val app = context.applicationContext
+        appContext = app
+        schedulePeriodicCheckIfAllowed(app)
+    }
+
+    fun consumeLaunchIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_OPEN_UPDATE, false) == true) {
+            _openDialogRequested.value = true
+            intent.removeExtra(EXTRA_OPEN_UPDATE)
+        }
+    }
+
+    fun clearOpenDialogRequest() {
+        _openDialogRequested.value = false
+    }
+
+    fun canPostNotifications(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            return false
+        }
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return false
+        return manager.areNotificationsEnabled()
+    }
+
+    fun hasAskedNotificationPermission(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_PERMISSION_ASKED, false)
+
+    fun markNotificationPermissionAsked(context: Context) {
+        prefs(context).edit().putBoolean(KEY_PERMISSION_ASKED, true).apply()
+    }
+
+    fun onNotificationPermissionUpdated(context: Context) {
+        val app = context.applicationContext
+        appContext = app
+        schedulePeriodicCheckIfAllowed(app)
+        val info = _available.value
+        if (info != null && canPostNotifications(app)) {
+            maybeNotifyUpdateAvailable(app, info)
+        }
+    }
+
+    fun schedulePeriodicCheckIfAllowed(context: Context) {
+        val app = context.applicationContext
+        val p = prefs(app)
+        if (!canPostNotifications(app)) {
+            if (p.getBoolean(KEY_WORK_SCHEDULED, false)) {
+                cancelPeriodicCheck(app)
+            }
+            return
+        }
+        val constraints = Constraints.Builder()
+            .setRequiredNetworkType(NetworkType.CONNECTED)
+            .build()
+        val request = PeriodicWorkRequestBuilder<AppUpdateWorker>(
+            6,
+            TimeUnit.HOURS,
+            1,
+            TimeUnit.HOURS,
+        ).setConstraints(constraints).build()
+        WorkManager.getInstance(app).enqueueUniquePeriodicWork(
+            PERIODIC_WORK,
+            ExistingPeriodicWorkPolicy.KEEP,
+            request,
+        )
+        if (!p.getBoolean(KEY_WORK_SCHEDULED, false)) {
+            p.edit().putBoolean(KEY_WORK_SCHEDULED, true).apply()
+        }
+    }
+
+    internal fun cancelPeriodicCheck(context: Context) {
+        val app = context.applicationContext
+        WorkManager.getInstance(app).cancelUniqueWork(PERIODIC_WORK)
+        prefs(app).edit().putBoolean(KEY_WORK_SCHEDULED, false).apply()
+    }
+
+    private fun prefs(context: Context) =
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+
+    private fun maybeNotifyUpdateAvailable(context: Context, info: UpdateInfo) {
+        if (!canPostNotifications(context)) return
+        val p = prefs(context)
+        if (p.getString(KEY_NOTIFIED_VERSION, null) == info.version) return
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        manager.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_ID,
+                "App Updates",
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ),
+        )
+        val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
+            putExtra(EXTRA_OPEN_UPDATE, true)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        }
+        val pendingIntent = launchIntent?.let {
+            PendingIntent.getActivity(
+                context,
+                NOTIFICATION_ID,
+                it,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+        }
+        val summary = info.notes
+            ?.replace("**", "")
+            ?.replace("`", "")
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
+            ?: "Tap to view release notes and update."
+        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_notification_logo)
+            .setContentTitle("ONEFLIX v${info.version} Update Available")
+            .setContentText(summary.lineSequence().firstOrNull().orEmpty())
+            .setStyle(NotificationCompat.BigTextStyle().bigText(summary))
+            .setAutoCancel(true)
+        if (pendingIntent != null) {
+            builder.setContentIntent(pendingIntent)
+        }
+        runCatching {
+            manager.notify(NOTIFICATION_ID, builder.build())
+            p.edit().putString(KEY_NOTIFIED_VERSION, info.version).apply()
+        }
+    }
+
+    private fun cancelUpdateNotification(context: Context) {
+        context.getSystemService(NotificationManager::class.java)?.cancel(NOTIFICATION_ID)
+    }
 
     sealed interface CheckStatus {
         data object Idle : CheckStatus
@@ -103,9 +265,12 @@ object AppUpdateChecker {
             val resolvedSha256 = asset?.let { selected ->
                 selected.sha256 ?: fetchChecksumFromRelease(release, selected.name)
             }
-            val notes = release["body"]?.jsonPrimitive?.contentOrNull
+            val rawNotes = release["body"]?.jsonPrimitive?.contentOrNull
             val latest = tag.removePrefix("v")
             if (isNewer(latest, BuildConfig.VERSION_NAME)) {
+                val commitSha = extractCommitSha(release)
+                val commitTitle = commitSha?.let(::fetchCommitTitle)
+                val notes = formatReleaseNotes(rawNotes, commitTitle, commitSha)
                 val info = UpdateInfo(
                     version = latest,
                     releaseUrl = url,
@@ -115,11 +280,13 @@ object AppUpdateChecker {
                     notes = notes,
                 )
                 _available.value = info
+                appContext?.let { maybeNotifyUpdateAvailable(it, info) }
                 CheckStatus.UpdateAvailable(info)
             } else {
                 _available.value = null
                 _download.value = DownloadState.Idle
                 _installNotice.value = null
+                appContext?.let(::cancelUpdateNotification)
                 CheckStatus.UpToDate(latest)
             }
         }.getOrElse { err ->
@@ -129,9 +296,11 @@ object AppUpdateChecker {
         }
     }
 
-    private fun fetchLatestReleaseJson(): String {
+    private fun fetchLatestReleaseJson(): String = fetchGitHubJson(LATEST_RELEASE_URL)
+
+    private fun fetchGitHubJson(url: String): String {
         val request = Request.Builder()
-            .url(LATEST_RELEASE_URL)
+            .url(url)
             .header("Accept", "application/vnd.github+json")
             .header("X-GitHub-Api-Version", "2022-11-28")
             .header("User-Agent", "ONEFLIX-Android/${BuildConfig.VERSION_NAME}")
@@ -140,6 +309,68 @@ object AppUpdateChecker {
             check(response.isSuccessful) { "GitHub release check failed (HTTP ${response.code})" }
             response.body?.string() ?: error("Empty response from GitHub")
         }
+    }
+
+    internal fun extractCommitSha(release: JsonObject): String? {
+        val shaRegex = Regex("^[0-9a-fA-F]{7,40}$")
+        val target = release["target_commitish"]?.jsonPrimitive?.contentOrNull?.trim()
+        if (target != null && shaRegex.matches(target)) return target
+        val body = release["body"]?.jsonPrimitive?.contentOrNull ?: return null
+        val bodyRegex = Regex("""\bcommit\s+`?([0-9a-fA-F]{7,40})`?""", RegexOption.IGNORE_CASE)
+        return bodyRegex.find(body)?.groupValues?.getOrNull(1)
+    }
+
+    private fun fetchCommitTitle(sha: String): String? = runCatching {
+        val body = fetchGitHubJson("$REPO_API_BASE/commits/$sha")
+        val commitObj = json.parseToJsonElement(body) as? JsonObject ?: return null
+        val message = (commitObj["commit"] as? JsonObject)
+            ?.get("message")
+            ?.jsonPrimitive
+            ?.contentOrNull
+            ?: return null
+        message.lineSequence().firstOrNull { it.isNotBlank() }?.trim()
+    }.getOrNull()
+
+    internal fun formatReleaseNotes(
+        rawNotes: String?,
+        commitTitle: String?,
+        commitSha: String? = null,
+    ): String? {
+        val title = commitTitle?.trim()?.takeIf { it.isNotEmpty() }
+        val shortSha = commitSha?.trim()?.takeIf { it.isNotEmpty() }?.take(7)
+        val summary = summarizeReleaseBody(rawNotes, title)
+        val header = when {
+            title != null && shortSha != null -> "**$title** (`$shortSha`)"
+            title != null -> "**$title**"
+            shortSha != null -> "Commit `$shortSha`"
+            else -> null
+        }
+        return when {
+            header != null && summary != null -> "$header\n\n$summary"
+            header != null -> header
+            else -> summary
+        }
+    }
+
+    private fun summarizeReleaseBody(rawNotes: String?, commitTitle: String?): String? {
+        val lines = rawNotes?.lineSequence()
+            ?.map { it.trim() }
+            ?.filter { line ->
+                line.isNotEmpty() &&
+                    !line.startsWith("Android production APKs built from commit", ignoreCase = true) &&
+                    !line.startsWith("Includes phone and Android TV", ignoreCase = true) &&
+                    !line.startsWith("**Full Changelog**", ignoreCase = true) &&
+                    !line.startsWith("Full Changelog:", ignoreCase = true) &&
+                    !line.equals("## What's Changed", ignoreCase = true) &&
+                    !Regex("""^Commit\s+`?[0-9a-fA-F]{7,40}`?$""", RegexOption.IGNORE_CASE).matches(line) &&
+                    (commitTitle == null || !line.replace("**", "").contains(commitTitle, ignoreCase = true))
+            }
+            ?.take(2)
+            ?.toList()
+            .orEmpty()
+        if (lines.isEmpty()) return null
+        val joined = lines.joinToString("\n")
+        return if (joined.length <= 140) joined else joined.take(137).trimEnd() + "…"
     }
 
     private fun fetchChecksumFromRelease(release: JsonObject, assetName: String): String? {
@@ -483,5 +714,17 @@ object AppUpdateChecker {
             if (a != b) return a > b
         }
         return c.isPreRelease && !l.isPreRelease
+    }
+}
+
+class AppUpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
+    override suspend fun doWork(): Result {
+        if (!AppUpdateChecker.canPostNotifications(applicationContext)) {
+            AppUpdateChecker.cancelPeriodicCheck(applicationContext)
+            return Result.success()
+        }
+        AppUpdateChecker.init(applicationContext)
+        AppUpdateChecker.check(force = true)
+        return Result.success()
     }
 }

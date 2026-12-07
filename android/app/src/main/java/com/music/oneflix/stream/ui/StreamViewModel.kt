@@ -260,6 +260,7 @@ class StreamViewModel : ViewModel() {
                     )
                 }
                 _homeState.value = UiState.Success(data)
+                WatchStore.cacheFeaturedItems(data.heroItems)
             } catch (e: Exception) {
                 if (_homeState.value !is UiState.Success) {
                     _homeState.value = UiState.Error(e.message ?: "Failed to load Home")

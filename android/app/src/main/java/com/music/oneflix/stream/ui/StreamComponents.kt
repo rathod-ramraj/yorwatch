@@ -1,6 +1,5 @@
 package com.music.ONEFLIX.stream.ui
 
-import android.os.Build
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -73,7 +72,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import com.music.ONEFLIX.data.settings.AppSettings
 import com.music.ONEFLIX.stream.data.CategoryCardData
 import com.music.ONEFLIX.stream.data.ContinueWatchingEntry
 import com.music.ONEFLIX.stream.data.Genre
@@ -354,7 +352,6 @@ fun HomeFeaturedCarousel(
     fullScreenHeight: Dp = 760.dp,
 ) {
     if (items.isEmpty()) return
-    val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val slideCount by WatchStore.heroSlideCount.collectAsStateWithLifecycle()
     val display = remember(items, slideCount) { items.take(slideCount.coerceIn(1, 8)) }
     val centeredZeroPage = remember(display.size) {
@@ -479,10 +476,9 @@ fun HomeFeaturedCarousel(
                     val mediaType = current.resolvedMediaType
                     val backdropUrl = TmdbClient.imageUrl(current.posterPath ?: current.backdropPath, "w780")
                     val artworkPalette = rememberArtworkPalette(imageUrl = backdropUrl, dark = true)
-                    val edgeTint = lerp(artworkPalette.wash, artworkPalette.elevated, 0.50f)
-                    val softHighlight = lerp(edgeTint, artworkPalette.accent, 0.12f)
-                    val deepTint = lerp(artworkPalette.background, artworkPalette.wash, 0.65f)
-                    val blurSupported = !reduceDynamicBlur && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                    val topBlend = lerp(Color.Black, artworkPalette.elevated, 0.24f)
+                    val midDark = lerp(Color.Black, artworkPalette.wash, 0.22f)
+                    val bottomDark = lerp(Color.Black, artworkPalette.background, 0.30f)
                     val logoUrl = remember(current.logoPath) {
                         current.logoPath?.takeIf { it.isNotBlank() }?.let { TmdbClient.imageUrl(it, "original") }
                     }
@@ -491,38 +487,21 @@ fun HomeFeaturedCarousel(
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .background(deepTint)
+                            .background(
+                                Brush.verticalGradient(
+                                    colorStops = arrayOf(
+                                        0.0f to artworkPalette.background,
+                                        0.55f to topBlend,
+                                        0.74f to midDark,
+                                        1.0f to bottomDark,
+                                    ),
+                                ),
+                            )
                             .clickable {
                                 haptics.play(Haptic.Tap)
                                 onInfoClick(current)
                             },
                     ) {
-                        if (blurSupported) {
-                            AsyncImage(
-                                model = backdropUrl,
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                alignment = Alignment.BottomCenter,
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .blur(24.dp, BlurredEdgeTreatment.Rectangle),
-                            )
-                        }
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(
-                                    Brush.verticalGradient(
-                                        colorStops = arrayOf(
-                                            0.0f to Color.Transparent,
-                                            0.48f to Color.Transparent,
-                                            0.64f to softHighlight.copy(alpha = if (blurSupported) 0.28f else 0.45f),
-                                            0.78f to edgeTint.copy(alpha = if (blurSupported) 0.56f else 0.78f),
-                                            1.0f to deepTint.copy(alpha = if (blurSupported) 0.74f else 0.90f),
-                                        ),
-                                    ),
-                                ),
-                        )
                         Column(modifier = Modifier.fillMaxSize()) {
                             Box(
                                 modifier = Modifier
@@ -542,7 +521,7 @@ fun HomeFeaturedCarousel(
                                             drawRect(
                                                 Brush.verticalGradient(
                                                     0.0f to Color.Black,
-                                                    0.82f to Color.Black,
+                                                    0.78f to Color.Black,
                                                     1.0f to Color.Transparent,
                                                 ),
                                                 blendMode = BlendMode.DstIn,
