@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -48,6 +49,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.BlurredEdgeTreatment
 import androidx.compose.ui.draw.blur
@@ -391,11 +393,6 @@ fun HomeFeaturedCarousel(
         animationSpec = tween(durationMillis = 650),
         label = "heroAmbientBackground",
     )
-    val cardHeight = if (heroFullScreen) {
-        maxOf(520.dp, fullScreenHeight * 0.72f)
-    } else {
-        minOf(520.dp, maxOf(430.dp, fullScreenHeight * 0.62f))
-    }
 
     LaunchedEffect(display.size) {
         val logicalIndex = pagerState.currentPage % display.size
@@ -416,272 +413,317 @@ fun HomeFeaturedCarousel(
         }
     }
 
-    Box(
+    BoxWithConstraints(
+        contentAlignment = Alignment.TopCenter,
         modifier = modifier
             .fillMaxWidth()
-            .height(cardHeight)
             .clipToBounds(),
     ) {
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth(0.84f)
-                .height(cardHeight * 0.62f)
-                .blur(64.dp, BlurredEdgeTreatment.Unbounded)
-                .background(
-                    Brush.radialGradient(
-                        colors = listOf(
-                            ambientAccent.copy(alpha = 0.24f),
-                            ambientWash.copy(alpha = 0.20f),
-                            Color.Transparent,
-                        ),
-                    ),
-                ),
-        )
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth(0.94f)
-                .height(cardHeight * 0.46f)
-                .blur(72.dp, BlurredEdgeTreatment.Unbounded)
-                .background(
-                    Brush.radialGradient(
-                        colors = listOf(
-                            ambientWash.copy(alpha = 0.30f),
-                            ambientBackground.copy(alpha = 0.20f),
-                            Color.Transparent,
-                        ),
-                    ),
-                ),
-        )
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = PAGE_GUTTER)
-                .clip(cardShape)
-                .thumbnailBorder(cardShape),
-        ) {
-            HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
-            val current = display[page % display.size]
-            val mediaType = current.resolvedMediaType
-            val backdropUrl = TmdbClient.imageUrl(current.posterPath ?: current.backdropPath, "w780")
-            val artworkPalette = rememberArtworkPalette(imageUrl = backdropUrl, dark = true)
-            val topGlow = lerp(artworkPalette.elevated, artworkPalette.accent, 0.24f)
-            val midTone = lerp(artworkPalette.elevated, artworkPalette.wash, 0.50f)
-            val bottomTone = lerp(artworkPalette.background, artworkPalette.wash, 0.45f)
-            val blurSupported = !reduceDynamicBlur && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-            val logoUrl = remember(current.logoPath) {
-                current.logoPath?.takeIf { it.isNotBlank() }?.let { TmdbClient.imageUrl(it, "w500") }
-            }
-            var logoLoadFailed by remember(logoUrl) { mutableStateOf(false) }
+        val availableWidth = (maxWidth - PAGE_GUTTER * 2).coerceAtLeast(220.dp)
+        val cardWidth = minOf(availableWidth, 430.dp)
+        val desiredHeight = if (heroFullScreen) {
+            maxOf(cardWidth * 1.54f, fullScreenHeight * 0.78f)
+        } else {
+            maxOf(cardWidth * 1.44f, fullScreenHeight * 0.68f)
+        }
+        val maxHeroHeight = if (heroFullScreen) 680.dp else 600.dp
+        val cardHeight = desiredHeight.coerceIn(480.dp, maxOf(480.dp, maxHeroHeight))
 
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(cardHeight),
+        ) {
             Box(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .background(artworkPalette.background)
-                    .clickable {
-                        haptics.play(Haptic.Tap)
-                        onInfoClick(current)
-                    },
-            ) {
-                if (blurSupported) {
-                AsyncImage(
-                    model = backdropUrl,
-                    contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    alignment = Alignment.BottomCenter,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .blur(36.dp, BlurredEdgeTreatment.Rectangle),
-                )
-            }
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
+                    .align(Alignment.TopCenter)
+                    .width(cardWidth * 0.88f)
+                    .height(cardHeight * 0.62f)
+                    .blur(64.dp, BlurredEdgeTreatment.Unbounded)
                     .background(
-                        Brush.verticalGradient(
-                            colorStops = arrayOf(
-                                0.0f to Color.Transparent,
-                                0.46f to Color.Transparent,
-                                0.62f to topGlow.copy(alpha = if (blurSupported) 0.34f else 0.50f),
-                                0.80f to midTone.copy(alpha = if (blurSupported) 0.56f else 0.80f),
-                                1.0f to bottomTone.copy(alpha = if (blurSupported) 0.74f else 0.94f),
+                        Brush.radialGradient(
+                            colors = listOf(
+                                ambientAccent.copy(alpha = 0.24f),
+                                ambientWash.copy(alpha = 0.20f),
+                                Color.Transparent,
                             ),
                         ),
                     ),
             )
-            Column(modifier = Modifier.fillMaxSize()) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth(),
-                ) {
-                    AsyncImage(
-                        model = backdropUrl,
-                        contentDescription = current.displayTitle,
-                        contentScale = ContentScale.Crop,
-                        alignment = Alignment.TopCenter,
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .width(cardWidth * 0.96f)
+                    .height(cardHeight * 0.46f)
+                    .blur(72.dp, BlurredEdgeTreatment.Unbounded)
+                    .background(
+                        Brush.radialGradient(
+                            colors = listOf(
+                                ambientWash.copy(alpha = 0.30f),
+                                ambientBackground.copy(alpha = 0.20f),
+                                Color.Transparent,
+                            ),
+                        ),
+                    ),
+            )
+            Box(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .width(cardWidth)
+                    .height(cardHeight)
+                    .clip(cardShape)
+                    .thumbnailBorder(cardShape),
+            ) {
+                HorizontalPager(state = pagerState, modifier = Modifier.fillMaxSize()) { page ->
+                    val current = display[page % display.size]
+                    val mediaType = current.resolvedMediaType
+                    val backdropUrl = TmdbClient.imageUrl(current.posterPath ?: current.backdropPath, "w780")
+                    val artworkPalette = rememberArtworkPalette(imageUrl = backdropUrl, dark = true)
+                    val edgeTint = lerp(artworkPalette.wash, artworkPalette.elevated, 0.50f)
+                    val softHighlight = lerp(edgeTint, artworkPalette.accent, 0.12f)
+                    val deepTint = lerp(artworkPalette.background, artworkPalette.wash, 0.65f)
+                    val blurSupported = !reduceDynamicBlur && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                    val logoUrl = remember(current.logoPath) {
+                        current.logoPath?.takeIf { it.isNotBlank() }?.let { TmdbClient.imageUrl(it, "original") }
+                    }
+                    var logoLoadFailed by remember(logoUrl) { mutableStateOf(false) }
+
+                    Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-                            .drawWithContent {
-                                drawContent()
-                                drawRect(
-                                    Brush.verticalGradient(
-                                        0.0f to Color.Black,
-                                        0.84f to Color.Black,
-                                        1.0f to Color.Transparent,
-                                    ),
-                                    blendMode = BlendMode.DstIn,
-                                )
+                            .background(deepTint)
+                            .clickable {
+                                haptics.play(Haptic.Tap)
+                                onInfoClick(current)
                             },
-                    )
-                }
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    val upcomingReleaseDate = current.upcomingReleaseDateText()
-                    if (upcomingReleaseDate != null) {
-                        GlassBadge(
-                            text = "Releases $upcomingReleaseDate",
-                            accent = true,
-                        )
-                    }
-                    if (heroShowLogos && !logoUrl.isNullOrBlank() && !logoLoadFailed) {
-                        AsyncImage(
-                            model = logoUrl,
-                            contentDescription = current.displayTitle,
-                            contentScale = ContentScale.Fit,
-                            alignment = Alignment.CenterStart,
-                            onError = { logoLoadFailed = true },
-                            modifier = Modifier
-                                .fillMaxWidth(0.76f)
-                                .height(54.dp),
-                        )
-                    } else {
-                        Text(
-                            text = current.displayTitle,
-                            style = MaterialTheme.typography.headlineLarge,
-                            color = Color.White,
-                            fontWeight = FontWeight.ExtraBold,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    val genres = current.genreIds
-                        .mapNotNull { StreamCatalog.genreNameFor(it) }
-                        .distinct()
-                        .take(3)
-                    Text(
-                        text = genres.takeIf { it.isNotEmpty() }?.joinToString("  •  ")
-                            ?: if (mediaType == "tv") "TV Series" else "Movie",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White.copy(alpha = 0.92f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    val isUnreleased = current.isUnreleased()
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        modifier = Modifier
-                            .widthIn(max = 440.dp)
-                            .padding(top = 4.dp)
-                            .fillMaxWidth(),
                     ) {
-                        if (!isUnreleased) {
-                            Row(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(48.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(Color.White)
-                                    .clickable {
-                                        haptics.play(Haptic.Select)
-                                        onPlayClick(current)
-                                    },
-                                horizontalArrangement = Arrangement.Center,
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.PlayArrow,
-                                    contentDescription = null,
-                                    tint = Color.Black,
-                                    modifier = Modifier.size(22.dp),
-                                )
-                                Spacer(Modifier.width(6.dp))
-                                Text(
-                                    text = "Play",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = Color.Black,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                            }
-                        }
-                        Row(
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(48.dp)
-                                .lightweightLiquidGlass(
-                                    shape = RoundedCornerShape(10.dp),
-                                    fallbackColor = Color.White.copy(alpha = 0.18f),
-                                )
-                                .clickable {
-                                    haptics.play(Haptic.Tap)
-                                    onInfoClick(current)
-                                },
-                            horizontalArrangement = Arrangement.Center,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Info,
+                        if (blurSupported) {
+                            AsyncImage(
+                                model = backdropUrl,
                                 contentDescription = null,
-                                tint = Color.White,
-                                modifier = Modifier.size(20.dp),
-                            )
-                            Spacer(Modifier.width(5.dp))
-                            Text(
-                                text = "Info",
-                                style = MaterialTheme.typography.titleSmall,
-                                color = Color.White,
-                                fontWeight = FontWeight.SemiBold,
+                                contentScale = ContentScale.Crop,
+                                alignment = Alignment.BottomCenter,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .blur(24.dp, BlurredEdgeTreatment.Rectangle),
                             )
                         }
-                    }
-                }
-                }
-            }
-            }
-            if (display.size > 1) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(14.dp),
-                ) {
-                    display.forEachIndexed { index, _ ->
-                        val active = index == currentDisplayIndex
                         Box(
                             modifier = Modifier
-                                .height(6.dp)
-                                .width(if (active) 18.dp else 6.dp)
-                                .clip(CircleShape)
-                                .background(if (active) Color.White else Color.White.copy(alpha = 0.45f))
-                                .clickable {
-                                    val forwardDistance = (index - currentDisplayIndex + display.size) % display.size
-                                    val pageDelta = if (forwardDistance > display.size / 2) {
-                                        forwardDistance - display.size
-                                    } else {
-                                        forwardDistance
-                                    }
-                                    scope.launch {
-                                        pagerState.animateScrollToPage(pagerState.currentPage + pageDelta)
-                                    }
-                                },
+                                .fillMaxSize()
+                                .background(
+                                    Brush.verticalGradient(
+                                        colorStops = arrayOf(
+                                            0.0f to Color.Transparent,
+                                            0.48f to Color.Transparent,
+                                            0.64f to softHighlight.copy(alpha = if (blurSupported) 0.28f else 0.45f),
+                                            0.78f to edgeTint.copy(alpha = if (blurSupported) 0.56f else 0.78f),
+                                            1.0f to deepTint.copy(alpha = if (blurSupported) 0.74f else 0.90f),
+                                        ),
+                                    ),
+                                ),
                         )
+                        Column(modifier = Modifier.fillMaxSize()) {
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxWidth(),
+                            ) {
+                                AsyncImage(
+                                    model = backdropUrl,
+                                    contentDescription = current.displayTitle,
+                                    contentScale = ContentScale.Crop,
+                                    alignment = remember { BiasAlignment(0f, -0.78f) },
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                                        .drawWithContent {
+                                            drawContent()
+                                            drawRect(
+                                                Brush.verticalGradient(
+                                                    0.0f to Color.Black,
+                                                    0.82f to Color.Black,
+                                                    1.0f to Color.Transparent,
+                                                ),
+                                                blendMode = BlendMode.DstIn,
+                                            )
+                                        },
+                                )
+                            }
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(start = 18.dp, end = 18.dp, top = 6.dp, bottom = 18.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                // A. Release date pill
+                                val upcomingReleaseDate = current.upcomingReleaseDateText()
+                                if (upcomingReleaseDate != null) {
+                                    val pillShape = RoundedCornerShape(percent = 50)
+                                    Text(
+                                        text = "Releases $upcomingReleaseDate",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = Color.White,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier
+                                            .clip(pillShape)
+                                            .background(Color.White.copy(alpha = 0.16f), pillShape)
+                                            .border(0.7.dp, Color.White.copy(alpha = 0.24f), pillShape)
+                                            .padding(horizontal = 10.dp, vertical = 4.dp),
+                                    )
+                                }
+
+                                // B. Original movie / show logo (dedicated vertical space, aspect preserved)
+                                Box(
+                                    contentAlignment = Alignment.CenterStart,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 46.dp),
+                                ) {
+                                    if (heroShowLogos && !logoUrl.isNullOrBlank() && !logoLoadFailed) {
+                                        AsyncImage(
+                                            model = logoUrl,
+                                            contentDescription = current.displayTitle,
+                                            contentScale = ContentScale.Fit,
+                                            alignment = Alignment.CenterStart,
+                                            onError = { logoLoadFailed = true },
+                                            modifier = Modifier
+                                                .widthIn(max = 260.dp)
+                                                .fillMaxWidth(0.75f)
+                                                .heightIn(min = 32.dp, max = 54.dp),
+                                        )
+                                    } else {
+                                        Text(
+                                            text = current.displayTitle,
+                                            style = MaterialTheme.typography.headlineMedium,
+                                            color = Color.White,
+                                            fontWeight = FontWeight.ExtraBold,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                }
+
+                                // C. Genre information
+                                val genres = current.genreIds
+                                    .mapNotNull { StreamCatalog.genreNameFor(it) }
+                                    .distinct()
+                                    .take(3)
+                                Text(
+                                    text = genres.takeIf { it.isNotEmpty() }?.joinToString("  ·  ")
+                                        ?: when {
+                                            current.isAnime -> "Anime"
+                                            mediaType == "tv" -> "TV Series"
+                                            else -> "Movie"
+                                        },
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = Color.White.copy(alpha = 0.90f),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+
+                                // D. Action buttons (Play + Info)
+                                val isUnreleased = current.isUnreleased()
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(top = 4.dp),
+                                ) {
+                                    if (!isUnreleased) {
+                                        Row(
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .height(46.dp)
+                                                .clip(RoundedCornerShape(10.dp))
+                                                .background(Color.White)
+                                                .clickable {
+                                                    haptics.play(Haptic.Select)
+                                                    onPlayClick(current)
+                                                },
+                                            horizontalArrangement = Arrangement.Center,
+                                            verticalAlignment = Alignment.CenterVertically,
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Rounded.PlayArrow,
+                                                contentDescription = null,
+                                                tint = Color.Black,
+                                                modifier = Modifier.size(22.dp),
+                                            )
+                                            Spacer(Modifier.width(6.dp))
+                                            Text(
+                                                text = "Play",
+                                                style = MaterialTheme.typography.titleMedium,
+                                                color = Color.Black,
+                                                fontWeight = FontWeight.Bold,
+                                            )
+                                        }
+                                    }
+                                    Row(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .height(46.dp)
+                                            .lightweightLiquidGlass(
+                                                shape = RoundedCornerShape(10.dp),
+                                                fallbackColor = Color.White.copy(alpha = 0.18f),
+                                            )
+                                            .clickable {
+                                                haptics.play(Haptic.Tap)
+                                                onInfoClick(current)
+                                            },
+                                        horizontalArrangement = Arrangement.Center,
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Info,
+                                            contentDescription = null,
+                                            tint = Color.White,
+                                            modifier = Modifier.size(20.dp),
+                                        )
+                                        Spacer(Modifier.width(5.dp))
+                                        Text(
+                                            text = "Info",
+                                            style = MaterialTheme.typography.titleSmall,
+                                            color = Color.White,
+                                            fontWeight = FontWeight.SemiBold,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (display.size > 1) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(14.dp),
+                    ) {
+                        display.forEachIndexed { index, _ ->
+                            val active = index == currentDisplayIndex
+                            Box(
+                                modifier = Modifier
+                                    .height(6.dp)
+                                    .width(if (active) 18.dp else 6.dp)
+                                    .clip(CircleShape)
+                                    .background(if (active) Color.White else Color.White.copy(alpha = 0.45f))
+                                    .clickable {
+                                        val forwardDistance = (index - currentDisplayIndex + display.size) % display.size
+                                        val pageDelta = if (forwardDistance > display.size / 2) {
+                                            forwardDistance - display.size
+                                        } else {
+                                            forwardDistance
+                                        }
+                                        scope.launch {
+                                            pagerState.animateScrollToPage(pagerState.currentPage + pageDelta)
+                                        }
+                                    },
+                            )
+                        }
                     }
                 }
             }
