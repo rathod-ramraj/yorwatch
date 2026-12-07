@@ -103,7 +103,6 @@ import androidx.core.view.WindowInsetsControllerCompat
 import kotlinx.coroutines.delay
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
-import com.music.ONEFLIX.data.settings.AppSettings
 import com.music.ONEFLIX.stream.data.PlayerOrientationMode
 import com.music.ONEFLIX.stream.data.AnimeStreamingServer
 import com.music.ONEFLIX.stream.data.StreamingServer
@@ -113,11 +112,6 @@ import com.music.ONEFLIX.ui.components.MessageState
 import com.music.ONEFLIX.ui.components.lightweightLiquidGlass
 import com.music.ONEFLIX.ui.components.liquidGlassRim
 import com.music.ONEFLIX.ui.components.thumbnailBorder
-import dev.chrisbanes.haze.ExperimentalHazeApi
-import dev.chrisbanes.haze.HazeInputScale
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeEffect
-import dev.chrisbanes.haze.hazeSource
 import java.text.NumberFormat
 import java.util.Locale
 
@@ -141,7 +135,7 @@ private val AD_BLOCK_HOST_FRAGMENTS = listOf(
 
 @Composable
 private fun ServerMenuRow(label: String, selected: Boolean, onClick: () -> Unit) {
-    val rowShape = RoundedCornerShape(10.dp)
+    val rowShape = RoundedCornerShape(7.dp)
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -179,7 +173,7 @@ private fun ServerMenuRow(label: String, selected: Boolean, onClick: () -> Unit)
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalHazeApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun StreamPlayerScreen(
@@ -349,19 +343,12 @@ fun StreamPlayerScreen(
         controller?.hide(WindowInsetsCompat.Type.systemBars())
     }
 
-    val playerHazeState = remember { HazeState() }
-    val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
-
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color.Black),
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .then(if (!reduceDynamicBlur) Modifier.hazeSource(playerHazeState) else Modifier),
-        ) {
+        Box(modifier = Modifier.fillMaxSize()) {
         if (streamUrl.isNullOrBlank()) {
             if (request.isAnime && request.aniListId == null && request.animeProviderError == null && availableAnimeServers.isNotEmpty()) {
                 Row(
@@ -771,7 +758,7 @@ fun StreamPlayerScreen(
                     enter = fadeIn(),
                     exit = fadeOut(),
                 ) {
-                    val tabShape = RoundedCornerShape(topStart = 16.dp, bottomStart = 16.dp)
+                    val tabShape = RoundedCornerShape(topStart = 10.dp, bottomStart = 10.dp)
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
@@ -862,18 +849,14 @@ fun StreamPlayerScreen(
                 contentAlignment = Alignment.TopEnd,
                 modifier = Modifier
                     .fillMaxSize()
-                    .then(
-                        if (!reduceDynamicBlur) {
-                            Modifier.hazeEffect(state = playerHazeState) {
-                                backgroundColor = Color.Black.copy(alpha = 0.62f)
-                                tints = emptyList()
-                                blurRadius = 26.dp
-                                noiseFactor = 0f
-                                inputScale = HazeInputScale.Fixed(0.33f)
-                            }
-                        } else {
-                            Modifier.background(Color.Black.copy(alpha = 0.74f))
-                        },
+                    .background(
+                        Brush.horizontalGradient(
+                            colorStops = arrayOf(
+                                0.0f to Color.Black.copy(alpha = 0.25f),
+                                0.55f to Color.Black.copy(alpha = 0.45f),
+                                1.0f to Color.Black.copy(alpha = 0.78f),
+                            ),
+                        ),
                     )
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
@@ -893,7 +876,7 @@ fun StreamPlayerScreen(
                         .fillMaxWidth(),
                 ) {
                     // Centered rounded-square Close (X) button at the top
-                    val closeShape = RoundedCornerShape(9.dp)
+                    val closeShape = RoundedCornerShape(6.dp)
                     Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
@@ -924,7 +907,7 @@ fun StreamPlayerScreen(
                                 onClick = {},
                             ),
                     ) {
-                        val selectorShape = RoundedCornerShape(12.dp)
+                        val selectorShape = RoundedCornerShape(8.dp)
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -981,7 +964,7 @@ fun StreamPlayerScreen(
                             ) {
                                 availableAnimeLanguages.forEach { language ->
                                     val selected = effectiveAnimeLanguage.equals(language, ignoreCase = true)
-                                    val langShape = RoundedCornerShape(10.dp)
+                                    val langShape = RoundedCornerShape(7.dp)
                                     Box(
                                         contentAlignment = Alignment.Center,
                                         modifier = Modifier
@@ -1049,7 +1032,7 @@ fun StreamPlayerScreen(
                     }
 
                     // Compact cinematic banner below the server bar
-                    val bannerShape = RoundedCornerShape(14.dp)
+                    val bannerShape = RoundedCornerShape(9.dp)
                     val bannerUrl = TmdbClient.backdropUrl(request.backdropPath ?: request.posterPath)
                     Box(
                         modifier = Modifier
@@ -1135,9 +1118,9 @@ fun StreamPlayerScreen(
                         }
                     }
 
-                    // Compact rounded metadata badges below banner
+                    // Compact rounded metadata badges + OVERVIEW below banner
                     Column(
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable(
@@ -1150,7 +1133,7 @@ fun StreamPlayerScreen(
                         val runtimeText = request.runtime?.takeIf { it > 0 }?.let { "${it}m" }
                         val hasRating = request.voteAverage > 0.0
                         if (releaseYear != null || runtimeText != null || hasRating) {
-                            val pillShape = CircleShape
+                            val pillShape = RoundedCornerShape(6.dp)
                             FlowRow(
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -1218,6 +1201,20 @@ fun StreamPlayerScreen(
                                         )
                                     }
                                 }
+                            }
+                        }
+                        if (request.overview.isNotBlank()) {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(
+                                    text = "OVERVIEW",
+                                    style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.8.sp),
+                                    color = Color.White.copy(alpha = 0.58f),
+                                )
+                                Text(
+                                    text = request.overview,
+                                    style = MaterialTheme.typography.bodySmall.copy(lineHeight = 17.sp),
+                                    color = Color.White.copy(alpha = 0.86f),
+                                )
                             }
                         }
                     }

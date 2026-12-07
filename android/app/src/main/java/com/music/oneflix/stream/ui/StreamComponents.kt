@@ -1,7 +1,7 @@
 package com.music.ONEFLIX.stream.ui
 
+import android.os.Build
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -91,12 +90,6 @@ import com.music.ONEFLIX.ui.components.thumbnailBorder
 import com.music.ONEFLIX.ui.haptics.Haptic
 import com.music.ONEFLIX.ui.haptics.rememberHaptics
 import com.music.ONEFLIX.ui.theme.rememberArtworkPalette
-import dev.chrisbanes.haze.ExperimentalHazeApi
-import dev.chrisbanes.haze.HazeInputScale
-import dev.chrisbanes.haze.HazeProgressive
-import dev.chrisbanes.haze.HazeState
-import dev.chrisbanes.haze.hazeEffect
-import dev.chrisbanes.haze.hazeSource
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -350,7 +343,6 @@ fun GlassHeroCarousel(
     }
 }
 
-@OptIn(ExperimentalHazeApi::class)
 @Composable
 fun HomeFeaturedCarousel(
     items: List<MediaItem>,
@@ -474,14 +466,14 @@ fun HomeFeaturedCarousel(
             val mediaType = current.resolvedMediaType
             val backdropUrl = TmdbClient.imageUrl(current.posterPath ?: current.backdropPath, "w780")
             val artworkPalette = rememberArtworkPalette(imageUrl = backdropUrl, dark = true)
-            val dominantTone = lerp(artworkPalette.elevated, artworkPalette.wash, 0.35f)
-            val vibrantBlend = lerp(artworkPalette.wash, artworkPalette.accent, 0.18f)
-            val baseTone = lerp(artworkPalette.background, artworkPalette.wash, 0.30f)
+            val topGlow = lerp(artworkPalette.elevated, artworkPalette.accent, 0.24f)
+            val midTone = lerp(artworkPalette.elevated, artworkPalette.wash, 0.50f)
+            val bottomTone = lerp(artworkPalette.background, artworkPalette.wash, 0.45f)
+            val blurSupported = !reduceDynamicBlur && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
             val logoUrl = remember(current.logoPath) {
                 current.logoPath?.takeIf { it.isNotBlank() }?.let { TmdbClient.imageUrl(it, "w500") }
             }
             var logoLoadFailed by remember(logoUrl) { mutableStateOf(false) }
-            val posterHazeState = remember(backdropUrl) { HazeState() }
 
             Box(
                 modifier = Modifier
@@ -492,67 +484,63 @@ fun HomeFeaturedCarousel(
                         onInfoClick(current)
                     },
             ) {
+                if (blurSupported) {
                 AsyncImage(
                     model = backdropUrl,
-                    contentDescription = current.displayTitle,
+                    contentDescription = null,
                     contentScale = ContentScale.Crop,
+                    alignment = Alignment.BottomCenter,
                     modifier = Modifier
                         .fillMaxSize()
-                        .then(if (!reduceDynamicBlur) Modifier.hazeSource(posterHazeState) else Modifier),
+                        .blur(36.dp, BlurredEdgeTreatment.Rectangle),
                 )
-                if (!reduceDynamicBlur) {
-                    // Progressive blur behind bottom content, seamlessly faded in so there is no edge
-                    Box(
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            colorStops = arrayOf(
+                                0.0f to Color.Transparent,
+                                0.46f to Color.Transparent,
+                                0.62f to topGlow.copy(alpha = if (blurSupported) 0.34f else 0.50f),
+                                0.80f to midTone.copy(alpha = if (blurSupported) 0.56f else 0.80f),
+                                1.0f to bottomTone.copy(alpha = if (blurSupported) 0.74f else 0.94f),
+                            ),
+                        ),
+                    ),
+            )
+            Column(modifier = Modifier.fillMaxSize()) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                ) {
+                    AsyncImage(
+                        model = backdropUrl,
+                        contentDescription = current.displayTitle,
+                        contentScale = ContentScale.Crop,
+                        alignment = Alignment.TopCenter,
                         modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .fillMaxWidth()
-                            .fillMaxHeight(0.56f)
+                            .fillMaxSize()
                             .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
                             .drawWithContent {
                                 drawContent()
                                 drawRect(
                                     Brush.verticalGradient(
-                                        0.0f to Color.Transparent,
-                                        0.32f to Color.Black,
+                                        0.0f to Color.Black,
+                                        0.84f to Color.Black,
+                                        1.0f to Color.Transparent,
                                     ),
                                     blendMode = BlendMode.DstIn,
-                                )
-                            }
-                            .hazeEffect(state = posterHazeState) {
-                                backgroundColor = Color.Transparent
-                                tints = emptyList()
-                                blurRadius = 22.dp
-                                noiseFactor = 0f
-                                inputScale = HazeInputScale.Fixed(0.33f)
-                                progressive = HazeProgressive.verticalGradient(
-                                    easing = EaseInOut,
-                                    startIntensity = 0f,
-                                    endIntensity = 1f,
                                 )
                             },
                     )
                 }
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                colorStops = arrayOf(
-                                    0.0f to Color.Transparent,
-                                    0.40f to Color.Transparent,
-                                    0.56f to vibrantBlend.copy(alpha = 0.24f),
-                                    0.72f to dominantTone.copy(alpha = 0.52f),
-                                    0.88f to baseTone.copy(alpha = 0.74f),
-                                    1.0f to artworkPalette.background.copy(alpha = if (reduceDynamicBlur) 0.90f else 0.84f),
-                                ),
-                            ),
-                        ),
-                )
                 Column(
                     modifier = Modifier
-                        .align(Alignment.BottomStart)
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 20.dp),
+                        .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     val upcomingReleaseDate = current.upcomingReleaseDateText()
@@ -662,6 +650,7 @@ fun HomeFeaturedCarousel(
                             )
                         }
                     }
+                }
                 }
             }
             }
